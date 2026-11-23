@@ -1,0 +1,605 @@
+{
+ "data": {
+  "viewer": {
+   "actor": {
+    "__typename": "User",
+    "id": "1801398135",
+    "__isActor": "User",
+    "name": "Matas Skirkevičius"
+   },
+   "notifications_page": {
+    "filter_config": {
+     "selected_filter_tokens": [
+      "Cg8CZnQPA2FsbAE="
+     ],
+     "filters": [
+      {
+       "__typename": "NotifPageSingleFilter",
+       "title": {
+        "text": "All"
+       },
+       "notif_filter_token": "Cg8CZnQPA2FsbAE="
+      },
+      {
+       "__typename": "NotifPageSingleFilter",
+       "title": {
+        "text": "Unread"
+       },
+       "notif_filter_token": "Cg8CZnQPBnVucmVhZAE="
+      }
+     ]
+    },
+    "query_id": "Cg8BdAZrBJcXDwNlbnYPDE1BSU5fU1VSRkFDRQ8CZnQKAQ8CcXQPBWZpcnN0DwJxZgoCAA8ISVNfQ09NRVQCAQ8VSU5DTFVERV9XQV9QMkJfTk9USUZTAQ8DZWZ0DgE=",
+    "edges": [
+     {
+      "node": {
+       "__typename": "NotifPageBucketHeaderRow",
+       "row_type": "BUCKET_HEADER",
+       "tracking": "{\"b\":\"priority_inbox\",\"pos\":1,\"npos\":0,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"bucket_header\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "bucket_type": "PRIORITY_INBOX",
+       "header_link": {
+        "text": "See all",
+        "url": "https://www.facebook.com/notifications/"
+       },
+       "title": {
+        "text": "New"
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\"],\"bic\":0,\"rc\":1,\"nc\":0,\"rt\":\"bucket_header\",\"ah\":35,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageNotificationRow",
+       "row_type": "NOTIFICATION",
+       "tracking": "{\"b\":\"priority_inbox\",\"pos\":2,\"npos\":1,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"notification\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "prefetch_score": 0,
+       "notif": {
+        "notif_id": "1795449730681576",
+        "seen_state": "UNSEEN_AND_UNREAD",
+        "id": "bm90aWZpY2F0aW9uOjE4MDEzOTgxMzU6MTc5NTQ0OTczMDY4MTU3Njo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNF",
+        "notif_cache_id": "Cg8CaWQPODE4MDEzOTgxMzU6MTc5NTQ0OTczMDY4MTU3Njo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNFDwFoDyA4NTQyMzJjZWNhMDA5ZDZjZTcyZjQ3NGRmOTk5NWE3YQ8BdAZrBJcXAQ==",
+        "notif_tags": [],
+        "tracking": "{\"alert_id\":1795449730681576,\"notif_type\":\"event_profile_plus_create\",\"environment\":\"MAIN_SURFACE\",\"from_uids\":{\"100045114993103\":100045114993103},\"unread\":1,\"microtime_sent\":1795449730681576,\"content_id\":30372461259022155,\"context_id\":100045114993103,\"want_rate_ranking\":0.69175314903259,\"want_rate_ranking_beta\":0.64999997615814,\"smsl_score\":0.42104414105415,\"smsl_score_beta\":0.64615345001221,\"accept_score\":4.0903901208367e-6,\"comment_v2_score\":7.8408756962745e-6,\"reaction_v2_score\":8.5392821347341e-5,\"story_reaction_score\":7.0598198362859e-6,\"story_reply_score\":9.2796190074296e-6,\"ap_sm_score_jcm\":0,\"ap_sl_score_jcm\":0,\"ap_sm_score_comb\":0,\"ap_sl_score_comb\":0,\"region\":\"lla\",\"rank_score\":-1.9679279327393,\"dedup_key\":\"0|30372461259022155|100045114993103\"}",
+        "notif_attachments": [
+         {
+          "__typename": "BottomSheetSettingsAttachment"
+         }
+        ],
+        "creation_time": {
+         "timestamp": 1795449730
+        },
+        "notif_type": "event_profile_plus_create",
+        "body": {
+         "delight_ranges": [],
+         "image_ranges": [],
+         "inline_style_ranges": [],
+         "aggregated_ranges": [],
+         "ranges": [
+          {
+           "entity": {
+            "__typename": "User",
+            "__isEntity": "User",
+            "__isActor": "User",
+            "id": "100045114993103",
+            "url": "https://www.facebook.com/donatello.dj",
+            "profile_url": "https://www.facebook.com/donatello.dj",
+            "short_name": "Donatello",
+            "work_info": null,
+            "__module_operation_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+            },
+            "__module_component_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink.react"
+            },
+            "work_foreign_entity_info": null,
+            "is_verified": false,
+            "mobileUrl": "https://m.facebook.com/donatello.dj/",
+            "__isNode": "User"
+           },
+           "entity_is_weak_reference": false,
+           "length": 9,
+           "offset": 0
+          }
+         ],
+         "color_ranges": [],
+         "text": "Donatello created an event you might want to attend."
+        },
+        "notif_image": {
+         "uri": "https://scontent.fvno2-1.fna.fbcdn.net/v/t39.30808-1/901795259_1665890098258141_2948716208739819045_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx1773x1773&ctp=s56x56&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=d7R078HMmh8Q7kNvwHLNwKV&_nc_oc=AdqDHTbUpSdFO4Kt4I_hLsSX1aZpSkBuRISE-1D3PN0uRaGq9OpO2idBiBmOwhSFtng&_nc_zt=24&_nc_ht=scontent.fvno2-1.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQSFC_vWhZsZfwvlvtFJ8dy2hazKq8qQb2YXDg4IzjGUsw&oe=6B0A52E4"
+        },
+        "url": "https://www.facebook.com/events/30372461259022155/?acontext=%7B%22source%22%3A%2229%22%2C%22ref_notif_type%22%3A%22event_profile_plus_create%22%2C%22action_history%22%3A%22null%22%7D&notif_id=1795449730681576&notif_t=event_profile_plus_create&ref=notif",
+        "cache_timestamp": 1795462935,
+        "icon_data": {
+         "reaction_type": null,
+         "glyph_name": "calendar",
+         "glyph_icon_url": "https://static.xx.fbcdn.net/rsrc.php/yV/r/3Hb0OaJmT-w.webp"
+        },
+        "context_info": {
+         "short_text": null,
+         "ufi_icons_and_counts": []
+        },
+        "navigation_endpoint": {
+         "comet_custom_renderer": null
+        }
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\"],\"bic\":1,\"rc\":2,\"nc\":1,\"rt\":\"notification\",\"ah\":127,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1795449730,\"nid\":[1795449730681576]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageNotificationRow",
+       "row_type": "NOTIFICATION",
+       "tracking": "{\"b\":\"priority_inbox\",\"pos\":3,\"npos\":2,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"notification\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "prefetch_score": 0,
+       "notif": {
+        "notif_id": "1795450065305316",
+        "seen_state": "UNSEEN_AND_UNREAD",
+        "id": "bm90aWZpY2F0aW9uOjE4MDEzOTgxMzU6MTc5NTQ1MDA2NTMwNTMxNjo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNF",
+        "notif_cache_id": "Cg8CaWQPODE4MDEzOTgxMzU6MTc5NTQ1MDA2NTMwNTMxNjo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNFDwFoDyBlYTU5NjRhMmI4NGZlMTQ4YmNkNDQxNTJjOGY3ZTEwNg8BdAZrBJcXAQ==",
+        "notif_tags": [],
+        "tracking": "{\"alert_id\":1795450065305316,\"notif_type\":\"event_profile_plus_create\",\"environment\":\"MAIN_SURFACE\",\"from_uids\":{\"100064758878366\":100064758878366},\"unread\":1,\"microtime_sent\":1795450065305316,\"content_id\":1877789716546015,\"context_id\":100064758878366,\"want_rate_ranking\":0.73589152097702,\"want_rate_ranking_beta\":0.64999997615814,\"smsl_score\":0.38163182139397,\"smsl_score_beta\":0.63478165864944,\"accept_score\":8.105192137009e-6,\"comment_v2_score\":1.9854240235873e-5,\"reaction_v2_score\":0.00020245058112778,\"story_reaction_score\":2.0635718101403e-5,\"story_reply_score\":5.3298235798138e-6,\"ap_sm_score_jcm\":0,\"ap_sl_score_jcm\":0,\"ap_sm_score_comb\":0,\"ap_sl_score_comb\":0,\"region\":\"lla\",\"rank_score\":-1.9699822664261,\"dedup_key\":\"0|1877789716546015|100064758878366\"}",
+        "notif_attachments": [
+         {
+          "__typename": "BottomSheetSettingsAttachment"
+         }
+        ],
+        "creation_time": {
+         "timestamp": 1795450065
+        },
+        "notif_type": "event_profile_plus_create",
+        "body": {
+         "delight_ranges": [],
+         "image_ranges": [],
+         "inline_style_ranges": [],
+         "aggregated_ranges": [],
+         "ranges": [
+          {
+           "entity": {
+            "__typename": "User",
+            "__isEntity": "User",
+            "__isActor": "User",
+            "id": "100064758878366",
+            "url": "https://www.facebook.com/15min",
+            "profile_url": "https://www.facebook.com/15min",
+            "short_name": "15min",
+            "work_info": null,
+            "__module_operation_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+            },
+            "__module_component_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink.react"
+            },
+            "work_foreign_entity_info": null,
+            "is_verified": true,
+            "mobileUrl": "https://m.facebook.com/15min/",
+            "__isNode": "User"
+           },
+           "entity_is_weak_reference": false,
+           "length": 5,
+           "offset": 0
+          }
+         ],
+         "color_ranges": [],
+         "text": "15min created an event you might want to attend."
+        },
+        "notif_image": {
+         "uri": "https://scontent.fvno8-1.fna.fbcdn.net/v/t39.30808-1/276220854_10159351318648860_1583514952101021181_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1200x1200&ctp=s56x56&_nc_cat=1&ccb=1-7&_nc_sid=f907e8&_nc_ohc=CH1odDzu56UQ7kNvwHMQfmc&_nc_oc=AdoUTyo6SM-tgqwPLcleCJj0aveh2sFjXPVLduy0sUoznG0-CeSN5-u_ArRteWeyInw&_nc_zt=24&_nc_ht=scontent.fvno8-1.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTHwo4EmwcQ-HuD_c39GRjPwQkELAJ3voSybvcbUew1nw&oe=6B0A7C2E"
+        },
+        "url": "https://www.facebook.com/events/1877789716546015/?acontext=%7B%22source%22%3A%2229%22%2C%22ref_notif_type%22%3A%22event_profile_plus_create%22%2C%22action_history%22%3A%22null%22%7D&notif_id=1795450065305316&notif_t=event_profile_plus_create&ref=notif",
+        "cache_timestamp": 1795462935,
+        "icon_data": {
+         "reaction_type": null,
+         "glyph_name": "calendar",
+         "glyph_icon_url": "https://static.xx.fbcdn.net/rsrc.php/yV/r/3Hb0OaJmT-w.webp"
+        },
+        "context_info": {
+         "short_text": null,
+         "ufi_icons_and_counts": []
+        },
+        "navigation_endpoint": {
+         "comet_custom_renderer": null
+        }
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\"],\"bic\":2,\"rc\":3,\"nc\":2,\"rt\":\"notification\",\"ah\":219,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1795450065,\"nid\":[1795449730681576,1795450065305316]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageNotificationRow",
+       "row_type": "NOTIFICATION",
+       "tracking": "{\"b\":\"priority_inbox\",\"pos\":4,\"npos\":3,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"notification\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "prefetch_score": 0,
+       "notif": {
+        "notif_id": "1795451086207947",
+        "seen_state": "UNSEEN_AND_UNREAD",
+        "id": "bm90aWZpY2F0aW9uOjE4MDEzOTgxMzU6MTc5NTQ1MTA4NjIwNzk0Nzo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNF",
+        "notif_cache_id": "Cg8CaWQPODE4MDEzOTgxMzU6MTc5NTQ1MTA4NjIwNzk0Nzo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNFDwFoDyA5YWJkN2YwMTkzOTIxZDBmOWZhNjBmYmRiNTdhNTUyYw8BdAZrBJcXAQ==",
+        "notif_tags": [
+         "LOCAL_APPMARK_BADGING"
+        ],
+        "tracking": "{\"alert_id\":1795451086207947,\"notif_type\":\"event_joined_nearby\",\"environment\":\"MAIN_SURFACE\",\"from_uids\":{\"2344061033\":2344061033},\"unread\":1,\"microtime_sent\":1795451086207947,\"context_id\":1170206315665813,\"want_rate_ranking\":0.71807533502579,\"want_rate_ranking_beta\":0.64999997615814,\"smsl_score\":0.30535244941711,\"smsl_score_beta\":0.86025023460388,\"accept_score\":1.9104398234049e-5,\"comment_v2_score\":2.7304376999382e-5,\"reaction_v2_score\":8.9353685325477e-5,\"story_reaction_score\":4.0201753108704e-6,\"story_reply_score\":1.2257369235158e-6,\"ap_sm_score_jcm\":0,\"ap_sl_score_jcm\":0,\"ap_sm_score_comb\":0,\"ap_sl_score_comb\":0,\"region\":\"lla\",\"rank_score\":-1.9732133150101,\"dedup_key\":\"656869370229509173||2344061033\"}",
+        "notif_attachments": [
+         {
+          "__typename": "BottomSheetSettingsAttachment"
+         }
+        ],
+        "creation_time": {
+         "timestamp": 1795451086
+        },
+        "notif_type": "event_joined_nearby",
+        "body": {
+         "delight_ranges": [],
+         "image_ranges": [],
+         "inline_style_ranges": [],
+         "aggregated_ranges": [],
+         "ranges": [
+          {
+           "entity": {
+            "__typename": "User",
+            "__isEntity": "User",
+            "__isActor": "User",
+            "id": "100001670361474",
+            "url": "https://www.facebook.com/eigirdas.perevicius",
+            "profile_url": "https://www.facebook.com/eigirdas.perevicius",
+            "short_name": "Eigirdas",
+            "work_info": null,
+            "__module_operation_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+            },
+            "__module_component_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink.react"
+            },
+            "work_foreign_entity_info": null,
+            "is_verified": false,
+            "mobileUrl": "https://m.facebook.com/eigirdas.perevicius/",
+            "__isNode": "User"
+           },
+           "entity_is_weak_reference": false,
+           "length": 19,
+           "offset": 0
+          },
+          {
+           "entity": {
+            "__typename": "User",
+            "__isEntity": "User",
+            "__isActor": "User",
+            "id": "100001407787993",
+            "url": "https://www.facebook.com/sarunas.kudinovas",
+            "profile_url": "https://www.facebook.com/sarunas.kudinovas",
+            "short_name": "Sarunas",
+            "work_info": null,
+            "__module_operation_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+            },
+            "__module_component_CometTextWithEntitiesRelay_textWithEntities": {
+             "__dr": "ProfileGeminiWeakReferenceLink.react"
+            },
+            "work_foreign_entity_info": null,
+            "is_verified": false,
+            "mobileUrl": "https://m.facebook.com/sarunas.kudinovas/",
+            "__isNode": "User"
+           },
+           "entity_is_weak_reference": false,
+           "length": 17,
+           "offset": 24
+          }
+         ],
+         "color_ranges": [],
+         "text": "Eigirdas Perevičius and Sarunas Kudinovas responded to events happening soon."
+        },
+        "notif_image": {
+         "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-1/891955833_29265694676402823_4439740791705025993_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx1364x1365&ctp=s56x56&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fe59b0&_nc_ohc=-Y_GuLwqk5YQ7kNvwGwfBZA&_nc_oc=AdplRrwRwCDliRNZQX5YSKBWO-xH7G7k9OVCJg_VZ8IZJRtASQpyC8gHJx24WLS2BzA&_nc_zt=24&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQSe18a0Dr6liRCd5fEASO8a-u30mPWYKYT9tmdcyWCjJg&oe=6B0A6F1A"
+        },
+        "url": "https://www.facebook.com/events/join_near_by/?acontext=%7B%22source%22%3A%2229%22%2C%22action_history%22%3A%22%5B%7B%5C%22surface%5C%22%3A%5C%22notifications_tab%5C%22%2C%5C%22mechanism%5C%22%3A%5C%22surface%5C%22%2C%5C%22extra_data%5C%22%3A%5B%5D%7D%5D%22%7D&notif_id=1795451086207947&event_ids=1170206315665813%2C1079325325046540&notif_t=event_joined_nearby&ref=notif",
+        "cache_timestamp": 1795462935,
+        "icon_data": {
+         "reaction_type": null,
+         "glyph_name": "calendar",
+         "glyph_icon_url": "https://static.xx.fbcdn.net/rsrc.php/yV/r/3Hb0OaJmT-w.webp"
+        },
+        "context_info": {
+         "short_text": null,
+         "ufi_icons_and_counts": []
+        },
+        "navigation_endpoint": {
+         "comet_custom_renderer": null
+        }
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\"],\"bic\":3,\"rc\":4,\"nc\":3,\"rt\":\"notification\",\"ah\":311,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1795451086,\"nid\":[1795449730681576,1795450065305316,1795451086207947]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageBucketHeaderRow",
+       "row_type": "BUCKET_HEADER",
+       "tracking": "{\"b\":\"mixed_state_notifs\",\"pos\":5,\"npos\":3,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"bucket_header\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "bucket_type": "MIXED_STATE_NOTIFICATIONS",
+       "header_link": null,
+       "title": {
+        "text": "Earlier"
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\",\"mixed_state_notifs\"],\"bic\":0,\"rc\":5,\"nc\":3,\"rt\":\"bucket_header\",\"ah\":346,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1795451086,\"nid\":[1795449730681576,1795450065305316,1795451086207947]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageNotificationRow",
+       "row_type": "NOTIFICATION",
+       "tracking": "{\"b\":\"mixed_state_notifs\",\"pos\":6,\"npos\":4,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"notification\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "prefetch_score": 0,
+       "notif": {
+        "notif_id": "1795407837933295",
+        "seen_state": "SEEN_AND_READ",
+        "id": "bm90aWZpY2F0aW9uOjE4MDEzOTgxMzU6MTc5NTQwNzgzNzkzMzI5NTo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNF",
+        "notif_cache_id": "Cg8CaWQPODE4MDEzOTgxMzU6MTc5NTQwNzgzNzkzMzI5NTo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNFDwFoDyA4OGYwYmYxNjVkNWYxYzJkMGQzMjliYTQzNjliNDVmOA8BdAZrBJcXAQ==",
+        "notif_tags": [
+         "DISABLE_LONG_PRESS_TO_PREVIEW"
+        ],
+        "tracking": "{\"alert_id\":1795407837933295,\"notif_type\":\"approve_from_another_device\",\"environment\":\"MAIN_SURFACE\",\"from_uids\":{\"1801398135\":1801398135},\"subtype\":\"two_factor\",\"unread\":0,\"microtime_sent\":1795407878909249,\"context_id\":1637313007250609,\"want_rate_ranking\":0.93148767948151,\"want_rate_ranking_beta\":0.64999997615814,\"smsl_score\":0.65509557723999,\"smsl_score_beta\":0.90212297439575,\"accept_score\":1.8339163716519e-6,\"comment_v2_score\":9.4812767201802e-6,\"reaction_v2_score\":1.3965342077427e-5,\"story_reaction_score\":2.1601288153761e-6,\"story_reply_score\":1.3863675007997e-7,\"region\":\"odn\",\"rank_score\":-1.9453909397125,\"dedup_key\":\"7047401366397175907||1801398135\"}",
+        "notif_attachments": [
+         {
+          "__typename": "BottomSheetSettingsAttachment"
+         }
+        ],
+        "creation_time": {
+         "timestamp": 1795407878
+        },
+        "notif_type": "approve_from_another_device",
+        "body": {
+         "delight_ranges": [],
+         "image_ranges": [],
+         "inline_style_ranges": [],
+         "aggregated_ranges": [],
+         "ranges": [],
+         "color_ranges": [],
+         "text": "You approved a login."
+        },
+        "notif_image": {
+         "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-1/854285978_10227360039785667_1139209597666375329_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx943x960&ctp=s57x57&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fe59b0&_nc_ohc=zzqvSlE7RZwQ7kNvwG0GnVU&_nc_oc=AdrW2F1-GHM9VLxKabMuUjz1ortrmI3cPAbSxqr5EfC7mMRfxntWxuCJbNqg8WNGFvE&_nc_zt=24&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTx4J-g_K7FIu7k2oWCJLHPAeOnw4lk5OjutQuUtf1jwA&oe=6B0A7B21"
+        },
+        "url": "https://www.facebook.com/afad/?approval_id=1637313007250609&notif_id=1795407837933295&notif_t=approve_from_another_device&ref=notif",
+        "cache_timestamp": 1795462935,
+        "icon_data": {
+         "reaction_type": null,
+         "glyph_name": "shield",
+         "glyph_icon_url": "https://static.xx.fbcdn.net/rsrc.php/yH/r/M7U1iozTcYq.webp"
+        },
+        "context_info": {
+         "short_text": null,
+         "ufi_icons_and_counts": []
+        },
+        "navigation_endpoint": {
+         "comet_custom_renderer": null
+        }
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\",\"mixed_state_notifs\"],\"bic\":1,\"rc\":6,\"nc\":4,\"rt\":\"notification\",\"ah\":438,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1795407878,\"nid\":[1795449730681576,1795450065305316,1795451086207947,1795407837933295]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageNotificationRow",
+       "row_type": "NOTIFICATION",
+       "tracking": "{\"b\":\"mixed_state_notifs\",\"pos\":7,\"npos\":5,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"notification\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "prefetch_score": 0,
+       "notif": {
+        "notif_id": "1794994643367207",
+        "seen_state": "SEEN_AND_READ",
+        "id": "bm90aWZpY2F0aW9uOjE4MDEzOTgxMzU6MTc5NDk5NDY0MzM2NzIwNzo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNF",
+        "notif_cache_id": "Cg8CaWQPODE4MDEzOTgxMzU6MTc5NDk5NDY0MzM2NzIwNzo0NTE3NjE3MTE1MjY2ODc6TUFJTl9TVVJGQUNFDwFoDyBmYWFiMjhhZDk5OTU0MmM0ZmY4YmE4NGNmOGE3NWI2Mg8BdAZrBJcXAQ==",
+        "notif_tags": [],
+        "tracking": "{\"alert_id\":1794994643367207,\"notif_type\":\"group_privacy_change\",\"environment\":\"MAIN_SURFACE\",\"from_uids\":{\"1308723388\":1308723388},\"unread\":0,\"microtime_sent\":1794994643367207,\"context_id\":1483003645097554,\"want_rate_ranking\":0.22990038990974,\"want_rate_ranking_beta\":0.64999997615814,\"smsl_score\":0.10968847572803,\"smsl_score_beta\":0.59754991531372,\"accept_score\":0.00017614451644477,\"comment_v2_score\":0.00046331252087839,\"reaction_v2_score\":0.0025011827237904,\"story_reaction_score\":5.509828497452e-6,\"story_reply_score\":1.7614014780065e-7,\"region\":\"snb\",\"rank_score\":-1.9793391227722,\"dedup_key\":\"1483003645097554||1308723388\"}",
+        "notif_attachments": [
+         {
+          "__typename": "BottomSheetSettingsAttachment"
+         }
+        ],
+        "creation_time": {
+         "timestamp": 1794994643
+        },
+        "notif_type": "group_privacy_change",
+        "body": {
+         "delight_ranges": [],
+         "image_ranges": [],
+         "inline_style_ranges": [],
+         "aggregated_ranges": [],
+         "ranges": [
+          {
+           "entity": {
+            "__typename": "Group",
+            "__isEntity": "Group",
+            "__isActor": "Group",
+            "id": "1483003645097554",
+            "url": "https://www.facebook.com/groups/autoiki1000/",
+            "profile_url": "https://www.facebook.com/groups/autoiki1000/",
+            "work_foreign_entity_info": null,
+            "is_multi_company_group": false,
+            "work_official_status": "UNOFFICIAL",
+            "mobileUrl": "https://m.facebook.com/groups/autoiki1000/",
+            "__isNode": "Group"
+           },
+           "entity_is_weak_reference": false,
+           "length": 24,
+           "offset": 56
+          }
+         ],
+         "color_ranges": [],
+         "text": "An admin changed the privacy from private to public for Automobiliai iki 1000EUR."
+        },
+        "notif_image": {
+         "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-6/275940376_10222154979045980_7962516530678929726_n.jpg?stp=c180.0.600.600a_cp0_dst-jpg_tt6&cstp=mx600x600&ctp=s64x64&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=1760b9&_nc_ohc=xazEfjtKRDUQ7kNvwGjuUl1&_nc_oc=AdpXDuhyeTEXKytIelB_c4FpbusWacX1LA9Yckkv5NacQZSVehERf7ATq-5_00MbLJs&_nc_zt=23&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTmnKY49O8wGJ4-cm6zmZ0U7M3ZzcFCKTOY_HzIgUxBNw&oe=6B0A63F3"
+        },
+        "url": "https://www.facebook.com/groups/autoiki1000/?notif_id=1794994643367207&notif_t=group_privacy_change&ref=notif",
+        "cache_timestamp": 1795462935,
+        "icon_data": {
+         "reaction_type": null,
+         "glyph_name": "group",
+         "glyph_icon_url": "https://static.xx.fbcdn.net/rsrc.php/yC/r/b3aoAdf9LKN.webp"
+        },
+        "context_info": {
+         "short_text": null,
+         "ufi_icons_and_counts": []
+        },
+        "navigation_endpoint": {
+         "comet_custom_renderer": null
+        }
+       }
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\",\"mixed_state_notifs\"],\"bic\":2,\"rc\":7,\"nc\":5,\"rt\":\"notification\",\"ah\":530,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\"],\"erd\":[],\"ts\":1794994643,\"nid\":[1795449730681576,1795450065305316,1795451086207947,1795407837933295,1794994643367207]}"
+     },
+     {
+      "node": {
+       "__typename": "NotifPageSeePreviousButtonRow",
+       "row_type": "SEE_PREVIOUS_BUTTON",
+       "tracking": "{\"b\":\"mixed_state_notifs\",\"pos\":8,\"npos\":5,\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"rt\":\"see_previous_button\",\"extra_row_data\":[],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"pg\":1}",
+       "see_previous_text": "See previous notifications"
+      },
+      "cursor": "{\"bl\":[\"priority_inbox\",\"mixed_state_notifs\"],\"bic\":2,\"rc\":8,\"nc\":5,\"rt\":\"see_previous_button\",\"ah\":530,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\",\"nt_see_more_button\"],\"erd\":[],\"ts\":1794994643,\"nid\":[1795449730681576,1795450065305316,1795451086207947,1795407837933295,1794994643367207]}"
+     }
+    ],
+    "page_info": {
+     "end_cursor": "{\"bl\":[\"priority_inbox\",\"mixed_state_notifs\"],\"bic\":2,\"rc\":8,\"nc\":5,\"rt\":\"see_previous_button\",\"ah\":530,\"bc\":\"comet_today_bucket_friending_before_today\",\"nf\":[\"Cg8CZnQPA2FsbAE=\"],\"qf\":[\"IS_COMET\",\"INCLUDE_WA_P2B_NOTIFS\"],\"f\":[\"has_attempted_ad_fetch\",\"hdr\",\"nt_see_more_button\"],\"erd\":[],\"ts\":1794994643,\"nid\":[1795449730681576,1795450065305316,1795451086207947,1795407837933295,1794994643367207]}",
+     "has_next_page": true
+    }
+   },
+   "notifications_unseen_count": 3,
+   "last_update_timestamp": 1795462935,
+   "notifications_sound_path": [
+    "https://static.xx.fbcdn.net/rsrc.php/yQ/r/EE3t4uwM6Gd.ogg",
+    "https://static.xx.fbcdn.net/rsrc.php/yF/r/NJ17yOPKZOV.mp3"
+   ],
+   "comet_push_turn_on_status": {
+    "is_comet_push_turn_on_eligible": false,
+    "is_in_jewel_experiment_population": true
+   },
+   "browser_push_config": {
+    "app_id": "1443096165982425",
+    "browser_name": "Chrome",
+    "service_worker_uri": "/sw?s=push"
+   }
+  }
+ },
+ "extensions": {
+  "prefetch_uris_v2": [
+   {
+    "uri": "https://scontent.fvno2-1.fna.fbcdn.net/v/t39.30808-1/901795259_1665890098258141_2948716208739819045_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx1773x1773&ctp=s56x56&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f907e8&_nc_ohc=d7R078HMmh8Q7kNvwHLNwKV&_nc_oc=AdqDHTbUpSdFO4Kt4I_hLsSX1aZpSkBuRISE-1D3PN0uRaGq9OpO2idBiBmOwhSFtng&_nc_zt=24&_nc_ht=scontent.fvno2-1.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQSFC_vWhZsZfwvlvtFJ8dy2hazKq8qQb2YXDg4IzjGUsw&oe=6B0A52E4",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   },
+   {
+    "uri": "https://scontent.fvno8-1.fna.fbcdn.net/v/t39.30808-1/276220854_10159351318648860_1583514952101021181_n.jpg?stp=cp0_dst-jpg_tt6&cstp=mx1200x1200&ctp=s56x56&_nc_cat=1&ccb=1-7&_nc_sid=f907e8&_nc_ohc=CH1odDzu56UQ7kNvwHMQfmc&_nc_oc=AdoUTyo6SM-tgqwPLcleCJj0aveh2sFjXPVLduy0sUoznG0-CeSN5-u_ArRteWeyInw&_nc_zt=24&_nc_ht=scontent.fvno8-1.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTHwo4EmwcQ-HuD_c39GRjPwQkELAJ3voSybvcbUew1nw&oe=6B0A7C2E",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   },
+   {
+    "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-1/891955833_29265694676402823_4439740791705025993_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx1364x1365&ctp=s56x56&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fe59b0&_nc_ohc=-Y_GuLwqk5YQ7kNvwGwfBZA&_nc_oc=AdplRrwRwCDliRNZQX5YSKBWO-xH7G7k9OVCJg_VZ8IZJRtASQpyC8gHJx24WLS2BzA&_nc_zt=24&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQSe18a0Dr6liRCd5fEASO8a-u30mPWYKYT9tmdcyWCjJg&oe=6B0A6F1A",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   },
+   {
+    "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-6/275940376_10222154979045980_7962516530678929726_n.jpg?stp=c180.0.600.600a_cp0_dst-jpg_tt6&cstp=mx600x600&ctp=s64x64&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=1760b9&_nc_ohc=xazEfjtKRDUQ7kNvwGjuUl1&_nc_oc=AdpXDuhyeTEXKytIelB_c4FpbusWacX1LA9Yckkv5NacQZSVehERf7ATq-5_00MbLJs&_nc_zt=23&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTmnKY49O8wGJ4-cm6zmZ0U7M3ZzcFCKTOY_HzIgUxBNw&oe=6B0A63F3",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   },
+   {
+    "uri": "https://scontent.fkun1-2.fna.fbcdn.net/v/t39.30808-1/854285978_10227360039785667_1139209597666375329_n.avif?stp=cp0_dst-jpg_tt6&cstp=mx943x960&ctp=s57x57&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=fe59b0&_nc_ohc=zzqvSlE7RZwQ7kNvwG0GnVU&_nc_oc=AdrW2F1-GHM9VLxKabMuUjz1ortrmI3cPAbSxqr5EfC7mMRfxntWxuCJbNqg8WNGFvE&_nc_zt=24&_nc_ht=scontent.fkun1-2.fna&_nc_gid=mvhZDWSQfDnYloHRvCcoNg&_nc_ss=7b2a8&oh=00_AQTx4J-g_K7FIu7k2oWCJLHPAeOnw4lk5OjutQuUtf1jwA&oe=6B0A7B21",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   }
+  ],
+  "server_metadata": {
+   "request_start_time_ms": 1795462935929,
+   "time_at_flush_ms": 1795462936416
+  },
+  "is_final": true,
+  "sr_payload": {
+   "ddd": {
+    "hsrp": {
+     "hblp": {
+      "consistency": {
+       "rev": 1055886086
+      },
+      "rsrcMap": {
+       "csr:_7_0_77": {
+        "type": "csr",
+        "src": ":1,63,6,4,3,2,31,17,5,7",
+        "c": 1
+       }
+      },
+      "indexUpgrades": {}
+     }
+    },
+    "jsmods": {
+     "require": [
+      [
+       "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+      ],
+      [
+       "ProfileGeminiWeakReferenceLink.react"
+      ],
+      [
+       "emptyFunction",
+       "thatReturns",
+       [
+        "RequireDeferredReference"
+       ],
+       [
+        [
+         {
+          "__dr": "ProfileGeminiWeakReferenceLink_user$normalization.graphql"
+         },
+         {
+          "__dr": "ProfileGeminiWeakReferenceLink.react"
+         }
+        ]
+       ]
+      ],
+      [
+       "RequireDeferredReference",
+       "unblock",
+       [],
+       [
+        [
+         "ProfileGeminiWeakReferenceLink_user$normalization.graphql",
+         "ProfileGeminiWeakReferenceLink.react"
+        ],
+        "sd"
+       ]
+      ],
+      [
+       "RequireDeferredReference",
+       "unblock",
+       [],
+       [
+        [
+         "ProfileGeminiWeakReferenceLink_user$normalization.graphql",
+         "ProfileGeminiWeakReferenceLink.react"
+        ],
+        "css"
+       ]
+      ]
+     ]
+    },
+    "allResources": [
+     "csr:_7_0_77"
+    ],
+    "tieredResources": {
+     "r": [
+      "csr:_7_0_77"
+     ],
+     "rdfds": [],
+     "rds": []
+    }
+   }
+  }
+ }
+}
