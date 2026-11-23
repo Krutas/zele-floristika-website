@@ -722,7 +722,7 @@ def deep_comments(driver, stories: dict, payloads_store: list, max_post_scroll: 
     """Open each post permalink and collect its full comment thread."""
     targets = sorted(
         [s for s in stories.values() if s.get("permalink") and s.get("comment_count", 0) > 0],
-        key=lambda s: -s["comment_count"])[:40]
+        key=lambda s: -s["comment_count"])[:120]
     print(f">> deep comments: {len(targets)} posts with comments")
     for idx, s in enumerate(targets):
         url = s["permalink"]
