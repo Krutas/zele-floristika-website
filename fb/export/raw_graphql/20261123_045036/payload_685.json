@@ -1,0 +1,564 @@
+{
+ "label": "VideoPlayerRelay_video$defer$InstreamVideoAdBreaksPlayer_video",
+ "path": [
+  "node",
+  "timeline_list_feed_units",
+  "edges",
+  1,
+  "node",
+  "attachments",
+  0,
+  "styles",
+  "attachment",
+  "media"
+ ],
+ "data": {
+  "id": "658348550192037",
+  "instream_extra_config": {
+   "instream_halo_delay_time_seconds": 3
+  },
+  "instream_video_ad_breaks_comet": null
+ },
+ "extensions": {
+  "prefetch_uris_v2": [
+   {
+    "uri": "https://scontent.fvno8-1.fna.fbcdn.net/v/t39.30808-1/885487421_122235462968294904_3025089720962493822_n.avif?stp=c310.310.1428.1428a_cp0_dst-jpg_tt6&cstp=mx1428x1428&ctp=s40x40&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=1QSinNNwuVMQ7kNvwH_TWx3&_nc_oc=AdqiiEkIxmeSOSsT15ELpWxXbV4W6lo_cg3bJHi2LCGKqOGARqpIDUWEzP00aKfN1z8&_nc_zt=24&_nc_ht=scontent.fvno8-1.fna&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&oh=00_AQSPNlx4ioWaBQWNMA8hhcMc8PLyXL4gIpAu6FcfX6GlZg&oe=6B09B471",
+    "label": null,
+    "width": null,
+    "height": null,
+    "surface": null
+   }
+  ],
+  "all_video_dash_prefetch_representations": [
+   {
+    "initial_representation_ids": [],
+    "representations": [
+     {
+      "representation_id": "1729271534663105v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.40.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNkCOWbJo47MNZV6UrDE2nmaNQ0PII_JoTPRGImMFkFssgTIhMjcV4LHHWdUVPs_6RCfLmHLJVpJt_HiZtLArKvS_Y7XIJ4DYBZ2Z13ClFyKA.mp4?_nc_cat=105&_nc_oc=Adq5FGQiLP2E1359IeZvAjsjuuCgBCigBHmlbvDR4FDYHk41CHWp7AgjmHEX25KqU4g&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=7y3C4Ln55dAQ7kNvwGUdCe4&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6NjU4MzQ4NTUwMTkyMDM3LCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxMzM2NTk5MjgwNTk3MDAxLCJhc3NldF9hZ2VfZGF5cyI6NjU2LCJ2aV91c2VjYXNlX2lkIjoxMDEyMiwiZHVyYXRpb25fcyI6MTUsImJpdHJhdGUiOjQxMDMxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRScMuOPz93tTT5Is1Js7eCYYcoVOrjYmD8pOFWb8bEoQ&oe=6B099807",
+      "bandwidth": 608244,
+      "height": 1434,
+      "width": 1080,
+      "playback_resolution_mos": "0:100,360:82.9,480:81.9,720:80.3,1080:77.8",
+      "playback_resolution_csvqm": "0:100,360:94.2,480:93.9,720:93.2,1080:92",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 381034
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271521329773v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.21.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNbIuNA2LY6O3inUo7Zbu4Cbp9tx7ntHfs2UJai15vUj3lPllTa5d41Bps_FTAzPY7SeGSgw5P2gFlYhIv8M41a07lTkQqlJEO8m7mOknvsUA.mp4?_nc_cat=103&_nc_oc=AdqUuk77DsYjR-ABdvE4PmzM8Xv0eAq1RS5ai7eqfJI0THworhlt8RN4cvO9NNNRm2w&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=VpF8LUYYBqcQ7kNvwFVyhxz&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMzYwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzE0NTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQTqwIa6XPAURt-B57jOoSul9unjKioLWoLyg0y1l8ZUvg&oe=6B09AE11",
+      "bandwidth": 98484,
+      "height": 478,
+      "width": 360,
+      "playback_resolution_mos": "0:100,360:72.8,480:68,720:59.8,1080:49.4",
+      "playback_resolution_csvqm": "0:100,360:87.4,480:82.9,720:75.1,1080:64.3",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 62434
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271537996438v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.30.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNK_XHs6hP58h8L-H9kgCj6vkdNWZN9w3HZAre7Q6XcrSzi3xAi-q2LxTsZgJ-SvsrkoUwfnIiX2XpSL__ZWooeNwYCxptrbljjoT6q2LG1bQ.mp4?_nc_cat=107&_nc_oc=AdrZjdmmDTBcl_Trx7MjWQKy1PAlh3OF7156MBkwHUI1wo60GKVodu8-Ohq0V-Y6L08&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=0Nswv3G8MtoQ7kNvwEs6sPK&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNTQwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MTYzMDI3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRhHBky_J8SSUOMGHyXa_cNPN6UYHsEhAzMKs9vW_2Tiw&oe=6B099581",
+      "bandwidth": 228589,
+      "height": 718,
+      "width": 540,
+      "playback_resolution_mos": "0:100,360:78.3,480:76.5,720:72.9,1080:66.6",
+      "playback_resolution_csvqm": "0:100,360:92.2,480:90.9,720:87.5,1080:81.6",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 143750
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271531329772v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.31.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO9kfU4e7DnOoB3rBmJctQbkK7RkCcgzY9Ibnq4c6vAbJMGSa4CAri68zmg6cCaJdROwmU9peWoiIE6kuiILNKLhv0CFiZfm7zfj23ov-E6pg.mp4?_nc_cat=104&_nc_oc=AdopuHDahPj4mmR3gAtkf4RmJrMem2kH5q48oOd4Zi9qsYRtXKOCizB9xEwSuZnpbf8&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=2r8i8I9vg7sQ7kNvwHt6rF5&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNzIwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MjY0MjIwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQSi4BNaGooNYvhnNdwp5_LID6fnWothd9PZ_TFnKdWIMQ&oe=6B09A79C",
+      "bandwidth": 386191,
+      "height": 956,
+      "width": 720,
+      "playback_resolution_mos": "0:100,360:82,480:80,720:77.8,1080:73.5",
+      "playback_resolution_csvqm": "0:100,360:93.9,480:93,720:92,1080:88.1",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 242251
+       }
+      ]
+     },
+     {
+      "representation_id": "916875883994653a",
+      "mime_type": "audio/mp4",
+      "codecs": "mp4a.40.5",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m412/AQMJjqAoYmZfFrEXqJOCFD0Ygeh1nOwdmKQ95W7W8bK8HhS1LFdHepltPXEiXOmIjafgt6VAN_Ata4JpdseaP2o.mp4?_nc_cat=110&_nc_oc=Ado8urCBD0qUsUxFwRC2Qqdv2lCN3UWVsrMUJAUrQ2uIDna1kNmtsvEr2FrFyISxi3E&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=KFuz7k88rkMQ7kNvwHIqo1L&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzA0MzcsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ss=7b2a8&_nc_enc=UvGgot6vEYaFrNCG_EaqzoO1NzNpQwqjbYXGck7FG9OEhTnDHGZMMJNc2G2Qcuw5Y7KQxfwkQzJHGvD8YOTqSi7R9GoFnn7taHFbe33Qv6QBj-Shezc8J9MkqRE&oh=00_AQQhvT655xfJ4wNlb4Uu_c3ubiAFN3T_Yi6byYOh8ipVEg&oe=6B09B460",
+      "bandwidth": 69929,
+      "height": 0,
+      "width": 0,
+      "playback_resolution_mos": "",
+      "playback_resolution_csvqm": "",
+      "segments": [
+       {
+        "start": 0,
+        "end": 823
+       },
+       {
+        "start": 824,
+        "end": 951
+       },
+       {
+        "start": 952,
+        "end": 22893
+       }
+      ]
+     }
+    ],
+    "video_id": "658348550192037",
+    "nextgendash": true
+   },
+   {
+    "initial_representation_ids": [],
+    "representations": [
+     {
+      "representation_id": "1729271534663105v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.40.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNkCOWbJo47MNZV6UrDE2nmaNQ0PII_JoTPRGImMFkFssgTIhMjcV4LHHWdUVPs_6RCfLmHLJVpJt_HiZtLArKvS_Y7XIJ4DYBZ2Z13ClFyKA.mp4?_nc_cat=105&_nc_oc=Adq5FGQiLP2E1359IeZvAjsjuuCgBCigBHmlbvDR4FDYHk41CHWp7AgjmHEX25KqU4g&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=7y3C4Ln55dAQ7kNvwGUdCe4&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6NjU4MzQ4NTUwMTkyMDM3LCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxMzM2NTk5MjgwNTk3MDAxLCJhc3NldF9hZ2VfZGF5cyI6NjU2LCJ2aV91c2VjYXNlX2lkIjoxMDEyMiwiZHVyYXRpb25fcyI6MTUsImJpdHJhdGUiOjQxMDMxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRScMuOPz93tTT5Is1Js7eCYYcoVOrjYmD8pOFWb8bEoQ&oe=6B099807",
+      "bandwidth": 608244,
+      "height": 1434,
+      "width": 1080,
+      "playback_resolution_mos": "0:100,360:82.9,480:81.9,720:80.3,1080:77.8",
+      "playback_resolution_csvqm": "0:100,360:94.2,480:93.9,720:93.2,1080:92",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 381034
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271521329773v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.21.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNbIuNA2LY6O3inUo7Zbu4Cbp9tx7ntHfs2UJai15vUj3lPllTa5d41Bps_FTAzPY7SeGSgw5P2gFlYhIv8M41a07lTkQqlJEO8m7mOknvsUA.mp4?_nc_cat=103&_nc_oc=AdqUuk77DsYjR-ABdvE4PmzM8Xv0eAq1RS5ai7eqfJI0THworhlt8RN4cvO9NNNRm2w&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=VpF8LUYYBqcQ7kNvwFVyhxz&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMzYwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzE0NTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQTqwIa6XPAURt-B57jOoSul9unjKioLWoLyg0y1l8ZUvg&oe=6B09AE11",
+      "bandwidth": 98484,
+      "height": 478,
+      "width": 360,
+      "playback_resolution_mos": "0:100,360:72.8,480:68,720:59.8,1080:49.4",
+      "playback_resolution_csvqm": "0:100,360:87.4,480:82.9,720:75.1,1080:64.3",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 62434
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271537996438v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.30.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNK_XHs6hP58h8L-H9kgCj6vkdNWZN9w3HZAre7Q6XcrSzi3xAi-q2LxTsZgJ-SvsrkoUwfnIiX2XpSL__ZWooeNwYCxptrbljjoT6q2LG1bQ.mp4?_nc_cat=107&_nc_oc=AdrZjdmmDTBcl_Trx7MjWQKy1PAlh3OF7156MBkwHUI1wo60GKVodu8-Ohq0V-Y6L08&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=0Nswv3G8MtoQ7kNvwEs6sPK&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNTQwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MTYzMDI3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRhHBky_J8SSUOMGHyXa_cNPN6UYHsEhAzMKs9vW_2Tiw&oe=6B099581",
+      "bandwidth": 228589,
+      "height": 718,
+      "width": 540,
+      "playback_resolution_mos": "0:100,360:78.3,480:76.5,720:72.9,1080:66.6",
+      "playback_resolution_csvqm": "0:100,360:92.2,480:90.9,720:87.5,1080:81.6",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 143750
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271531329772v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.31.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO9kfU4e7DnOoB3rBmJctQbkK7RkCcgzY9Ibnq4c6vAbJMGSa4CAri68zmg6cCaJdROwmU9peWoiIE6kuiILNKLhv0CFiZfm7zfj23ov-E6pg.mp4?_nc_cat=104&_nc_oc=AdopuHDahPj4mmR3gAtkf4RmJrMem2kH5q48oOd4Zi9qsYRtXKOCizB9xEwSuZnpbf8&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=2r8i8I9vg7sQ7kNvwHt6rF5&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNzIwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MjY0MjIwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQSi4BNaGooNYvhnNdwp5_LID6fnWothd9PZ_TFnKdWIMQ&oe=6B09A79C",
+      "bandwidth": 386191,
+      "height": 956,
+      "width": 720,
+      "playback_resolution_mos": "0:100,360:82,480:80,720:77.8,1080:73.5",
+      "playback_resolution_csvqm": "0:100,360:93.9,480:93,720:92,1080:88.1",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 242251
+       }
+      ]
+     },
+     {
+      "representation_id": "916875883994653a",
+      "mime_type": "audio/mp4",
+      "codecs": "mp4a.40.5",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m412/AQMJjqAoYmZfFrEXqJOCFD0Ygeh1nOwdmKQ95W7W8bK8HhS1LFdHepltPXEiXOmIjafgt6VAN_Ata4JpdseaP2o.mp4?_nc_cat=110&_nc_oc=Ado8urCBD0qUsUxFwRC2Qqdv2lCN3UWVsrMUJAUrQ2uIDna1kNmtsvEr2FrFyISxi3E&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=KFuz7k88rkMQ7kNvwHIqo1L&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzA0MzcsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ss=7b2a8&_nc_enc=UvGgot6vEYaFrNCG_EaqzoO1NzNpQwqjbYXGck7FG9OEhTnDHGZMMJNc2G2Qcuw5Y7KQxfwkQzJHGvD8YOTqSi7R9GoFnn7taHFbe33Qv6QBj-Shezc8J9MkqRE&oh=00_AQQhvT655xfJ4wNlb4Uu_c3ubiAFN3T_Yi6byYOh8ipVEg&oe=6B09B460",
+      "bandwidth": 69929,
+      "height": 0,
+      "width": 0,
+      "playback_resolution_mos": "",
+      "playback_resolution_csvqm": "",
+      "segments": [
+       {
+        "start": 0,
+        "end": 823
+       },
+       {
+        "start": 824,
+        "end": 951
+       },
+       {
+        "start": 952,
+        "end": 22893
+       }
+      ]
+     }
+    ],
+    "video_id": "658348550192037",
+    "nextgendash": true
+   },
+   {
+    "initial_representation_ids": [],
+    "representations": [
+     {
+      "representation_id": "1729271534663105v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.40.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNkCOWbJo47MNZV6UrDE2nmaNQ0PII_JoTPRGImMFkFssgTIhMjcV4LHHWdUVPs_6RCfLmHLJVpJt_HiZtLArKvS_Y7XIJ4DYBZ2Z13ClFyKA.mp4?_nc_cat=105&_nc_oc=Adq5FGQiLP2E1359IeZvAjsjuuCgBCigBHmlbvDR4FDYHk41CHWp7AgjmHEX25KqU4g&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=7y3C4Ln55dAQ7kNvwGUdCe4&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6NjU4MzQ4NTUwMTkyMDM3LCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxMzM2NTk5MjgwNTk3MDAxLCJhc3NldF9hZ2VfZGF5cyI6NjU2LCJ2aV91c2VjYXNlX2lkIjoxMDEyMiwiZHVyYXRpb25fcyI6MTUsImJpdHJhdGUiOjQxMDMxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRScMuOPz93tTT5Is1Js7eCYYcoVOrjYmD8pOFWb8bEoQ&oe=6B099807",
+      "bandwidth": 608244,
+      "height": 1434,
+      "width": 1080,
+      "playback_resolution_mos": "0:100,360:82.9,480:81.9,720:80.3,1080:77.8",
+      "playback_resolution_csvqm": "0:100,360:94.2,480:93.9,720:93.2,1080:92",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 381034
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271521329773v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.21.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNbIuNA2LY6O3inUo7Zbu4Cbp9tx7ntHfs2UJai15vUj3lPllTa5d41Bps_FTAzPY7SeGSgw5P2gFlYhIv8M41a07lTkQqlJEO8m7mOknvsUA.mp4?_nc_cat=103&_nc_oc=AdqUuk77DsYjR-ABdvE4PmzM8Xv0eAq1RS5ai7eqfJI0THworhlt8RN4cvO9NNNRm2w&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=VpF8LUYYBqcQ7kNvwFVyhxz&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMzYwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzE0NTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQTqwIa6XPAURt-B57jOoSul9unjKioLWoLyg0y1l8ZUvg&oe=6B09AE11",
+      "bandwidth": 98484,
+      "height": 478,
+      "width": 360,
+      "playback_resolution_mos": "0:100,360:72.8,480:68,720:59.8,1080:49.4",
+      "playback_resolution_csvqm": "0:100,360:87.4,480:82.9,720:75.1,1080:64.3",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 62434
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271537996438v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.30.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNK_XHs6hP58h8L-H9kgCj6vkdNWZN9w3HZAre7Q6XcrSzi3xAi-q2LxTsZgJ-SvsrkoUwfnIiX2XpSL__ZWooeNwYCxptrbljjoT6q2LG1bQ.mp4?_nc_cat=107&_nc_oc=AdrZjdmmDTBcl_Trx7MjWQKy1PAlh3OF7156MBkwHUI1wo60GKVodu8-Ohq0V-Y6L08&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=0Nswv3G8MtoQ7kNvwEs6sPK&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNTQwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MTYzMDI3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRhHBky_J8SSUOMGHyXa_cNPN6UYHsEhAzMKs9vW_2Tiw&oe=6B099581",
+      "bandwidth": 228589,
+      "height": 718,
+      "width": 540,
+      "playback_resolution_mos": "0:100,360:78.3,480:76.5,720:72.9,1080:66.6",
+      "playback_resolution_csvqm": "0:100,360:92.2,480:90.9,720:87.5,1080:81.6",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 143750
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271531329772v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.31.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO9kfU4e7DnOoB3rBmJctQbkK7RkCcgzY9Ibnq4c6vAbJMGSa4CAri68zmg6cCaJdROwmU9peWoiIE6kuiILNKLhv0CFiZfm7zfj23ov-E6pg.mp4?_nc_cat=104&_nc_oc=AdopuHDahPj4mmR3gAtkf4RmJrMem2kH5q48oOd4Zi9qsYRtXKOCizB9xEwSuZnpbf8&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=2r8i8I9vg7sQ7kNvwHt6rF5&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNzIwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MjY0MjIwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQSi4BNaGooNYvhnNdwp5_LID6fnWothd9PZ_TFnKdWIMQ&oe=6B09A79C",
+      "bandwidth": 386191,
+      "height": 956,
+      "width": 720,
+      "playback_resolution_mos": "0:100,360:82,480:80,720:77.8,1080:73.5",
+      "playback_resolution_csvqm": "0:100,360:93.9,480:93,720:92,1080:88.1",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 242251
+       }
+      ]
+     },
+     {
+      "representation_id": "916875883994653a",
+      "mime_type": "audio/mp4",
+      "codecs": "mp4a.40.5",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m412/AQMJjqAoYmZfFrEXqJOCFD0Ygeh1nOwdmKQ95W7W8bK8HhS1LFdHepltPXEiXOmIjafgt6VAN_Ata4JpdseaP2o.mp4?_nc_cat=110&_nc_oc=Ado8urCBD0qUsUxFwRC2Qqdv2lCN3UWVsrMUJAUrQ2uIDna1kNmtsvEr2FrFyISxi3E&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=KFuz7k88rkMQ7kNvwHIqo1L&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzA0MzcsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ss=7b2a8&_nc_enc=UvGgot6vEYaFrNCG_EaqzoO1NzNpQwqjbYXGck7FG9OEhTnDHGZMMJNc2G2Qcuw5Y7KQxfwkQzJHGvD8YOTqSi7R9GoFnn7taHFbe33Qv6QBj-Shezc8J9MkqRE&oh=00_AQQhvT655xfJ4wNlb4Uu_c3ubiAFN3T_Yi6byYOh8ipVEg&oe=6B09B460",
+      "bandwidth": 69929,
+      "height": 0,
+      "width": 0,
+      "playback_resolution_mos": "",
+      "playback_resolution_csvqm": "",
+      "segments": [
+       {
+        "start": 0,
+        "end": 823
+       },
+       {
+        "start": 824,
+        "end": 951
+       },
+       {
+        "start": 952,
+        "end": 22893
+       }
+      ]
+     }
+    ],
+    "video_id": "658348550192037",
+    "nextgendash": true
+   },
+   {
+    "initial_representation_ids": [],
+    "representations": [
+     {
+      "representation_id": "1729271534663105v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.40.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNkCOWbJo47MNZV6UrDE2nmaNQ0PII_JoTPRGImMFkFssgTIhMjcV4LHHWdUVPs_6RCfLmHLJVpJt_HiZtLArKvS_Y7XIJ4DYBZ2Z13ClFyKA.mp4?_nc_cat=105&_nc_oc=Adq5FGQiLP2E1359IeZvAjsjuuCgBCigBHmlbvDR4FDYHk41CHWp7AgjmHEX25KqU4g&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=7y3C4Ln55dAQ7kNvwGUdCe4&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMTA4MHAiLCJ2aWRlb19pZCI6NjU4MzQ4NTUwMTkyMDM3LCJvaWxfdXJsZ2VuX2FwcF9pZCI6MCwiY2xpZW50X25hbWUiOiJ1bmtub3duIiwieHB2X2Fzc2V0X2lkIjoxMzM2NTk5MjgwNTk3MDAxLCJhc3NldF9hZ2VfZGF5cyI6NjU2LCJ2aV91c2VjYXNlX2lkIjoxMDEyMiwiZHVyYXRpb25fcyI6MTUsImJpdHJhdGUiOjQxMDMxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRScMuOPz93tTT5Is1Js7eCYYcoVOrjYmD8pOFWb8bEoQ&oe=6B099807",
+      "bandwidth": 608244,
+      "height": 1434,
+      "width": 1080,
+      "playback_resolution_mos": "0:100,360:82.9,480:81.9,720:80.3,1080:77.8",
+      "playback_resolution_csvqm": "0:100,360:94.2,480:93.9,720:93.2,1080:92",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 381034
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271521329773v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.21.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNbIuNA2LY6O3inUo7Zbu4Cbp9tx7ntHfs2UJai15vUj3lPllTa5d41Bps_FTAzPY7SeGSgw5P2gFlYhIv8M41a07lTkQqlJEO8m7mOknvsUA.mp4?_nc_cat=103&_nc_oc=AdqUuk77DsYjR-ABdvE4PmzM8Xv0eAq1RS5ai7eqfJI0THworhlt8RN4cvO9NNNRm2w&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=VpF8LUYYBqcQ7kNvwFVyhxz&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfMzYwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzE0NTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQTqwIa6XPAURt-B57jOoSul9unjKioLWoLyg0y1l8ZUvg&oe=6B09AE11",
+      "bandwidth": 98484,
+      "height": 478,
+      "width": 360,
+      "playback_resolution_mos": "0:100,360:72.8,480:68,720:59.8,1080:49.4",
+      "playback_resolution_csvqm": "0:100,360:87.4,480:82.9,720:75.1,1080:64.3",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 62434
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271537996438v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.30.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQNK_XHs6hP58h8L-H9kgCj6vkdNWZN9w3HZAre7Q6XcrSzi3xAi-q2LxTsZgJ-SvsrkoUwfnIiX2XpSL__ZWooeNwYCxptrbljjoT6q2LG1bQ.mp4?_nc_cat=107&_nc_oc=AdrZjdmmDTBcl_Trx7MjWQKy1PAlh3OF7156MBkwHUI1wo60GKVodu8-Ohq0V-Y6L08&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=0Nswv3G8MtoQ7kNvwEs6sPK&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNTQwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MTYzMDI3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQRhHBky_J8SSUOMGHyXa_cNPN6UYHsEhAzMKs9vW_2Tiw&oe=6B099581",
+      "bandwidth": 228589,
+      "height": 718,
+      "width": 540,
+      "playback_resolution_mos": "0:100,360:78.3,480:76.5,720:72.9,1080:66.6",
+      "playback_resolution_csvqm": "0:100,360:92.2,480:90.9,720:87.5,1080:81.6",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 143750
+       }
+      ]
+     },
+     {
+      "representation_id": "1729271531329772v",
+      "mime_type": "video/mp4",
+      "codecs": "vp09.00.31.08.01.02.02.02.00",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m366/AQO9kfU4e7DnOoB3rBmJctQbkK7RkCcgzY9Ibnq4c6vAbJMGSa4CAri68zmg6cCaJdROwmU9peWoiIE6kuiILNKLhv0CFiZfm7zfj23ov-E6pg.mp4?_nc_cat=104&_nc_oc=AdopuHDahPj4mmR3gAtkf4RmJrMem2kH5q48oOd4Zi9qsYRtXKOCizB9xEwSuZnpbf8&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=2r8i8I9vg7sQ7kNvwHt6rF5&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfdnA5LWJhc2ljLWdlbjJfNzIwcCIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6MjY0MjIwLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_ss=7b2a8&_nc_map=urlgen_bucketless&_nc_zt=28&oh=00_AQSi4BNaGooNYvhnNdwp5_LID6fnWothd9PZ_TFnKdWIMQ&oe=6B09A79C",
+      "bandwidth": 386191,
+      "height": 956,
+      "width": 720,
+      "playback_resolution_mos": "0:100,360:82,480:80,720:77.8,1080:73.5",
+      "playback_resolution_csvqm": "0:100,360:93.9,480:93,720:92,1080:88.1",
+      "segments": [
+       {
+        "start": 0,
+        "end": 814
+       },
+       {
+        "start": 815,
+        "end": 882
+       },
+       {
+        "start": 883,
+        "end": 242251
+       }
+      ]
+     },
+     {
+      "representation_id": "916875883994653a",
+      "mime_type": "audio/mp4",
+      "codecs": "mp4a.40.5",
+      "base_url": "https://scontent.fvno8-1.fna.fbcdn.net/o1/v/t2/f2/m412/AQMJjqAoYmZfFrEXqJOCFD0Ygeh1nOwdmKQ95W7W8bK8HhS1LFdHepltPXEiXOmIjafgt6VAN_Ata4JpdseaP2o.mp4?_nc_cat=110&_nc_oc=Ado8urCBD0qUsUxFwRC2Qqdv2lCN3UWVsrMUJAUrQ2uIDna1kNmtsvEr2FrFyISxi3E&_nc_sid=9ca052&_nc_ht=scontent.fvno8-1.fna.fbcdn.net&_nc_ohc=KFuz7k88rkMQ7kNvwHIqo1L&efg=eyJ2ZW5jb2RlX3RhZyI6ImRhc2hfbG5faGVhYWNfdmJyM19hdWRpbyIsInZpZGVvX2lkIjo2NTgzNDg1NTAxOTIwMzcsIm9pbF91cmxnZW5fYXBwX2lkIjowLCJjbGllbnRfbmFtZSI6InVua25vd24iLCJ4cHZfYXNzZXRfaWQiOjEzMzY1OTkyODA1OTcwMDEsImFzc2V0X2FnZV9kYXlzIjo2NTYsInZpX3VzZWNhc2VfaWQiOjEwMTIyLCJkdXJhdGlvbl9zIjoxNSwiYml0cmF0ZSI6NzA0MzcsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&_nc_gid=ij0sQtc94w3cpCg-dEqmTQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ss=7b2a8&_nc_enc=UvGgot6vEYaFrNCG_EaqzoO1NzNpQwqjbYXGck7FG9OEhTnDHGZMMJNc2G2Qcuw5Y7KQxfwkQzJHGvD8YOTqSi7R9GoFnn7taHFbe33Qv6QBj-Shezc8J9MkqRE&oh=00_AQQhvT655xfJ4wNlb4Uu_c3ubiAFN3T_Yi6byYOh8ipVEg&oe=6B09B460",
+      "bandwidth": 69929,
+      "height": 0,
+      "width": 0,
+      "playback_resolution_mos": "",
+      "playback_resolution_csvqm": "",
+      "segments": [
+       {
+        "start": 0,
+        "end": 823
+       },
+       {
+        "start": 824,
+        "end": 951
+       },
+       {
+        "start": 952,
+        "end": 22893
+       }
+      ]
+     }
+    ],
+    "video_id": "658348550192037",
+    "nextgendash": true
+   }
+  ],
+  "is_final": false
+ }
+}
