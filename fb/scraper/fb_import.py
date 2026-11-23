@@ -31,6 +31,11 @@ def ensure_db() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        conn.execute("ALTER TABLE comments ADD COLUMN author_url TEXT")
+    except sqlite3.OperationalError:
+        pass  # column already exists
+    conn.commit()
     return conn
 
 
