@@ -41,9 +41,15 @@ def render() -> str:
         ch = []
         for c in comments:
             when = (c.get("created_at_iso") or "")[:10]
+            photo = c.get("author_photo")
+            img = (f'<img class="av" loading="lazy" src="{escape(photo)}" alt="">'
+                   if photo else '<span class="av av0"></span>')
+            who = escape(c.get("author_name") or "—")
+            url = c.get("author_url")
+            who_html = f'<a href="{escape(url)}">{who}</a>' if url else who
             ch.append(
-                f'<div class="cmt"><b>{escape(c.get("author_name") or "—")}</b>'
-                f'<span class="when">{when}</span><br>{escape(c.get("text") or "")}</div>')
+                f'<div class="cmt">{img}<div><b>{who_html}</b>'
+                f'<span class="when">{when}</span><br>{escape(c.get("text") or "")}</div></div>')
         comments_html = f'<div class="cmts">{"".join(ch)}</div>' if ch else ""
         cards.append(f"""
 <details class="card" open>
@@ -71,7 +77,10 @@ summary .stats{{color:#65686c;font-size:14px;white-space:nowrap}}
 .imgs{{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}}
 .imgs img{{width:180px;height:180px;object-fit:cover;border-radius:8px}}
 .cmts{{margin-top:8px;border-top:1px solid #e4e6eb;padding-top:8px}}
-.cmt{{background:#f0f2f5;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:14px}}
+.cmt{{background:#f0f2f5;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}}
+.cmt>div{{flex:1}}
+.av{{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:#ccd0d5}}
+.av0{{display:inline-block}}
 .cmt .when{{margin-left:6px;color:#8a8d91;font-size:11px}}
 .count{{display:inline-block;background:#fff;color:#1c1e21;border-radius:14px;padding:2px 10px;margin-right:6px;font-size:13px}}
 </style></head><body>

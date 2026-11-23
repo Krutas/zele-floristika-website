@@ -32,8 +32,11 @@ def fetch_export() -> dict:
             "SELECT reaction_type, count FROM reactions WHERE post_id = ? ORDER BY count DESC",
             (p["id"],)).fetchall()
         comments = conn.execute(
-            "SELECT id, parent_id, author_id, author_name, text, created_at_epoch, created_at_iso, "
-            "reaction_total, reply_total FROM comments WHERE post_id = ? ORDER BY created_at_epoch",
+            "SELECT c.id, c.parent_id, c.author_id, c.author_name, c.text, c.created_at_epoch, "
+            "c.created_at_iso, c.reaction_total, c.reply_total, "
+            "pe.avatar_file AS author_photo, pe.profile_url AS author_url, pe.name AS author_name2 "
+            "FROM comments c LEFT JOIN people pe ON pe.author_id = c.author_id "
+            "WHERE c.post_id = ? ORDER BY c.created_at_epoch",
             (p["id"],)).fetchall()
         out_posts.append({
             "id": p["id"],
@@ -49,7 +52,16 @@ def fetch_export() -> dict:
             "share_count": p["share_total"],
             "media": [{"type": m["media_type"], "uri": m["uri"], "file": m["file_path"],
                        "downloaded_at": m["downloaded_at"]} for m in media],
-            "comments": [dict(c) for c in comments],
+            "comments": [{
+                "id": c["id"], "parent_id": c["parent_id"],
+                "author_id": c["author_id"],
+                "author_name": c["author_name"] or c["author_name2"],
+                "author_photo": c["author_photo"],
+                "author_url": c["author_url"],
+                "text": c["text"], "created_at_epoch": c["created_at_epoch"],
+                "created_at_iso": c["created_at_iso"],
+                "reaction_total": c["reaction_total"], "reply_total": c["reply_total"],
+            } for c in comments],
             "first_seen_at": p["first_seen_at"],
             "last_seen_at": p["last_seen_at"],
         })

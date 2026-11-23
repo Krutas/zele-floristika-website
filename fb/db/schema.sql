@@ -92,6 +92,17 @@ CREATE TABLE IF NOT EXISTS replies (
     created_at  TEXT NOT NULL
 );
 
+-- Every person seen (page owner, commenters): profile link + avatar photo.
+CREATE TABLE IF NOT EXISTS people (
+    author_id     TEXT PRIMARY KEY,             -- Facebook user/page id
+    name          TEXT,
+    profile_url   TEXT,
+    avatar_uri    TEXT,                         -- facebook CDN url of profile photo
+    avatar_file   TEXT,                         -- local path media/avatars/<id>.<ext>
+    first_seen_at TEXT NOT NULL,
+    last_seen_at  TEXT NOT NULL
+);
+
 -- One row per scrape import / website push, with JSON stats.
 CREATE TABLE IF NOT EXISTS sync_runs (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
