@@ -63,9 +63,7 @@ def make_driver(chrome_path: str | None, headless: bool, profile_dir: Path,
     opts.add_argument("--lang=en-US")
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
-    opts.add_argument("--window-size=470,940")
-    opts.add_argument("--user-agent=Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 "
-                     "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
+    opts.add_argument("--window-size=1280,1800")
     opts.add_argument("--disable-notifications")
     opts.add_argument("--disable-blink-features=AutomationControlled")
     opts.add_experimental_option("excludeSwitches", ["enable-automation"])
@@ -81,11 +79,54 @@ def make_driver(chrome_path: str | None, headless: bool, profile_dir: Path,
 
 
 def looks_like_login(driver) -> bool:
+    # NOTE: the 'Open app'/header-wall variant is checked against visible body
+    # text, not raw HTML (raw HTML of the react shell always contains login bits).
+    try:
+        body_text = driver.find_element(By.TAG_NAME, "body").text.lower()
+    except Exception:
+        body_text = ""
+    if body_text.startswith("log in\n") or "get the full experience" in body_text:
+        return True
     html = driver.page_source.lower()
     if "m_login_email" in html or 'name="email"' in html and "login" in html.split("<body", 1)[-1][:4000]:
         return True
     if "you must log in to continue" in html:
         return True
+    return False
+
+
+def accept_cookie_consent(driver) -> bool:
+    """Click through Facebook's cookie-consent dialog if present.
+
+    Returns True when a dialog was found and a choice was clicked.
+    """
+    html = driver.page_source
+    if "Allow the use of cookies" not in html and "cookies" not in html.lower()[:60000]:
+        return False
+    from selenium.webdriver.common.by import By as _By
+    candidates = driver.find_elements(
+        _By.XPATH,
+        "//div[@role='button' and contains(translate(., 'ALLOW', 'allow'), 'allow')] "
+        "| //button[contains(translate(., 'ALLOW', 'allow'), 'allow')] "
+        "| //a[contains(translate(., 'ALLOW', 'allow'), 'allow')]")
+    try:
+        for el in candidates:
+            label = (el.text or "").strip().lower()
+            if "allow all" in label or label in ("allow", "allow cookies", "accept all", "accept"):
+                driver.execute_script("arguments[0].click();", el)
+                print(">> cookie consent: clicked", repr((el.text or "").strip()))
+                time.sleep(2)
+                return True
+    except Exception:
+        pass
+    try:
+        for el in candidates:
+            driver.execute_script("arguments[0].click();", el)
+            print(">> cookie consent: clicked first allow-ish button")
+            time.sleep(2)
+            return True
+    except Exception:
+        pass
     return False
 
 
@@ -112,41 +153,80 @@ def wait_for_login(driver, pid: str, interactive: bool = True):
 
 
 def capture_graphql(driver) -> list[dict]:
-    """Return parsed GraphQL JSON bodies from the performance log."""
+    """Return parsed GraphQL JSON bodies from the performance log.
+
+    Large feed responses stream: fetch bodies only after Network.loadingFinished.
+    """
     payloads = []
     try:
         entries = driver.get_log("performance")
     except Exception:
         return payloads
+    pending: dict[str, str] = {}   # requestId -> url (headers seen)
     for entry in entries:
         try:
             msg = json.loads(entry["message"])["message"]
         except Exception:
             continue
         method = msg.get("method", "")
+        params = msg.get("params", {})
         if method == "Network.responseReceived":
-            resp = msg.get("params", {}).get("response", {})
+            resp = params.get("response", {})
             url = resp.get("url", "")
-            if "graphql" not in url.lower() or resp.get("status") != 200:
-                continue
-            rid = msg.get("params", {}).get("requestId")
-            if not rid:
-                continue
-            try:
-                body = driver.execute_cdp_cmd("Network.getResponseBody", {"requestId": rid})
-            except Exception:
-                continue
-            text = body.get("body", "")
-            if body.get("base64Encoded"):
-                try:
-                    text = base64.b64decode(text).decode("utf-8", "replace")
-                except Exception:
-                    continue
-            try:
-                payloads.append(json.loads(text))
-            except Exception:
-                payloads.append({"_unparsed": text[:2000]})
+            rid = params.get("requestId")
+            if "graphql" in url.lower() and resp.get("status") == 200 and rid:
+                pending[rid] = url
+        elif method == "Network.loadingFinished":
+            rid = params.get("requestId")
+            if rid in pending:
+                url = pending.pop(rid)
+                text = None
+                for attempt in range(3):
+                    try:
+                        body = driver.execute_cdp_cmd(
+                            "Network.getResponseBody", {"requestId": rid})
+                    except Exception:
+                        time.sleep(0.4)
+                        continue
+                    text = body.get("body", "")
+                    if body.get("base64Encoded"):
+                        try:
+                            text = base64.b64decode(text).decode("utf-8", "replace")
+                        except Exception:
+                            text = None
+                    try:
+                        for chunk in iter_json_stream(text):
+                            payloads.append(chunk)
+                        text = None  # parsed, done
+                        break
+                    except Exception:
+                        time.sleep(0.4)
+                if text is not None:
+                    payloads.append({"_unparsed": text[:4000]})
+        else:
+            continue
+    # headers seen but no finish event yet (usually next round gets it)
     return payloads
+
+
+def iter_json_stream(text: str) -> list[dict]:
+    """Facebook sometimes concatenates multiple JSON objects in one response;
+    split them into individual payloads (raw_decode handles any separator)."""
+    out: list[dict] = []
+    dec = json.JSONDecoder()
+    idx, n = 0, len(text)
+    while idx < n:
+        while idx < n and text[idx] in " \r\n\t":
+            idx += 1
+        if idx >= n:
+            break
+        try:
+            obj, end = dec.raw_decode(text, idx)
+        except Exception:
+            break
+        out.append(obj)
+        idx = end
+    return out if out else [{"_unparsed": text[:4000]}]
 
 
 def iterate(obj):
@@ -175,6 +255,182 @@ def pick_story_message(d: dict) -> str:
     if isinstance(msg, str):
         return msg
     return ""
+
+
+_fb_map_cache: dict[str, str] = {}  # feedback id -> post id, accumulated across payloads
+
+
+def _b64_or_none(s):
+    import base64
+    if not isinstance(s, str):
+        return None
+    try:
+        return base64.b64decode(s + "=" * (-len(s) % 4)).decode("utf-8", "replace")
+    except Exception:
+        return None
+
+
+def _count_of(v) -> int | None:
+    if isinstance(v, dict):
+        v = v.get("count")
+    if isinstance(v, str):
+        digits = "".join(ch for ch in v if ch.isdigit())
+        return int(digits) if digits else None
+    if isinstance(v, (int, float)):
+        return int(v)
+    return None
+
+
+def extract_timeline_payload(pl: dict) -> tuple[dict, dict, dict]:
+    """Extract (stories, comments, feedback_counts_by_post) from one payload.
+
+    Shapes (desktop timeline feed, observed 2026-11):
+      - Story nodes: __typename=Story, post_id, creation_time,
+        comet_sections.content (message texts), permalink_url, attachments.
+      - UFI feedback nodes: reaction_count/{share_count}/{comment_count}
+        dicts, id = base64 'feedback:...' matching an adapter node that
+        carries subscription_target_id = numeric post id.
+      - Comment nodes: base64 id 'comment:<post>_<c>', body.text, author.
+    """
+    stories: dict[str, dict] = {}
+    comments: dict[str, dict] = {}
+    fb_map: dict[str, str] = {}       # feedback b64 id -> numeric post id
+    fb_counts: dict[str, dict] = {}   # feedback b64 id -> counts
+
+    def rec(node, ctx_fb: str | None, depth: int):
+        if depth > 40 or not isinstance(node, dict):
+            return
+        nid = node.get("id")
+        fb_here = ctx_fb
+        if isinstance(nid, str) and nid.startswith("ZmVlZGJhY2s6"):
+            target = node.get("subscription_target_id")
+            if target:
+                fb_map[nid] = str(target)
+            fb_here = nid
+            comments_node = node.get("comments")
+            counts = {
+                "reaction": _count_of(node.get("reaction_count")),
+                "share": _count_of(node.get("share_count"))
+                or _count_of(node.get("share_count_reduced")),
+                "comment": (_count_of(comments_node.get("total_count"))
+                            if isinstance(comments_node, dict) else None)
+                or _count_of(node.get("comment_count"))
+                or _count_of(node.get("total_comment_posts"))
+                or _count_of(node.get("aggregated_comment_count")),
+            }
+            if any(c is not None for c in counts.values()):
+                acc = fb_counts.setdefault(nid, {})
+                for k, v in counts.items():
+                    if v is not None:
+                        acc[k] = max(acc.get(k, v), v)
+        # comment total may sit on related feedback-context nodes; attribute to
+        # the nearest enclosing feedback id
+        cm_node = node.get("comments")
+        if fb_here and isinstance(cm_node, dict) and _count_of(cm_node.get("total_count")) is not None:
+            acc = fb_counts.setdefault(fb_here, {})
+            acc["comment"] = max(acc.get("comment", 0), _count_of(cm_node.get("total_count")))
+        typ = node.get("__typename")
+        if typ == "Story" and node.get("post_id"):
+            pid = str(node["post_id"])
+            text = None
+            cs = node.get("comet_sections") or {}
+            content = cs.get("content")
+            if isinstance(content, dict):
+                seen_texts = []
+                for m in iterate(content):
+                    if isinstance(m, dict) and isinstance(m.get("message"), dict):
+                        t = m["message"].get("text")
+                        if isinstance(t, str) and t.strip() and t not in seen_texts:
+                            seen_texts.append(t)
+                if seen_texts:
+                    text = "\n".join(seen_texts)
+            created = node.get("creation_time")
+            permalink = node.get("permalink_url") if isinstance(node.get("permalink_url"), str) else None
+            s = stories.setdefault(pid, {
+                "id": pid,
+                "text": text,
+                "created_at_epoch": int(created) if isinstance(created, (int, float)) else None,
+                "created_at_iso": datetime.fromtimestamp(created, timezone.utc).isoformat()
+                if isinstance(created, (int, float)) and 0 < created < 2000000000 else None,
+                "permalink": permalink,
+                "reactions": {"total": 0, "by_type": {}},
+                "comment_count": 0,
+                "share_count": 0,
+                "media": extract_media(node),
+                "comments": [],
+                "_source": "graphql_timeline",
+            })
+            if text and not s["text"]:
+                s["text"] = text
+            if permalink and not s["permalink"]:
+                s["permalink"] = permalink
+            if s["created_at_epoch"] is None:
+                s["created_at_epoch"] = int(created) if isinstance(created, (int, float)) else None
+            for m in extract_media(node):
+                if all(m["uri"] != old["uri"] for old in s["media"]):
+                    s["media"].append(m)
+        c = comment_from_node(node, None)
+        if c:
+            raw = _b64_or_none(c["id"])
+            if raw and raw.startswith("comment:"):
+                parts = raw.split(":")[1].split("_")
+                if len(parts) >= 2:
+                    c["post_id"] = parts[0]
+            # comment reaction total: feedback.reactors.count_reduced / count
+            cf = c.pop("_fb", None)
+            if cf is None:
+                inner = node.get("feedback")
+                if isinstance(inner, dict):
+                    cf = inner
+            rt = 0
+            if isinstance(cf, dict):
+                reactors = cf.get("reactors")
+                if isinstance(reactors, dict):
+                    rt = _count_of(reactors.get("count_reduced")) or _count_of(reactors.get("count")) or 0
+            c["reaction_total"] = rt
+            old = comments.get(c["id"])
+            if old:
+                c = {**old, **{k: v for k, v in c.items() if v is not None}}
+            comments[c["id"]] = c
+        for v in node.values():
+            rec(v, fb_here, depth + 1)
+        # also descend into lists (Feedback edges arrays etc.)
+        for k, v in list(node.items()):
+            if k.startswith("__"):
+                continue
+            if isinstance(v, list):
+                rec_list(v, fb_here, depth + 1)
+
+    def rec_list(lst, ctx_fb: str | None, depth: int):
+        if depth > 40 or not isinstance(lst, list):
+            return
+        for item in lst:
+            rec(item, ctx_fb, depth + 1)
+
+    rec(pl, None, 0)
+    _fb_map_cache.update(fb_map)
+
+    # bind feedback counts -> stories
+    for fbid, counts in fb_counts.items():
+        pid = fb_map.get(fbid)
+        if pid is None and len(stories) == 1:
+            pid = next(iter(stories))
+        if pid and pid in stories:
+            s = stories[pid]
+            if counts.get("reaction") is not None:
+                s["reactions"]["total"] = max(s["reactions"]["total"], counts["reaction"])
+                s["reactions"]["by_type"].setdefault("LIKE", s["reactions"]["total"])
+            if counts.get("comment") is not None:
+                s["comment_count"] = max(s["comment_count"], counts["comment"])
+            if counts.get("share") is not None:
+                s["share_count"] = max(s["share_count"], counts["share"])
+
+    # bind comments to stories
+    for c in comments.values():
+        pid = c.get("post_id")
+        if pid and pid in stories and all(x["id"] != c["id"] for x in stories[pid]["comments"]):
+            stories[pid]["comments"].append({k: v for k, v in c.items() if not k.startswith("_")})
+    return stories, comments, fb_counts
 
 
 def story_from_node(d: dict, pid_hint: str | None = None) -> dict | None:
@@ -296,6 +552,34 @@ def parse_payloads(payloads: list) -> tuple[dict, dict]:
     """Extract stories and comments from a list of GraphQL payloads."""
     stories: dict[str, dict] = {}
     comments: dict[str, dict] = {}
+    all_fb_counts: dict[str, dict] = {}
+    for pl in payloads:
+        ts, tc, fp_counts = extract_timeline_payload(pl)
+        for fbid, c in fp_counts.items():
+            acc = all_fb_counts.setdefault(fbid, {})
+            for k, v in c.items():
+                acc[k] = max(acc.get(k, v), v)
+        if ts or tc:
+            for k, v in ts.items():
+                old = stories.get(k)
+                if old:
+                    for f, val in v.items():
+                        if f == "reactions":
+                            old["reactions"]["total"] = max(old["reactions"]["total"], val["total"])
+                            bt = {**old["reactions"]["by_type"], **val["by_type"]}
+                            old["reactions"]["by_type"] = bt
+                        elif f == "media":
+                            for m in val:
+                                if all(m["uri"] != x["uri"] for x in old["media"]):
+                                    old["media"].append(m)
+                        elif val and not old.get(f):
+                            old[f] = val
+                else:
+                    stories[k] = v
+            for k, v in tc.items():
+                if k not in comments or not (comments[k].get("text")):
+                    comments[k] = v
+            continue
     for pl in payloads:
         pid = None
         for d in iterate(pl):
@@ -342,6 +626,18 @@ def parse_payloads(payloads: list) -> tuple[dict, dict]:
     for c in comments.values():
         if c.get("parent_id") in comments:
             comments[c["parent_id"]]["reply_total"] += 1
+    # apply accumulated feedback counts (comment totals found in other payloads)
+    for fbid, counts in all_fb_counts.items():
+        pid = _fb_map_cache.get(fbid)
+        if pid and pid in stories:
+            s = stories[pid]
+            if counts.get("comment") is not None:
+                s["comment_count"] = max(s["comment_count"], counts["comment"])
+    # attach decoded-post comments into their stories
+    for c in comments.values():
+        pid = c.get("post_id")
+        if pid and pid in stories and all(x["id"] != c["id"] for x in stories[pid]["comments"]):
+            stories[pid]["comments"].append({k: v for k, v in c.items() if not k.startswith("_")})
     return stories, comments
 
 
@@ -422,10 +718,11 @@ def parse_counts(payloads: list) -> tuple[int, int]:
         return 0, 0
 
 
-def deep_comments(driver, stories: dict, payloads_store: list, max_post_scroll: int = 25):
+def deep_comments(driver, stories: dict, payloads_store: list, max_post_scroll: int = 12):
     """Open each post permalink and collect its full comment thread."""
-    targets = [s for s in stories.values()
-               if s.get("permalink") and (s.get("comment_count", 0) > 0 or any(c.get("post_id") == s["id"] for c in []))]
+    targets = sorted(
+        [s for s in stories.values() if s.get("permalink") and s.get("comment_count", 0) > 0],
+        key=lambda s: -s["comment_count"])[:40]
     print(f">> deep comments: {len(targets)} posts with comments")
     for idx, s in enumerate(targets):
         url = s["permalink"]
@@ -501,6 +798,11 @@ def main() -> int:
     comments: dict = {}
     try:
         driver.get(PROFILE_URL_T.format(pid=args.profile_id))
+        time.sleep(3)
+        if accept_cookie_consent(driver):
+            time.sleep(3)
+            driver.get(PROFILE_URL_T.format(pid=args.profile_id))
+            time.sleep(3)
         wait_for_login(driver, args.profile_id, interactive=not args.skip_interactive)
         time.sleep(3)
         payloads_store.extend(capture_graphql(driver))

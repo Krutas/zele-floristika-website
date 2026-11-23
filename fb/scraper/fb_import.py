@@ -113,11 +113,12 @@ def import_scrape(conn: sqlite3.Connection, data: dict, source_name: str) -> dic
         for m in p.get("media") or []:
             if not m.get("uri"):
                 continue
+            local_file = m.get("file")
             conn.execute(
                 "INSERT INTO post_media(post_id, media_type, uri, file_path, downloaded_at) "
                 "VALUES (?, ?, ?, ?, ?) ON CONFLICT(post_id, uri) DO NOTHING",
-                (post_id, m.get("type", "image"), m.get("uri"), m.get("file"),
-                 m.get("downloaded_at") or now))
+                (post_id, m.get("type", "image"), m.get("uri"), local_file,
+                 m.get("downloaded_at") if local_file else None))
             n_media += 1
 
         for rt, cnt in (p.get("reactions") or {}).get("by_type", {}).items():
