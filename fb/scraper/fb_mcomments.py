@@ -79,6 +79,7 @@ def parse_mobile_comments(html: str) -> list[dict]:
 
 
 def harvest_thread(driver, post: dict, rounds: int = 3) -> list[dict]:
+    """Also saves the raw HTML to /tmp/mfb_thread_<postid>.html for offline mining."""
     """Open the post's mobile permalink, grab visible comments, paginate once."""
     url = (f"https://m.facebook.com/story.php?story_fbid={post['id']}&id={PROFILE_ID}")
     driver.get(url)
@@ -86,6 +87,10 @@ def harvest_thread(driver, post: dict, rounds: int = 3) -> list[dict]:
     comments: dict[str, dict] = {}
     for r in range(rounds):
         html = driver.page_source
+        try:
+            open(f'/tmp/mfb_thread_{post["id"]}.html', 'w').write(html)
+        except Exception:
+            pass
         for c in parse_mobile_comments(html):
             if not c["text"]:
                 continue

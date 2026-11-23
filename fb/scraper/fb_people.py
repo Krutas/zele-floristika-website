@@ -109,6 +109,13 @@ def download_avatars(conn: sqlite3.Connection) -> tuple[int, int]:
     ok = fail = 0
     headers = {"User-Agent": "Mozilla/5.0", "Referer": "https://www.facebook.com/"}
     for row in rows:
+        dest = MEDIA_DIR / f"{row['author_id']}.jpg"
+        if dest.exists():  # already downloaded once — never re-fetch
+            rel = str(dest.relative_to(ROOT)).replace("\\", "/")
+            conn.execute("UPDATE people SET avatar_file = ? WHERE author_id = ? AND avatar_file IS NULL",
+                         (rel, row["author_id"]))
+            conn.commit()
+            continue
         try:
             r = requests.get(row["avatar_uri"], headers=headers, timeout=30)
             r.raise_for_status()
