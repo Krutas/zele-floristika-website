@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.py[oc]
+
+# Chrome login profile created by run_first_run_login.bat (never share)
+fb/chrome_profile/
+
+# Scraped user data (portable, kept local)
+fb/db/*.db
+fb/db/*.db-shm
+fb/db/*.db-wal
+fb/export/*
+fb/media/*
+!fb/export/.gitkeep
+!fb/media/.gitkeep

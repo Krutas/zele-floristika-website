@@ -1,0 +1,121 @@
+{
+  "$schema_version": "1.0",
+  "generated_by": "zele/fb scraper pipeline",
+  "profile": {
+    "profile_id": "61558847143511",
+    "source_url": "https://www.facebook.com/profile.php?id=61558847143511"
+  },
+  "purpose": [
+    "Canonical data structure for all scraped Facebook page data.",
+    "Exchange format: scraper -> export/scrape_*.json -> db/facebook_page.db -> export/website_latest.json -> website sync script.",
+    "Re-runnable: run the scraper again anytime; new posts merge by Facebook post id; every entity carries timestamps."
+  ],
+  "entities": {
+    "scrape_run": {
+      "fields": [
+        { "name": "scraped_at",   "type": "ISO8601 UTC string",  "example": "2026-11-23T10:00:00+00:00" },
+        { "name": "profile_id",   "type": "string",              "example": "61558847143511" },
+        { "name": "page_name",    "type": "string | null",       "example": "My Page" },
+        { "name": "posts",        "type": "post[]",              "example": "see example document below" }
+      ]
+    },
+    "post": {
+      "fields": [
+        { "name": "id",               "type": "string (Facebook post id)",              "example": "U_Zk1234567890" },
+        { "name": "text",             "type": "string | null (post message)",           "example": "Event announcement..." },
+        { "name": "created_at_epoch", "type": "int | null (unix seconds)",              "example": 1763731200 },
+        { "name": "created_at_iso",   "type": "string | null (ISO8601 UTC)",            "example": "2026-11-21T14:20:00+00:00" },
+        { "name": "permalink",        "type": "string | null (facebook post URL)",      "example": "https://www.facebook.com/permalink.php?story_fbid=1&id=61558847143511" },
+        { "name": "reactions",        "type": "object",                                 "example": "{ total: 12, by_type: { LIKE: 10, LOVE: 2, HAHA: 0 } }" },
+        { "name": "comment_count",    "type": "int",                                    "example": 3 },
+        { "name": "share_count",      "type": "int",                                    "example": 1 },
+        { "name": "media",            "type": "media[]",                                "example": "[{ type: image, uri: https://..., file: media/<post_id>/abc.jpg }]" },
+        { "name": "comments",         "type": "comment[]",                              "example": "[] (replies nest under parent_id)" }
+      ]
+    },
+    "media": {
+      "fields": [
+        { "name": "type",     "type": "enum: image | video",           "example": "image" },
+        { "name": "uri",      "type": "string (facebook CDN url)",     "example": "https://scontent.xx.fbcdn.net/v/....jpg" },
+        { "name": "file",     "type": "string | null (path under fb/media/, image downloaded)", "example": "media/U_Zk123/0fa1c2e3.jpg" }
+      ]
+    },
+    "comment": {
+      "fields": [
+        { "name": "id",               "type": "string (Facebook comment id)" },
+        { "name": "post_id",          "type": "string (parent post id)" },
+        { "name": "parent_id",        "type": "string | null (parent comment id for nested replies)" },
+        { "name": "author_id",        "type": "string | null" },
+        { "name": "author_name",      "type": "string | null" },
+        { "name": "text",             "type": "string" },
+        { "name": "created_at_epoch", "type": "int | null" },
+        { "name": "created_at_iso",   "type": "string | null" },
+        { "name": "reaction_total",   "type": "int (likes on the comment)" },
+        { "name": "reply_total",      "type": "int (number of replies)" }
+      ]
+    },
+    "site_comment_link": {
+      "purpose": "Rows linking a comment made on the future 3rd-party website to the real Facebook post/comment it belongs to, so a reply can be posted/propagated.",
+      "table": "db table: site_comment_links (see schema.sql), replies table stores actual reply bodies both directions.",
+      "fields": [
+        { "name": "site",              "type": "string (website identifier, e.g. zele_website)" },
+        { "name": "site_comment_id",   "type": "string (comment id on the website)" },
+        { "name": "site_comment_url",  "type": "string | null" },
+        { "name": "fb_post_id",        "type": "string (linked real event post)" },
+        { "name": "fb_comment_id",     "type": "string | null (linked comment thread)" },
+        { "name": "status",            "type": "enum: active | replied | closed" }
+      ]
+    }
+  },
+  "example": {
+    "scraped_at": "2026-11-23T10:00:00+00:00",
+    "profile_id": "61558847143511",
+    "page_name": "Example Page",
+    "posts": [
+      {
+        "id": "U_Zk1234567890",
+        "text": "Concert at the city hall this Saturday, tickets at the door!",
+        "created_at_epoch": 1763731200,
+        "created_at_iso": "2026-11-21T14:20:00+00:00",
+        "permalink": "https://www.facebook.com/permalink.php?story_fbid=123&id=61558847143511",
+        "reactions": { "total": 12, "by_type": { "LIKE": 9, "LOVE": 3 } },
+        "comment_count": 2,
+        "share_count": 1,
+        "media": [
+          { "type": "image", "uri": "https://scontent.xx.fbcdn.net/v/t39.30808-6/example.jpg", "file": "media/U_Zk1234567890/0fa1c2e3a4b5.jpg" }
+        ],
+        "comments": [
+          {
+            "id": "Comment:1001",
+            "post_id": "U_Zk1234567890",
+            "parent_id": null,
+            "author_id": "100000000000001",
+            "author_name": "Alex Doe",
+            "text": "What time does it start?",
+            "created_at_epoch": 1763733000,
+            "created_at_iso": "2026-11-21T14:50:00+00:00",
+            "reaction_total": 1,
+            "reply_total": 1
+          },
+          {
+            "id": "Comment:1002",
+            "post_id": "U_Zk1234567890",
+            "parent_id": "Comment:1001",
+            "author_id": "61558847143511",
+            "author_name": "Example Page",
+            "text": "At 7 pm.",
+            "created_at_epoch": 1763733600,
+            "created_at_iso": "2026-11-21T15:00:00+00:00",
+            "reaction_total": 0,
+            "reply_total": 0
+          }
+        ]
+      }
+    ]
+  },
+  "update_policy": [
+    "Posts and comments are keyed by Facebook ids: re-running a scrape produces upserts (new items inserted, existing totals refreshed, first_seen/last_seen timestamps maintained).",
+    "Media upserted by (post_id, uri); the image file is downloaded once.",
+    "All GraphQL payloads the scraper captured are saved under export/raw_graphql/<timestamp>/ for audit and parser fixes if Facebook changes shapes."
+  ]
+}
