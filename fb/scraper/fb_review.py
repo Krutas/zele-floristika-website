@@ -16,7 +16,17 @@ FEED = ROOT / "export" / "website_latest.json"
 OUT = ROOT / "review.html"
 
 
+DEFAULT_AVATARS = set()
+
+
 def render() -> str:
+    import sqlite3
+    conn = sqlite3.connect(ROOT / "db" / "facebook_page.db")
+    try:
+        for (p,) in conn.execute("select avatar_file from people where avatar_is_default=1"):
+            DEFAULT_AVATARS.add((p or "").split("/")[-1])
+    finally:
+        conn.close()
     data = json.loads(FEED.read_text(encoding="utf-8"))
     posts = data.get("posts", [])
     posts.sort(key=lambda p: p.get("created_at_epoch") or 0, reverse=True)
@@ -42,8 +52,12 @@ def render() -> str:
         for c in comments:
             when = (c.get("created_at_iso") or "")[:10]
             photo = c.get("author_photo")
-            img = (f'<img class="av" loading="lazy" src="{escape(photo)}" alt="">'
-                   if photo else '<span class="av av0"></span>')
+            is_default = (c.get("author_photo") or "").split("/")[-1] in DEFAULT_AVATARS
+            if photo and not is_default:
+                img = f'<img class="av" loading="lazy" src="{escape(photo)}" alt="">'
+            else:
+                initial = escape((c.get("author_name") or "?").strip()[:1].upper())
+                img = f'<span class="av av-letter">{initial}</span>'
             who = escape(c.get("author_name") or "—")
             url = c.get("author_url")
             who_html = f'<a href="{escape(url)}">{who}</a>' if url else who
@@ -80,7 +94,7 @@ summary .stats{{color:#65686c;font-size:14px;white-space:nowrap}}
 .cmt{{background:#f0f2f5;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:8px;align-items:flex-start}}
 .cmt>div{{flex:1}}
 .av{{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:#ccd0d5}}
-.av0{{display:inline-block}}
+.av-letter{{display:inline-block;background:#1877f2;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}}
 .cmt .when{{margin-left:6px;color:#8a8d91;font-size:11px}}
 .count{{display:inline-block;background:#fff;color:#1c1e21;border-radius:14px;padding:2px 10px;margin-right:6px;font-size:13px}}
 </style></head><body>
