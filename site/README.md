@@ -9,7 +9,7 @@ The hero centres on a live jelly cake drawn on a `<canvas>`:
 - Visitors pick a flower (peony, rose, dandelion, daisy), tap the cake to inject it, switch the jelly colour, then call to order.
 - Lithuanian by default with an English toggle; respects `prefers-reduced-motion`; keyboard accessible.
 
-Below the hero, a gallery shows 24 cake photos from the Facebook page. Each photo's real comments pop in beside it one by one, chat style, and the shop's own replies appear as brand bubbles. Commenters' names are shortened to "First L." with an initials badge; no profile photos are published.
+The nav links (Tortai, Desertai, Kaip užsakyti, Kontaktai) open frosted-glass windows over the live cake instead of scrolling. Tortai and Desertai are galleries of photos from the Facebook page, where each photo's real comments pop in beside it one by one, chat style, with the commenter's 32 px profile photo (or an initials badge for default avatars) and the shop's own replies as brand bubbles. Names are shortened to "First L.". Kaip užsakyti and Kontaktai use only facts from the shop's Facebook page.
 
 ## Files
 
@@ -18,7 +18,7 @@ Below the hero, a gallery shows 24 cake photos from the Facebook page. Each phot
 | `index.html` | Page markup, styles, copy (LT/EN), dock UI, gallery and wiring |
 | `jelly.js` | Canvas engine: `JellyCake.create(canvas, { reducedMotion, getSlot, onInject })` |
 | `gallery-data.js` | Generated gallery feed (`window.ZELE_GALLERY`) |
-| `gallery/` | Generated gallery photos |
+| `gallery/` | Generated gallery photos; `gallery/avatars/` holds commenters' 32 px profile photos |
 | `build_gallery.py` | Regenerates `gallery-data.js` and `gallery/` from `fb/db/facebook_page.db` |
 | `exclude_posts.txt` | Post ids the gallery skips |
 

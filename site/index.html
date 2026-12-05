@@ -70,9 +70,8 @@
     --head-h: clamp(3.75rem, 9svh, 5rem);
     --dock-bottom: 20px;
     --dock-reserve: 6rem;              /* one-row dock + its bottom offset + breathing room */
-    /* Desktop cake: an oversized disc centred low and right, cropped by the hero.
-       The script nudges it right (or shrinks it) to keep clear of the copy. */
-    --slot-base: min(118svh, 74vw);
+    /* Default cake size before the script fits it (fully visible, right of the copy) */
+    --slot-base: min(60svh, 40vw, 760px);
     --ease-out: cubic-bezier(.2, .7, .1, 1);
   }
 
@@ -139,8 +138,7 @@
   .layer button,
   .dock { pointer-events: auto; }
   .i18n-pending .layer,
-  .i18n-pending .gallery,
-  .i18n-pending .foot { visibility: hidden; }
+  .i18n-pending .win-overlay { visibility: hidden; }
 
   /* ---------- header ---------- */
   .top {
@@ -267,7 +265,7 @@
     transition: opacity .18s ease, visibility 0s;
   }
 
-  /* ---------- main: copy upper left, the cake bleeds off the lower right ---------- */
+  /* ---------- main: copy upper left, the whole cake to its right ---------- */
   .main {
     display: flex;
     flex-direction: column;
@@ -365,13 +363,15 @@
   }
 
   /* The engine reads this box (plate diameter = its width); it stays empty and
-     invisible, and may reach past the hero, which crops it. */
+     invisible. The script centres it to the right of the copy with a free ring
+     around it, so the whole rim can be poked. */
+  .slot-zone { display: contents; }
   .slot {
     position: absolute;
     width: var(--slot-size, var(--slot-base));
     height: var(--slot-size, var(--slot-base));
-    left: calc(var(--slot-cx, 78%) - var(--slot-size, var(--slot-base)) / 2);
-    top: calc(80% - var(--slot-size, var(--slot-base)) / 2);
+    left: calc(var(--slot-cx, 70%) - var(--slot-size, var(--slot-base)) / 2);
+    top: calc(var(--slot-cy, 52%) - var(--slot-size, var(--slot-base)) / 2);
   }
   /* Without the engine, a still cake keeps the page from looking empty. */
   .no-engine .slot {
@@ -617,7 +617,7 @@
     .status[data-state="tally"] > .hint { left: 6px; }
   }
 
-  /* ---------- stacked (portrait): copy, then cake, dock pinned at the bottom ----------
+  /* ---------- stacked (portrait): copy, then the whole cake, then the dock ----------
      Two columns whenever width >= 900, or width >= 640 and width/height >= 1.15
      (landscape phones and small tablets); the script uses the same test. */
   @media (max-width: 639.98px), (max-width: 899.98px) and (max-aspect-ratio: 1149/1000) {
@@ -630,26 +630,30 @@
     }
     .copy { margin: clamp(0.5rem, 3svh, 3rem) var(--pad-x) 0; }
     .sub { max-width: 40ch; }
-    /* ~128vw disc centred under the copy. A band of it always stays clear of
-       the dock (the hero grows and scrolls rather than squeezing the cake);
-       the rest runs under the dock and off the bottom of the hero. */
+    /* the whole cake, centred between copy and dock with a free ring around it;
+       the script sizes it to min(88vw, the height left), never below a usable size */
+    .slot-zone {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
     .slot {
       position: relative;
       left: auto;
       top: auto;
       flex: none;
-      align-self: center;
-      width: 128vw;
-      height: 128vw;
-      margin: 20px 0 calc(clamp(260px, 62vw, 520px) - 128vw);
+      width: var(--slot-size, min(88vw, 52svh));
+      height: var(--slot-size, min(88vw, 52svh));
     }
-    .dock {
-      position: sticky;
+    .dock {                          /* below the cake, never over the jelly */
+      position: relative;
       left: auto;
       right: auto;
-      bottom: max(8px, env(safe-area-inset-bottom));
+      bottom: auto;
       align-self: center;
-      margin: auto 0 max(8px, env(safe-area-inset-bottom));
+      margin: 0 0 max(8px, env(safe-area-inset-bottom));
     }
   }
   /* short portrait screens: tighter copy, so more of the cake shows above the fold */
@@ -767,54 +771,201 @@
     .tally { gap: 10px; }
   }
 
-  /* ---------- gallery: real cakes, real comments ---------- */
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+  /* ---------- glass windows: every nav link opens one over the live hero ---------- */
+  html.win-open,
+  html.win-open body { overflow: hidden; }
+  .win-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+             max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background: rgba(30, 58, 36, 0.10);
   }
-  .gallery {
-    /* as large as it can be while photo, caption and rail still fit one screen */
-    --g-photo-h: min(max(min(380px, 78svh), 100svh - 380px), 700px, 62vw);
-    --g-plate: 12px;
-    --g-photo-w: calc(var(--g-photo-h) * 0.75 + 2 * var(--g-plate));
-    --g-gap: clamp(2rem, 5vw, 5.5rem);
-    --g-thread: 460px;
+  .win-overlay[hidden] { display: none; }
+  /* fade the tint, never the overlay's opacity: an ancestor with opacity would
+     become the glass's backdrop root and the blur would vanish */
+  .win-overlay.is-opening { animation: win-tint 300ms ease backwards; }
+  .win-overlay.is-closing { animation: win-tint 220ms ease reverse forwards; }
+  .win {
     position: relative;
-    padding: clamp(4rem, 9vw, 7.5rem) var(--pad-x) clamp(3rem, 6vw, 5rem);
-    background: var(--stone);
-    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    width: min(1120px, 92vw);
+    height: min(86svh, 880px);
+    overflow: hidden;
+    overflow: clip;                    /* never scrollable, even by focus: the sheen reaches past the edges */
+    border-radius: 28px;
+    /* the spec's 0.46 / 0.16 glass, raised so --ink text keeps 4.5:1 even over the dark jelly */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5));
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 30px 80px rgba(30, 58, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    container: win / inline-size;
   }
-  .gallery:focus { outline: none; }
-  .g-wrap {
-    width: min(100%, calc(var(--g-photo-w) + var(--g-gap) + var(--g-thread)));
-    margin: 0 auto;
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .win { background: rgba(240, 243, 239, 0.92); }
   }
-  .g-head { max-width: 44rem; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
-  .g-title {
+  .win::before {                      /* one soft diagonal sheen, drifting with the pointer */
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.32) 46%,
+                rgba(255, 255, 255, 0.08) 53%, rgba(255, 255, 255, 0) 60%);
+    transform: translate(var(--sx, 0px), var(--sy, 0px));
+    transition: transform .7s var(--ease-out);
+  }
+  .win.is-opening { animation: win-pop 520ms cubic-bezier(.3, .7, .3, 1) backwards; }
+  .win.is-closing { animation: win-out 220ms ease forwards; }
+  @keyframes win-fade { from { opacity: 0; } }
+  @keyframes win-tint { from { background-color: rgba(30, 58, 36, 0); } }
+  @keyframes win-pop {
+    0%   { opacity: 0; transform: scale(.9); }
+    40%  { opacity: 1; transform: scale(1.02, .98); }
+    68%  { transform: scale(.995, 1.006); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes win-out { to { opacity: 0; transform: scale(.96); } }
+  @media (max-width: 639.98px), (max-height: 559.98px) {
+    .win { width: 100%; height: 100%; align-self: stretch; justify-self: stretch; border-radius: 22px; }
+  }
+
+  .win-head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title tabs close";
+    align-items: center;
+    gap: 10px 20px;
+    padding: 16px 16px 12px 28px;
+  }
+  .win-title {
+    grid-area: title;
+    min-width: 0;
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.1rem, min(4.6vw, 8svh), 4.2rem);
-    line-height: 1.02;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.35rem, 2.5cqi, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
     color: var(--ink);
     text-wrap: balance;
   }
-  .g-sub {
-    max-width: 46ch;
-    margin: 1rem 0 0;
-    font-size: var(--fs-body);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    text-wrap: pretty;
+  .win-tabs {
+    position: relative;
+    grid-area: tabs;
+    display: flex;
+    gap: 2px;
+    min-width: 0;
+    padding: 4px;
+    overflow-x: auto;
+    border: 1px solid rgba(30, 58, 36, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    scrollbar-width: none;
+  }
+  .win-tabs::-webkit-scrollbar { display: none; }
+  .win-tab {
+    flex: none;
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .win-tab[aria-selected="true"] { background: var(--ink); color: var(--stone); }
+  .win-tab:focus-visible { outline-offset: -2px; outline-color: var(--ink); box-shadow: inset 0 0 0 4px var(--stone); }
+  .win-close {
+    grid-area: close;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(30, 58, 36, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .win-close svg { width: 18px; height: 18px; }
+  @container win (max-width: 759.98px) {
+    .win-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title close" "tabs tabs";
+      padding: 12px 12px 10px 18px;
+    }
+    .win-tabs { justify-self: start; max-width: 100%; }
   }
 
+  .win-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px 28px 28px;
+    container: winbody / size;
+  }
+  @container win (max-width: 759.98px) {
+    .win-body { padding: 4px 18px 20px; }
+  }
+  .win-page.is-entering { animation: page-in 280ms var(--ease-out) both; }
+  @keyframes page-in { from { opacity: 0; transform: translateX(var(--dir, 14px)); } }
+
+  /* ---------- gallery component (cakes and desserts) ---------- */
+  .g {
+    --g-plate: 12px;
+    --g-photo-h: clamp(260px, 100cqh - 300px, 640px);   /* narrow: leave room for the first comments */
+  }
+  .g-head { order: -1; max-width: 46rem; margin: 0; }
+  .g-sub {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .g-fact {
+    display: inline-block;
+    margin: 0.75rem 0 0;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgba(30, 58, 36, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    color: var(--ink);
+  }
   .g-stage {
     display: grid;
-    grid-template-columns: var(--g-photo-w) minmax(0, 1fr);
-    column-gap: var(--g-gap);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.1rem;
     align-items: start;
   }
-  .g-figure { margin: 0; min-width: 0; }
+  .g-figure {
+    justify-self: center;
+    width: min(100%, 520px, calc(var(--g-photo-h) * 0.75 + 2 * var(--g-plate)));
+    margin: 0;
+    min-width: 0;
+  }
+  .g-side { display: contents; }      /* narrow: description, photo, post info, thread in one column */
   .g-tilt {
     transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform .3s var(--ease-out);
@@ -823,11 +974,11 @@
     position: relative;
     padding: var(--g-plate);
     background: #FFFFFF;
-    border-radius: 28px;
+    border-radius: 26px;
     box-shadow:
       0 1px 2px rgba(30, 58, 36, 0.06),
       0 10px 22px -12px rgba(30, 58, 36, 0.16),
-      0 34px 60px -26px rgba(30, 58, 36, 0.3);
+      0 30px 54px -26px rgba(30, 58, 36, 0.3);
     touch-action: pan-y;               /* horizontal swipes reach the script, vertical ones scroll */
     -webkit-user-select: none;
     user-select: none;
@@ -846,7 +997,7 @@
     position: relative;
     aspect-ratio: 3 / 4;
     overflow: hidden;
-    border-radius: 18px;
+    border-radius: 16px;
     background: var(--stone-deep);
   }
   .g-pic img {
@@ -868,15 +1019,10 @@
     100% { transform: none; }
   }
 
-  .g-info {
-    min-height: calc(3 * 1.45em + 2.9rem);   /* caption may be empty: keep the rail from jumping */
-    margin-top: 1.1rem;
-    padding: 0 0.25rem;
-    font-size: 0.95rem;
-  }
+  .g-info { min-width: 0; margin: 0; padding: 0 0.25rem; font-size: 0.95rem; }
   .g-caption {
     display: -webkit-box;
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.5rem;
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -892,19 +1038,19 @@
     gap: 0.25rem 1.25rem;
     margin: 0;
     font-size: var(--fs-ui);
-    color: var(--ink-soft);
+    color: var(--ink);
   }
   .g-reacts { display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
-  .g-heart { flex: none; width: 15px; height: 15px; fill: #D9577A; }
+  .g-heart { flex: none; width: 15px; height: 15px; fill: #C9466A; }
   .g-meta .link { padding: 0.35rem 0; font-size: var(--fs-ui); }
 
   .g-thread {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    max-width: var(--g-thread);
+    gap: 12px;
+    max-width: 480px;
     margin: 0;
-    padding: 4px 0 0;
+    padding: 0;
     list-style: none;
     transition: opacity .18s ease;
   }
@@ -921,8 +1067,8 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: var(--b, #EBC35A);
     color: var(--ink);
@@ -937,6 +1083,12 @@
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 400;
+  }
+  .c-avatar {                         /* Facebook-size profile photo */
+    display: block;
+    object-fit: cover;
+    background: var(--stone-deep);
+    box-shadow: 0 0 0 1px rgba(30, 58, 36, 0.12);
   }
   .c-bubble {
     min-width: 0;
@@ -976,29 +1128,36 @@
   .c-typing {                         /* "someone is typing" ghost bubble */
     position: absolute;
     top: 0;
-    left: 44px;
+    left: 42px;
     display: flex;
     align-items: center;
     gap: 5px;
     height: 36px;
     padding: 0 14px;
     border-radius: 6px 18px 18px 18px;
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.8);
     box-shadow: 0 1px 2px rgba(30, 58, 36, 0.05);
     opacity: 0;
     pointer-events: none;
   }
-  .c--shop .c-typing { left: auto; right: 44px; border-radius: 18px 6px 18px 18px; background: rgba(30, 58, 36, 0.82); }
+  .c--shop .c-typing { left: auto; right: 42px; border-radius: 18px 6px 18px 18px; background: rgba(30, 58, 36, 0.82); }
   .c-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-soft); }
   .c--shop .c-typing i { background: var(--stone); }
   .c[data-s="wait"] .c-badge,
   .c[data-s="wait"] .c-bubble,
+  .c[data-s="typing"] .c-badge,
   .c[data-s="typing"] .c-bubble { opacity: 0; }
   .c[data-s="typing"] .c-typing { opacity: 1; animation: c-ghost 220ms var(--ease-out) both; }
   .c[data-s="typing"] .c-typing i { animation: c-dot 0.9s ease-in-out infinite; }
   .c[data-s="typing"] .c-typing i:nth-child(2) { animation-delay: .14s; }
   .c[data-s="typing"] .c-typing i:nth-child(3) { animation-delay: .28s; }
   .c[data-s="in"] .c-bubble { animation: c-pop 460ms cubic-bezier(.3, .7, .3, 1) both; }
+  .c[data-s="in"] .c-badge { animation: c-badge-in 380ms cubic-bezier(.3, .7, .3, 1) both; }
+  @keyframes c-badge-in {
+    0%   { opacity: 0; transform: scale(.5); }
+    55%  { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: none; }
+  }
   @keyframes c-ghost { from { opacity: 0; transform: scale(.7); } }
   @keyframes c-dot {
     0%, 60%, 100% { transform: translateY(0); opacity: .45; }
@@ -1014,17 +1173,19 @@
 
   .g-railbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: 1.25rem;
   }
   .g-rail {
     position: relative;
-    flex: 1;
+    order: -1;
+    flex: 1 1 100%;
     min-width: 0;
     display: flex;
-    gap: 12px;
-    padding: 6px 4px 12px;
+    gap: 10px;
+    padding: 6px 4px 10px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -1035,10 +1196,10 @@
   .g-thumb {
     position: relative;
     flex: none;
-    width: 96px;
+    width: 80px;
     padding: 4px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 13px;
     background: #FFFFFF;
     box-shadow: 0 1px 2px rgba(30, 58, 36, 0.08), 0 6px 14px -8px rgba(30, 58, 36, 0.28);
     cursor: pointer;
@@ -1051,7 +1212,7 @@
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 9px;
     background: var(--stone-deep);
     -webkit-user-drag: none;
   }
@@ -1060,9 +1221,9 @@
   }
   .g-prog {                           /* auto-advance countdown on the active thumbnail */
     position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 9px;
+    left: 9px;
+    right: 9px;
+    bottom: 8px;
     height: 3px;
     overflow: hidden;
     border-radius: 2px;
@@ -1080,7 +1241,7 @@
   }
   .g-thumb.is-counting .g-prog { opacity: 1; }
   .g-thumb.is-counting .g-prog::after { animation: g-prog var(--g-dur, 3500ms) linear forwards; }
-  .gallery.is-held .g-thumb.is-counting .g-prog::after { animation-play-state: paused; }
+  .g.is-held .g-thumb.is-counting .g-prog::after { animation-play-state: paused; }
   @keyframes g-prog { to { transform: scaleX(1); } }
 
   .g-btn,
@@ -1092,7 +1253,7 @@
     height: 44px;
     border: 1px solid rgba(30, 58, 36, 0.22);
     border-radius: 999px;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.4);
     color: var(--ink);
     cursor: pointer;
     transition: background-color .15s ease;
@@ -1101,6 +1262,7 @@
   .g-btn svg { width: 18px; height: 18px; }
   .g-play {
     gap: 0.5rem;
+    margin-right: auto;
     padding: 0 1rem 0 0.85rem;
     font-size: var(--fs-ui);
     font-weight: 500;
@@ -1110,63 +1272,157 @@
   .g-play .ico-play,
   .g-play.is-paused .ico-pause { display: none; }
   .g-play.is-paused .ico-play { display: block; }
-  @media (hover: hover) {
-    .g-btn:hover, .g-play:hover { background: rgba(30, 58, 36, 0.06); }
-    .g-thumb:hover { transform: translateY(-2px); }
-    .foot a:hover { text-decoration-color: currentColor; }
+
+  /* wide window: photo left as tall as fits; description, post info and the
+     thread right (scrolling on its own, following new comments); rail below */
+  @container winbody (min-width: 720px) {
+    .g { --g-photo-h: clamp(250px, 100cqh - 176px, 660px); }
+    .g-stage { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(1.5rem, 4cqw, 3.5rem); }
+    .g-figure { justify-self: start; width: calc(var(--g-photo-h) * 0.75 + 2 * var(--g-plate)); }
+    .g-railbar { flex-wrap: nowrap; }
+    .g-rail { order: 0; flex: 1 1 auto; }
+    .g-play { margin-right: 0; }
+  }
+  /* short and wide (landscape phones): photo fills the height, rail scrolls below */
+  @container winbody (min-width: 560px) and (max-height: 459.98px) {
+    .g { --g-photo-h: max(170px, 100cqh - 24px); }
+    .g-stage { grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; }
+    .g-figure { justify-self: start; width: calc(var(--g-photo-h) * 0.75 + 2 * var(--g-plate)); }
+  }
+  @container winbody (min-width: 720px) {
+    .g-side {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+      max-height: calc(var(--g-photo-h) + 2 * var(--g-plate));
+      padding: 0 8px 4px 2px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(30, 58, 36, 0.25) transparent;
+    }
+  }
+  @container winbody (min-width: 560px) and (max-height: 459.98px) {
+    .g-side {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 0;
+      max-height: calc(var(--g-photo-h) + 2 * var(--g-plate));
+      padding: 0 8px 4px 2px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .g-sub { font-size: 0.95rem; }
   }
 
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
+  /* ---------- "how to order" and "contact" pages ---------- */
+  .pg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    max-width: 980px;
+    padding-top: 0.5rem;
+  }
+  @container winbody (min-width: 720px) {
+    .pg { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(2rem, 5cqw, 4.5rem); }
+  }
+  .steps {
+    display: grid;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0 0.9rem;
     align-items: baseline;
-    gap: 0.5rem 2rem;
-    padding: 1.75rem var(--pad-x) max(1.75rem, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-ui);
-    color: var(--ink-soft);
+    counter-increment: step;
   }
-  .foot-mark {
-    margin-right: auto;
+  .steps li::before {
+    content: counter(step);
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.2;
+    font-size: 2.4rem;
+    line-height: 1;
     color: var(--ink);
   }
-  .foot a {
-    padding: 0.4rem 0;
+  .steps p {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--ink);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-    text-decoration-color: rgba(30, 58, 36, 0.45);
-    border-radius: 2px;
+    text-wrap: pretty;
   }
-
-  /* gallery stacks with the hero: photo, then the thread, then the rail */
-  @media (max-width: 639.98px), (max-width: 899.98px) and (max-aspect-ratio: 1149/1000) {
-    .gallery { --g-photo-h: min(78svh, 560px, calc((100vw - 2 * var(--pad-x)) * 4 / 3)); }
-    .g-wrap { width: 100%; }
-    .g-head { margin-bottom: 1.75rem; }
-    .g-stage { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
-    .g-figure { justify-self: center; width: min(100%, 520px, var(--g-photo-w)); }
-    .g-info { min-height: 0; }
-    .g-thread { justify-self: center; width: min(100%, 520px); max-width: none; }
-    .g-railbar { flex-wrap: wrap; row-gap: 12px; }
-    .g-rail { order: -1; flex-basis: 100%; margin: 0 calc(-1 * var(--pad-x)); padding-left: var(--pad-x); padding-right: var(--pad-x); scroll-padding: 0 var(--pad-x); }
-    .g-thumb { width: 88px; }
-    .g-play { margin-right: auto; }
+  .card {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 12px 30px -18px rgba(30, 58, 36, 0.25);
   }
-  @media (max-width: 559.98px) {
-    .g-sub { font-size: 1.0625rem; }
-    .g-photo { border-radius: 24px; --g-plate: 10px; }
-    .g-pic { border-radius: 15px; }
+  .card-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: var(--ink);
   }
-
+  .facts { margin: 0; }
+  .facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.15rem 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid rgba(30, 58, 36, 0.12);
+  }
+  .facts > div:first-child { border-top: 0; padding-top: 0.2rem; }
+  .facts dt { font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+  .facts dd { margin: 0; font-size: 0.975rem; line-height: 1.45; color: var(--ink); }
+  .facts a { color: var(--ink); text-underline-offset: 0.25em; text-decoration-color: rgba(30, 58, 36, 0.45); }
+  @container winbody (max-width: 419.98px) {
+    .facts > div { grid-template-columns: minmax(0, 1fr); }
+  }
+  .pg-lead {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3.6cqw, 2.4rem);
+    line-height: 1.12;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .pg-note { margin: 1rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--ink); }
+  .pg-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+  .pg-ctas .btn { gap: 0.6rem; }
+  .btn-num { font-weight: 500; opacity: 0.85; font-variant-numeric: tabular-nums; }
+  .btn--ghost {
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px rgba(30, 58, 36, 0.3);
+  }
+  @media (hover: hover) {
+    .g-btn:hover, .g-play:hover { background: rgba(255, 255, 255, 0.75); }
+    .g-thumb:hover { transform: translateY(-2px); }
+    .win-tab:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, 0.7); }
+    .win-close:hover { background: rgba(255, 255, 255, 0.85); }
+    .btn--ghost:hover { background: rgba(255, 255, 255, 0.8); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .line-in, .sub, .ctas, .contact, .pop, .nav.is-open { animation: none !important; }
-    .g-photo.is-wobble, .c-bubble, .c-typing, .c-typing i, .g-prog::after { animation: none !important; }
+    .g-photo.is-wobble, .c-bubble, .c-badge, .c-typing, .c-typing i, .g-prog::after, .win-page.is-entering { animation: none !important; }
     .g-tilt { transform: none; }
+    .win.is-opening { animation: win-fade 200ms ease backwards !important; }
+    .win.is-closing { animation: win-fade 160ms ease reverse forwards !important; }
+    .win::before { transform: none; }
     *, *::before, *::after {
       transition-duration: 0s !important;
       transition-delay: 0s !important;
@@ -1207,12 +1463,12 @@
         <p class="sub" data-i18n="hero.sub">3D želė tortai ir desertai Kaune. Kiekvieną žiedą rankomis įšvirkščiame į skaidrią želė, todėl nė vienas tortas nepasikartoja.</p>
         <div class="ctas">
           <a class="btn" href="tel:+37067506683" data-i18n="cta.call">Skambinti ir užsakyti</a>
-          <a class="link" href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="cta.fb">Tortai Facebook’e</a>
+          <a class="link" href="https://www.facebook.com/profile.php?id=61558847143511" target="_blank" rel="noopener" data-i18n="cta.fb">Tortai Facebook’e</a>
         </div>
         <p class="contact" data-i18n="hero.contact">Tel. (8-675) 06683, Kaunas</p>
       </section>
 
-      <div class="slot" id="cake-slot" aria-hidden="true"></div>
+      <div class="slot-zone"><div class="slot" id="cake-slot" aria-hidden="true"></div></div>
 
       <div class="dock" id="dock" data-state="hint" role="toolbar" aria-label="Sukurkite savo tortą" data-i18n-aria="dock.label">
         <div class="picks" id="picks" role="group" aria-label="Žiedas" data-i18n-aria="dock.flower">
@@ -1253,56 +1509,111 @@
   </div>
 </div>
 
-<section class="gallery" id="tortai" aria-labelledby="gallery-title" tabindex="-1">
-  <div class="g-wrap">
-    <header class="g-head">
-      <h2 class="g-title" id="gallery-title" data-i18n="gallery.title">Tortai ir ką apie juos sako</h2>
-      <p class="g-sub" data-i18n="gallery.sub">Tikri komentarai iš mūsų Facebook puslapio. Vardai sutrumpinti.</p>
-    </header>
-
-    <div class="g-stage" id="g-stage">
-      <figure class="g-figure">
-        <div class="g-tilt" id="g-tilt">
-          <div class="g-photo" id="g-photo">
-            <div class="g-pic" id="g-pic"></div>
+<!-- Nav pages: one glass window over the live hero (opened by #tortai, #desertai, #uzsakymas, #kontaktai) -->
+<div class="win-overlay" id="win-overlay" hidden>
+  <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="win-head">
+      <h2 class="win-title" id="win-title" data-i18n="gallery.title">Tortai ir ką apie juos sako</h2>
+      <div class="win-tabs" role="tablist" aria-label="Puslapiai" data-i18n-aria="win.tabs">
+        <button class="win-tab" type="button" role="tab" id="tab-tortai" data-page="tortai" aria-controls="page-tortai" aria-selected="true" data-i18n="nav.cakes">Tortai</button>
+        <button class="win-tab" type="button" role="tab" id="tab-desertai" data-page="desertai" aria-controls="page-desertai" aria-selected="false" tabindex="-1" data-i18n="nav.desserts">Desertai</button>
+        <button class="win-tab" type="button" role="tab" id="tab-uzsakymas" data-page="uzsakymas" aria-controls="page-uzsakymas" aria-selected="false" tabindex="-1" data-i18n="nav.order">Kaip užsakyti</button>
+        <button class="win-tab" type="button" role="tab" id="tab-kontaktai" data-page="kontaktai" aria-controls="page-kontaktai" aria-selected="false" tabindex="-1" data-i18n="nav.contact">Kontaktai</button>
+      </div>
+      <button class="win-close" id="win-close" type="button" aria-label="Uždaryti" data-i18n-aria="win.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="win-body" id="win-body">
+      <section class="win-page" id="page-tortai" role="tabpanel" aria-labelledby="tab-tortai" data-page="tortai"></section>
+      <section class="win-page" id="page-desertai" role="tabpanel" aria-labelledby="tab-desertai" data-page="desertai" hidden></section>
+      <section class="win-page" id="page-uzsakymas" role="tabpanel" aria-labelledby="tab-uzsakymas" data-page="uzsakymas" hidden>
+        <div class="pg">
+          <ol class="steps">
+            <li><p data-i18n="order.s1">Parašykite asmeninę žinutę Facebook’e arba paskambinkite (8-675) 06683.</p></li>
+            <li><p data-i18n="order.s2">Papasakokite apie šventę: datą, svečių skaičių, mėgstamas gėles ir spalvas. Idėją galite susidėlioti torto kūrėjuje pagrindiniame puslapyje.</p></li>
+            <li><p data-i18n="order.s3">Susitariame dėl dydžio ir kainos, o tortas gaminamas būtent jums: dviejų vienodų nebūna.</p></li>
+          </ol>
+          <div>
+            <div class="card">
+              <h3 class="card-title" data-i18n="order.sizes">Dydžiai</h3>
+              <dl class="facts">
+                <div><dt data-i18n="order.size1k">Standartinis tortas</dt><dd data-i18n="order.size1v">apie 2,4 kg</dd></div>
+                <div><dt data-i18n="order.size2k">Didieji tortai</dt><dd data-i18n="order.size2v">4–5,7 kg, iki 29 cm skersmens</dd></div>
+                <div><dt data-i18n="order.size3k">Desertas</dt><dd data-i18n="order.size3v">8 cm skersmens, 240–250 g</dd></div>
+              </dl>
+            </div>
+            <p class="pg-note" data-i18n="order.travel">Mūsų tortai jau keliavo į Anykščius, Šiaulius ir Panevėžį.</p>
+            <div class="pg-ctas">
+            <a class="btn" href="tel:+37067506683"><span data-i18n="win.call">Skambinti</span> <span class="btn-num" data-i18n="win.phone">(8-675) 06683</span></a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=61558847143511" target="_blank" rel="noopener" data-i18n="win.fb">Rašyti Facebook’e</a>
+          </div>
           </div>
         </div>
-        <figcaption class="g-info">
-          <p class="g-caption" id="g-caption" hidden></p>
-          <p class="g-meta">
-            <time class="g-date" id="g-date"></time>
-            <span class="g-reacts"><svg class="g-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.5 3 9.2 3 6.6 5 4.5 7.6 4.5c1.8 0 3.3 1 4.4 2.6 1.1-1.6 2.6-2.6 4.4-2.6C19 4.5 21 6.6 21 9.2c0 4.3-4.4 7.9-8.2 11.1-.2.2-.5.3-.8.3z"/></svg><span id="g-reacts-n"></span><span class="sr-only" id="g-reacts-sr"></span></span>
-            <span class="g-count" id="g-comments"></span>
-            <a class="link g-fb" id="g-fb" href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="gallery.fb">Žiūrėti Facebook’e</a>
-          </p>
-        </figcaption>
-      </figure>
-      <ul class="g-thread" id="g-thread" aria-label="Komentarai" data-i18n-aria="gallery.thread"></ul>
+      </section>
+      <section class="win-page" id="page-kontaktai" role="tabpanel" aria-labelledby="tab-kontaktai" data-page="kontaktai" hidden>
+        <div class="pg">
+          <div>
+            <p class="pg-lead" data-i18n="contact.lead">Želė tortai ir desertai, rankų darbas Kaune.</p>
+            <p class="pg-note" data-i18n="contact.note">Užsakymams rašykite asmenine žinute arba skambinkite.</p>
+            <div class="pg-ctas">
+            <a class="btn" href="tel:+37067506683"><span data-i18n="win.call">Skambinti</span> <span class="btn-num" data-i18n="win.phone">(8-675) 06683</span></a>
+            <a class="btn btn--ghost" href="https://www.facebook.com/profile.php?id=61558847143511" target="_blank" rel="noopener" data-i18n="win.fb">Rašyti Facebook’e</a>
+          </div>
+          </div>
+          <dl class="card facts">
+            <div><dt data-i18n="contact.phone">Telefonas</dt><dd><a href="tel:+37067506683" data-i18n="win.phone">(8-675) 06683</a></dd></div>
+            <div><dt data-i18n="contact.address">Adresas</dt><dd data-i18n="contact.addressValue">Kaunas, Lietuva</dd></div>
+            <div><dt data-i18n="contact.hours">Darbo laikas</dt><dd data-i18n="contact.hoursValue">Visada atidaryta</dd></div>
+            <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=61558847143511" target="_blank" rel="noopener">Žele floristika</a></dd></div>
+            <div><dt data-i18n="contact.category">Kategorija</dt><dd data-i18n="contact.categoryValue">Desertų parduotuvė</dd></div>
+          </dl>
+        </div>
+      </section>
     </div>
+  </div>
+</div>
 
+<template id="tpl-gallery">
+  <div class="g">
+    <div class="g-stage">
+      <figure class="g-figure">
+        <div class="g-tilt"><div class="g-photo"><div class="g-pic"></div></div></div>
+      </figure>
+      <div class="g-side">
+        <div class="g-head">
+          <p class="g-sub"></p>
+          <p class="g-fact" hidden></p>
+        </div>
+        <div class="g-info">
+          <p class="g-caption" hidden></p>
+          <p class="g-meta">
+            <time class="g-date"></time>
+            <span class="g-reacts"><svg class="g-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.5 3 9.2 3 6.6 5 4.5 7.6 4.5c1.8 0 3.3 1 4.4 2.6 1.1-1.6 2.6-2.6 4.4-2.6C19 4.5 21 6.6 21 9.2c0 4.3-4.4 7.9-8.2 11.1-.2.2-.5.3-.8.3z"/></svg><span class="g-reacts-n"></span><span class="sr-only g-reacts-sr"></span></span>
+            <span class="g-count"></span>
+            <a class="link g-fb" href="https://www.facebook.com/profile.php?id=61558847143511" target="_blank" rel="noopener" data-i18n="gallery.fb">Žiūrėti Facebook’e</a>
+          </p>
+        </div>
+        <ul class="g-thread" aria-label="Komentarai" data-i18n-aria="gallery.thread"></ul>
+      </div>
+    </div>
     <div class="g-railbar">
-      <button class="g-play" id="g-play" type="button">
+      <button class="g-play" type="button">
         <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg>
         <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8c0 .8.9 1.3 1.6.9l8.3-5.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
-        <span id="g-play-label">Sustabdyti</span>
+        <span class="g-play-label">Sustabdyti</span>
       </button>
-      <button class="g-btn" id="g-prev" type="button" aria-label="Ankstesnis" data-i18n-aria="gallery.prev">
+      <button class="g-btn g-prev" type="button" aria-label="Ankstesnis" data-i18n-aria="gallery.prev">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="g-rail" id="g-rail" role="group" aria-label="Visi tortai" data-i18n-aria="gallery.rail"></div>
-      <button class="g-btn" id="g-next" type="button" aria-label="Kitas" data-i18n-aria="gallery.next">
+      <div class="g-rail" role="group"></div>
+      <button class="g-btn g-next" type="button" aria-label="Kitas" data-i18n-aria="gallery.next">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <p class="sr-only" id="g-live" aria-live="polite"></p>
+    <p class="sr-only g-live" aria-live="polite"></p>
   </div>
-</section>
-
-<footer class="foot">
-  <span class="foot-mark">Žele floristika</span>
-  <a href="tel:+37067506683" data-i18n="hero.contact">Tel. (8-675) 06683, Kaunas</a>
-  <a href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="cta.fb">Tortai Facebook’e</a>
-</footer>
+</template>
 
 <script src="jelly.js"></script>
 <script src="gallery-data.js"></script>
@@ -1355,6 +1666,39 @@
       'gallery.comments': 'komentaras|komentarai|komentarų',
       'gallery.reactions': 'reakcija|reakcijos|reakcijų',
       'gallery.likes': 'Patinka:',
+      'win.close': 'Uždaryti',
+      'win.tabs': 'Puslapiai',
+      'win.call': 'Skambinti',
+      'win.phone': '(8‑675) 06683',
+      'win.fb': 'Rašyti Facebook\u2019e',
+      'desserts.title': 'Želė desertai',
+      'desserts.sub': 'Porciniai želė desertai su gėlėmis, su šilauogėmis arba be jų. Spalvas galima suderinti prie šventės stalo.',
+      'desserts.fact': 'Vienas desertas: 8 cm skersmens, 5,5 cm aukščio, 240–250 g',
+      'desserts.thumb': 'Desertas {n} iš {total}',
+      'desserts.rail': 'Visi desertai',
+      'desserts.alt': 'Želė desertai',
+      'order.title': 'Kaip užsakyti',
+      'order.s1': 'Parašykite asmeninę žinutę Facebook\u2019e arba paskambinkite (8‑675) 06683.',
+      'order.s2': 'Papasakokite apie šventę: datą, svečių skaičių, mėgstamas gėles ir spalvas. Idėją galite susidėlioti torto kūrėjuje pagrindiniame puslapyje.',
+      'order.s3': 'Susitariame dėl dydžio ir kainos, o tortas gaminamas būtent jums: dviejų vienodų nebūna.',
+      'order.sizes': 'Dydžiai',
+      'order.size1k': 'Standartinis tortas',
+      'order.size1v': 'apie 2,4 kg',
+      'order.size2k': 'Didieji tortai',
+      'order.size2v': '4–5,7 kg, iki 29 cm skersmens',
+      'order.size3k': 'Desertas',
+      'order.size3v': '8 cm skersmens, 240–250 g',
+      'order.travel': 'Mūsų tortai jau keliavo į Anykščius, Šiaulius ir Panevėžį.',
+      'contact.title': 'Kontaktai',
+      'contact.lead': 'Želė tortai ir desertai, rankų darbas Kaune.',
+      'contact.phone': 'Telefonas',
+      'contact.address': 'Adresas',
+      'contact.addressValue': 'Kaunas, Lietuva',
+      'contact.hours': 'Darbo laikas',
+      'contact.hoursValue': 'Visada atidaryta',
+      'contact.category': 'Kategorija',
+      'contact.categoryValue': 'Desertų parduotuvė',
+      'contact.note': 'Užsakymams rašykite asmenine žinute arba skambinkite.',
     },
     en: {
       'meta.title': 'Žele floristika | 3D jelly cakes in Kaunas',
@@ -1400,6 +1744,39 @@
       'gallery.comments': 'comment|comments',
       'gallery.reactions': 'reaction|reactions',
       'gallery.likes': 'Likes:',
+      'win.close': 'Close',
+      'win.tabs': 'Pages',
+      'win.call': 'Call',
+      'win.phone': '+370 675 06683',
+      'win.fb': 'Message on Facebook',
+      'desserts.title': 'Jelly desserts',
+      'desserts.sub': 'Single-serve jelly desserts with flowers inside, with or without blueberries. Colours can be matched to your table.',
+      'desserts.fact': 'One dessert: 8 cm across, 5.5 cm tall, 240–250 g',
+      'desserts.thumb': 'Dessert {n} of {total}',
+      'desserts.rail': 'All desserts',
+      'desserts.alt': 'Jelly desserts',
+      'order.title': 'How to order',
+      'order.s1': 'Send a private message on Facebook or call +370 675 06683.',
+      'order.s2': 'Tell us about the occasion: the date, number of guests, favourite flowers and colours. You can sketch an idea in the cake designer on the home page.',
+      'order.s3': 'We agree on size and price, and the cake is made just for you: no two are ever the same.',
+      'order.sizes': 'Sizes',
+      'order.size1k': 'Standard cake',
+      'order.size1v': 'about 2.4 kg',
+      'order.size2k': 'Large cakes',
+      'order.size2v': '4–5.7 kg, up to 29 cm across',
+      'order.size3k': 'Dessert',
+      'order.size3v': '8 cm across, 240–250 g',
+      'order.travel': 'Our cakes have already travelled to Anykščiai, Šiauliai and Panevėžys.',
+      'contact.title': 'Contact',
+      'contact.lead': 'Handmade jelly cakes and desserts in Kaunas.',
+      'contact.phone': 'Phone',
+      'contact.address': 'Address',
+      'contact.addressValue': 'Kaunas, Lithuania',
+      'contact.hours': 'Hours',
+      'contact.hoursValue': 'Always open',
+      'contact.category': 'Category',
+      'contact.categoryValue': 'Dessert shop',
+      'contact.note': 'For orders, send a private message or call.',
     },
   };
 
@@ -1544,17 +1921,22 @@
     watchLayout();
   }
 
-  /* ---------- fit the oversized desktop cake around the copy ---------- */
-  // CSS places a min(118svh, 74vw) disc centred at 78% / 80% of the hero. Here we
-  // push it right (and, past a limit, shrink it) until its curved edge keeps a
-  // clear margin from every line of the copy. Below 900px CSS alone lays it out.
+  /* ---------- fit the cake: whole plate visible, a free ring all around ---------- */
+  // Two columns: centred between header and dock, right of the copy, as large as
+  // fits (plate <= 760px) and as close to the window's centre as the copy allows.
+  // Stacked: centred under the copy, min(88vw, the height left above the dock).
   const layerEl = document.querySelector('.layer');
+  const headEl = document.querySelector('.top');
   const wideMq = window.matchMedia
     ? matchMedia('(min-width: 900px), (min-width: 640px) and (min-aspect-ratio: 23/20)')
     : { matches: true };
-  const FIT = { cx: 0.78, cy: 0.80, cxMax: 0.88, minScale: 0.55 };
+  const PLATE_MAX = 760;
   let fitState = '';
   let fitFloor = null;                 // per viewport: never move back left (no jump on LT/EN switch)
+  let dockIdleH = 0;                   // dock height without a tally, so a tally never shrinks the cake
+  const svhProbe = document.createElement('div');
+  svhProbe.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(svhProbe);
 
   function textBoxes(el) {
     const range = document.createRange();
@@ -1581,46 +1963,65 @@
     }
     return m;
   }
-  function fitSlot() {
-    if (!wideMq.matches) {
-      fitFloor = null;
-      if (fitState) {
-        slotEl.style.removeProperty('--slot-size');
-        slotEl.style.removeProperty('--slot-cx');
-        fitState = '';
-      }
-      return;
-    }
-    const L = layerEl.getBoundingClientRect();
-    const W = L.width, H = L.height;
-    const base = Math.min(1.18 * window.innerHeight, 0.74 * window.innerWidth);
-    const cy = FIT.cy * H;
-    const gap = Math.max(48, Math.min(96, 0.05 * W));
-    const boxes = copyBoxes(L.left, L.top);
-    let size = base;
-    let cx = Math.max(FIT.cx * W, minCx(boxes, size / 2, cy, gap));
-    if (cx > FIT.cxMax * W) {
-      let lo = base * FIT.minScale, hi = base;
-      for (let i = 0; i < 14; i++) {
-        const mid = (lo + hi) / 2;
-        if (minCx(boxes, mid / 2, cy, gap) <= FIT.cxMax * W) lo = mid; else hi = mid;
-      }
-      size = lo;
-      cx = Math.max(FIT.cx * W, minCx(boxes, size / 2, cy, gap));
-    }
-    // Only settle once the faces are in: fallback-font metrics must not stick.
-    const settled = !document.fonts || document.fonts.status === 'loaded';
-    const view = Math.round(W) + 'x' + Math.round(H);
-    if (settled && fitFloor && fitFloor.view === view) {
-      cx = Math.max(cx, fitFloor.cx);
-      size = Math.min(size, fitFloor.size);
-    }
-    fitFloor = settled ? { view, cx, size } : null;
-    const state = Math.round(size) + ',' + Math.round(cx);
+  function idleDockHeight() {
+    const h = dock.offsetHeight;
+    if (dock.dataset.state !== 'tally' || !dockIdleH) dockIdleH = h;
+    return dockIdleH;
+  }
+  function applyFit(size, cx, cy) {
+    const state = [size, cx, cy].map((v) => (v == null ? '-' : Math.round(v))).join(',');
     if (state === fitState) return;
     fitState = state;
     slotEl.style.setProperty('--slot-size', Math.round(size) + 'px');
-    slotEl.style.setProperty('--slot-cx', Math.round(cx) + 'px');
+    if (cx == null) {
+      slotEl.style.removeProperty('--slot-cx');
+      slotEl.style.removeProperty('--slot-cy');
+    } else {
+      slotEl.style.setProperty('--slot-cx', Math.round(cx) + 'px');
+      slotEl.style.setProperty('--slot-cy', Math.round(cy) + 'px');
+    }
+  }
+  function fitSlot() {
+    if (!wideMq.matches) {
+      fitFloor = null;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = svhProbe.offsetHeight || window.innerHeight;
+      const zoneTop = slotEl.parentNode.getBoundingClientRect().top + window.scrollY;
+      const dockMb = parseFloat(getComputedStyle(dock).marginBottom) || 0;
+      const avail = vh - zoneTop - 2 * 16 - idleDockHeight() - dockMb;
+      const floor = Math.min(0.72 * vw, 360);           // below this, scroll rather than shrink
+      applyFit(Math.min(PLATE_MAX, 0.88 * vw, Math.max(avail, floor)), null, null);
+      return;
+    }
+    const L = layerEl.getBoundingClientRect();
+    const W = L.width;
+    const ring = window.innerHeight < 560 ? 16 : 40;
+    const top = headEl.getBoundingClientRect().bottom - L.top + ring;
+    const bottom = dock.getBoundingClientRect().top - L.top - ring;
+    const right = W - ring;
+    const cy = (top + bottom) / 2;
+    const boxes = copyBoxes(L.left, L.top);
+    const leftFor = (r) => Math.max(ring + r, minCx(boxes, r, cy, ring));
+    const fits = (d) => leftFor(d / 2) + d / 2 <= right;
+    let size = Math.max(60, Math.min(PLATE_MAX, bottom - top));
+    if (!fits(size)) {
+      let lo = 60, hi = size;
+      for (let i = 0; i < 16; i++) {
+        const mid = (lo + hi) / 2;
+        if (fits(mid)) lo = mid; else hi = mid;
+      }
+      size = lo;
+    }
+    let cx = Math.min(right - size / 2, Math.max(leftFor(size / 2), W / 2));
+    // Only settle once the faces are in: fallback-font metrics must not stick.
+    const settled = !document.fonts || document.fonts.status === 'loaded';
+    const view = Math.round(W) + 'x' + Math.round(L.height);
+    if (settled && fitFloor && fitFloor.view === view) {
+      size = Math.min(size, fitFloor.size);
+      cx = Math.min(right - size / 2, Math.max(cx, fitFloor.cx));
+    }
+    fitFloor = settled ? { view, cx, size } : null;
+    applyFit(size, cx, cy);
   }
 
   /* ---------- keep the cake on its slot ---------- */
@@ -1864,7 +2265,7 @@
       renderCount();
     }, initial);
     document.title = t('meta.title');
-    if (gallery) gallery.relabel();
+    Object.keys(galleries).forEach((k) => galleries[k].relabel());
     root.classList.remove('i18n-pending');
   }
 
@@ -1911,37 +2312,43 @@
     else if (wide.addListener) wide.addListener(onWide);
   }
 
-  /* ---------- gallery: real cakes, real comments ---------- */
+  /* ---------- gallery component: real photos, real comments ---------- */
   // Everything from gallery-data.js is user-written text: it only ever goes in
   // through textContent / createElement, never as markup.
-  let gallery = null;
+  const galleries = {};
 
-  function initGallery() {
-    const section = $('tortai');
-    const data = window.ZELE_GALLERY;
-    const items = (data && Array.isArray(data.items) ? data.items : [])
-      .filter((it) => it && typeof it.img === 'string' && it.img);
-    if (!section) return null;
-    if (!items.length) { section.hidden = true; return null; }
+  function createGallery(host, list, opts) {
+    const items = (Array.isArray(list) ? list : []).filter((it) => it && typeof it.img === 'string' && it.img);
+    if (!host || !items.length) return null;
+    const frag = document.getElementById('tpl-gallery').content.cloneNode(true);
+    const rootG = frag.querySelector('.g');
+    host.appendChild(frag);
 
     const N = items.length;
     const PALETTE = ['#F7B26A', '#F6D44A', '#A9D18E', '#F4AFC2', '#CDB8EA', '#EBC35A'];  // peony, dandelion, leaf, pink, lilac, amber
     const AUTO_MS = 3500;              // after a thread finishes
+    const QUIET_MS = 5000;             // an item without comments: time to read the caption
     const IDLE_MS = 12000;             // no auto-advance this soon after the visitor touched anything
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const HEART_D = 'M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.5 3 9.2 3 6.6 5 4.5 7.6 4.5c1.8 0 3.3 1 4.4 2.6 1.1-1.6 2.6-2.6 4.4-2.6C19 4.5 21 6.6 21 9.2c0 4.3-4.4 7.9-8.2 11.1-.2.2-.5.3-.8.3z';
+    const q = (sel) => rootG.querySelector(sel);
     const el = {
-      stage: $('g-stage'), tilt: $('g-tilt'), photo: $('g-photo'), pic: $('g-pic'),
-      caption: $('g-caption'), date: $('g-date'), reacts: $('g-reacts-n'), reactsSr: $('g-reacts-sr'),
-      comments: $('g-comments'), fb: $('g-fb'), thread: $('g-thread'), rail: $('g-rail'),
-      prev: $('g-prev'), next: $('g-next'), play: $('g-play'), playLabel: $('g-play-label'), live: $('g-live'),
+      sub: q('.g-sub'), fact: q('.g-fact'), stage: q('.g-stage'), side: q('.g-side'), tilt: q('.g-tilt'), photo: q('.g-photo'),
+      pic: q('.g-pic'), caption: q('.g-caption'), date: q('.g-date'), reacts: q('.g-reacts-n'),
+      reactsSr: q('.g-reacts-sr'), comments: q('.g-count'), fb: q('.g-fb'), thread: q('.g-thread'),
+      rail: q('.g-rail'), railbar: q('.g-railbar'), prev: q('.g-prev'), next: q('.g-next'),
+      play: q('.g-play'), playLabel: q('.g-play-label'), live: q('.g-live'),
     };
+    el.sub.setAttribute('data-i18n', opts.subKey);
+    if (opts.factKey) { el.fact.setAttribute('data-i18n', opts.factKey); el.fact.hidden = false; }
+    el.rail.setAttribute('data-i18n-aria', opts.railKey);
     const fine = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
 
     let active = -1;
     let lis = [];
+    let isActive = false;              // its window page is open and showing
     let userPaused = false, hovering = false, kbFocus = false;
-    let sectionSeen = false, stageSeen = false;   // >= 50% of the section / enough of the stage on screen
+    let seen = false, stageSeen = false;
     let lastInteract = -Infinity;
     let threadDone = false, counting = false;
     let idleTimer = 0, leaveTimer = 0, swapToken = 0;
@@ -1991,7 +2398,9 @@
       return svg;
     }
     const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : '');
+    const safeAvatar = (u) => (typeof u === 'string' && /^[\w./-]+\.(?:jpe?g|png|webp)$/i.test(u) && u.indexOf('..') < 0 ? u : '');
     const wrap = (i) => ((i % N) + N) % N;
+    const commentsOf = (it) => (Array.isArray(it.comments) ? it.comments : []);
 
     /* -- rail -- */
     const thumbs = items.map((it, i) => {
@@ -2017,6 +2426,7 @@
     });
     function scrollRail(i, smooth) {
       const b = thumbs[i], r = el.rail;
+      if (!r.clientWidth) return;
       const left = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2;
       try { r.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduced ? 'smooth' : 'auto' }); }
       catch (e) { r.scrollLeft = Math.max(0, left); }
@@ -2034,7 +2444,7 @@
     function showPhoto(it, animate) {
       const token = ++swapToken;
       const img = document.createElement('img');
-      img.alt = t('gallery.alt');
+      img.alt = t(opts.altKey);
       img.width = it.w || 526;
       img.height = it.h || 699;
       img.decoding = 'async';
@@ -2065,8 +2475,9 @@
       const r = Math.max(0, Number(it.reactions) || 0);
       el.reacts.textContent = num(r);
       el.reactsSr.textContent = ' ' + forms('gallery.reactions', r);
-      const c = Math.max(0, Number(it.comments_total) || (it.comments || []).length);
+      const c = Math.max(0, Number(it.comments_total) || commentsOf(it).length);
       el.comments.textContent = num(c) + ' ' + forms('gallery.comments', c);
+      el.comments.hidden = c === 0;
       const href = safeUrl(it.permalink);
       el.fb.hidden = !href;
       if (href) el.fb.href = href;
@@ -2075,17 +2486,36 @@
     /* -- thread -- */
     function buildThread(it) {
       el.thread.textContent = '';
-      return (it.comments || []).map((cm) => {
+      el.side.scrollTop = 0;
+      const list = commentsOf(it);
+      el.thread.hidden = list.length === 0;             // no comments: caption and meta only
+      return list.map((cm) => {
         const li = document.createElement('li');
         li.className = cm.page ? 'c c--shop' : 'c';
         li.dataset.s = 'wait';
-        const badge = document.createElement('span');
-        badge.className = 'c-badge';
-        badge.setAttribute('aria-hidden', 'true');
-        if (cm.page) badge.textContent = 'Ž';
-        else {
-          badge.textContent = initials(cm.name);
-          badge.style.setProperty('--b', badgeColor(cm.name));
+        // A mini profile photo when there is one (the shop's logo on its replies),
+        // otherwise a coloured initials badge. Either way it lands with the bubble.
+        let badge;
+        const avatar = safeAvatar(cm.avatar);
+        if (avatar) {
+          badge = document.createElement('img');
+          badge.className = 'c-badge c-avatar';
+          badge.src = avatar;
+          badge.alt = '';
+          badge.width = 32;
+          badge.height = 32;
+          badge.loading = 'lazy';
+          badge.decoding = 'async';
+          badge.draggable = false;
+        } else {
+          badge = document.createElement('span');
+          badge.className = 'c-badge';
+          badge.setAttribute('aria-hidden', 'true');
+          if (cm.page) badge.textContent = 'Ž';
+          else {
+            badge.textContent = initials(cm.name);
+            badge.style.setProperty('--b', badgeColor(cm.name));
+          }
         }
         const bubble = document.createElement('div');
         bubble.className = 'c-bubble';
@@ -2124,6 +2554,7 @@
     }
     function runStep() {
       step.timer = 0;
+      if (!isActive) return;
       if (!stageSeen) { step.waiting = true; return; }
       const fn = step.fn;
       step.fn = null;
@@ -2136,13 +2567,23 @@
       step.waiting = false;
     }
     const typingMs = (i) => 520 + ((i * 137 + active * 61) % 181);       // 520-700ms
+    // In a wide window the side column scrolls by itself: keep the newest bubble in view.
+    function follow(li) {
+      const side = el.side;
+      if (getComputedStyle(side).overflowY === 'visible' || side.scrollHeight <= side.clientHeight + 1) return;
+      const target = li.offsetTop + li.offsetHeight - side.clientHeight + 6;
+      if (target > side.scrollTop + 1) {
+        try { side.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' }); } catch (e) { side.scrollTop = target; }
+      }
+    }
     function play(i) {
       const li = lis[i];
       if (!li) { finishThread(); return; }
       li.dataset.s = 'typing';
+      follow(li);
       later(() => {
         li.dataset.s = 'in';
-        const len = String((items[active].comments[i] || {}).text || '').length;
+        const len = String((commentsOf(items[active])[i] || {}).text || '').length;
         const gap = Math.min(1600, 900 + len * 5);                        // reading time for what just landed
         if (i + 1 < lis.length) later(() => play(i + 1), Math.max(180, gap - typingMs(i + 1)));
         else later(finishThread, 480);
@@ -2150,11 +2591,13 @@
     }
     function startThread() {
       threadDone = false;
+      if (!isActive) return;
       if (reduced) {
         lis.forEach((li) => { li.dataset.s = 'shown'; });
         threadDone = true;               // no auto-advance with reduced motion
         return;
       }
+      if (!lis.length) { later(finishThread, 300); return; }
       later(() => play(0), 320);
     }
     function finishThread() {
@@ -2164,21 +2607,21 @@
 
     /* -- auto-advance -- */
     function held() {
-      return userPaused || reduced || !sectionSeen || document.hidden || hovering || kbFocus
+      return !isActive || userPaused || reduced || !seen || document.hidden || hovering || kbFocus
         || performance.now() - lastInteract < IDLE_MS;
     }
     function updateHold() {
-      section.classList.toggle('is-held', held());
+      rootG.classList.toggle('is-held', held());
       clearTimeout(idleTimer);
       const left = IDLE_MS - (performance.now() - lastInteract);
-      if (left > 0) idleTimer = setTimeout(updateHold, left + 30);
+      if (left > 0 && isActive) idleTimer = setTimeout(updateHold, left + 30);
     }
     function armCountdown() {
       clearCountdown();
-      if (reduced || !threadDone || active < 0) return;
+      if (reduced || !threadDone || active < 0 || !isActive) return;
       counting = true;
       const b = thumbs[active];
-      b.style.setProperty('--g-dur', AUTO_MS + 'ms');
+      b.style.setProperty('--g-dur', (lis.length ? AUTO_MS : QUIET_MS) + 'ms');
       b.classList.add('is-counting');
       updateHold();
     }
@@ -2201,7 +2644,7 @@
       active = i;
       stopThread();
       clearCountdown();
-      showPhoto(items[i], !first && !reduced);
+      showPhoto(items[i], !first && !reduced && isActive);
       renderInfo();
       thumbs.forEach((b, k) => {
         const on = k === i;
@@ -2210,7 +2653,7 @@
       });
       scrollRail(i, !first);
       clearTimeout(leaveTimer);
-      if (first || reduced) {
+      if (first || reduced || !isActive) {
         lis = buildThread(items[i]);
         startThread();
       } else {
@@ -2222,7 +2665,7 @@
           startThread();
         }, 180);
       }
-      if (byUser) el.live.textContent = fmt('gallery.thumb', { n: i + 1, total: N });
+      if (byUser) el.live.textContent = fmt(opts.thumbKey, { n: i + 1, total: N });
       preload(i + 1);
       updateHold();
     }
@@ -2241,8 +2684,8 @@
       updateHold();
     });
 
-    // Arrow keys whenever focus is inside the section; Home/End on the rail.
-    section.addEventListener('keydown', (e) => {
+    // Arrow keys whenever focus is inside the gallery; Home/End on the rail.
+    rootG.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const onRail = !!(e.target.closest && e.target.closest('.g-rail'));
       let to = null;
@@ -2288,66 +2731,292 @@
       el.photo.style.setProperty('--go', '0');
     });
 
-    // Pause while a mouse rests on the photo, thread or rail (not the empty margins
-    // of the full-width section), or while keyboard focus is inside the section.
-    const hoverZones = [el.stage, el.rail.parentNode];
+    // Pause while a mouse rests on the photo, thread or rail, or keyboard focus is inside.
     const hoverIn = new Set();
-    hoverZones.forEach((z) => {
+    [el.stage, el.railbar].forEach((z) => {
       z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hoverIn.add(z); hovering = true; updateHold(); } });
       z.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hoverIn.delete(z); hovering = hoverIn.size > 0; updateHold(); } });
     });
-    section.addEventListener('focusin', (e) => {
+    rootG.addEventListener('focusin', (e) => {
       let kb = false;
-      try { kb = e.target !== section && e.target.matches(':focus-visible'); } catch (err) { kb = e.target !== section; }
+      try { kb = e.target.matches(':focus-visible'); } catch (err) { kb = true; }
       kbFocus = kb;
       updateHold();
     });
-    section.addEventListener('focusout', (e) => {
-      if (!section.contains(e.relatedTarget)) { kbFocus = false; updateHold(); }
+    rootG.addEventListener('focusout', (e) => {
+      if (!rootG.contains(e.relatedTarget)) { kbFocus = false; updateHold(); }
     });
     document.addEventListener('visibilitychange', updateHold);
 
-    // How much of the section / stage is on screen, relative to what could be.
+    // How much of the gallery / stage shows inside the window's scroll area.
     const shown = (e) => {
       if (!e.isIntersecting) return 0;
       const view = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
       return e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, view));
     };
     if ('IntersectionObserver' in window) {
-      const thresholds = Array.from({ length: 21 }, (_, k) => k / 20);
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
-          if (e.target === section) sectionSeen = shown(e) >= 0.5;
-          else stageSeen = shown(e) >= 0.4;
+          if (e.target === rootG) seen = shown(e) >= 0.5;
+          else stageSeen = shown(e) >= 0.35;
         });
         if (stageSeen && step.waiting) { step.waiting = false; runStep(); }
         updateHold();
-      }, { threshold: thresholds });
-      io.observe(section);
+      }, { root: opts.scrollRoot || null, threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
+      io.observe(rootG);
       io.observe(el.stage);
     } else {
-      sectionSeen = stageSeen = true;
+      seen = stageSeen = true;
     }
 
     function relabel() {
-      thumbs.forEach((b, k) => b.setAttribute('aria-label', fmt('gallery.thumb', { n: k + 1, total: N })));
-      el.pic.querySelectorAll('img').forEach((img) => { img.alt = t('gallery.alt'); });
+      thumbs.forEach((b, k) => b.setAttribute('aria-label', fmt(opts.thumbKey, { n: k + 1, total: N })));
+      el.pic.querySelectorAll('img').forEach((img) => { img.alt = t(opts.altKey); });
       el.thread.querySelectorAll('.c-likes-sr').forEach((sr) => { sr.textContent = t('gallery.likes') + ' '; });
       if (active >= 0) renderInfo();
       relabelPlay();
+    }
+    // Its window page opened (or came back into view): replay this item's thread.
+    function activate() {
+      if (isActive) return;
+      isActive = true;
+      stopThread();
+      clearCountdown();
+      clearTimeout(leaveTimer);
+      el.thread.classList.remove('is-leaving');
+      lis = buildThread(items[active]);
+      requestAnimationFrame(() => scrollRail(active, false));
+      startThread();
+      updateHold();
+    }
+    function deactivate() {
+      if (!isActive) return;
+      isActive = false;
+      stopThread();
+      clearCountdown();
+      clearTimeout(leaveTimer);
+      hovering = false; kbFocus = false; hoverIn.clear();
+      el.tilt.style.setProperty('--rx', '0deg');
+      el.tilt.style.setProperty('--ry', '0deg');
+      el.photo.style.setProperty('--go', '0');
+      updateHold();
     }
 
     go(0, false);
     relabel();
     updateHold();
-    return { relabel };
+    return { relabel, activate, deactivate };
   }
+
+  /* ---------- glass windows: Tortai, Desertai, Kaip užsakyti, Kontaktai ---------- */
+  const PAGES = ['tortai', 'desertai', 'uzsakymas', 'kontaktai'];
+  const PAGE_TITLE = { tortai: 'gallery.title', desertai: 'desserts.title', uzsakymas: 'order.title', kontaktai: 'contact.title' };
+  const heroEl = document.querySelector('.hero');
+  const winOverlay = $('win-overlay');
+  const winBox = $('win');
+  const winTitle = $('win-title');
+  const winBody = $('win-body');
+  const winClose = $('win-close');
+  const winTabs = Array.from(document.querySelectorAll('.win-tab'));
+  const winPages = {};
+  document.querySelectorAll('.win-page').forEach((p) => { winPages[p.dataset.page] = p; });
+  const W8 = { open: false, page: null, pushed: false, returnTo: null, closeTimer: 0 };
+
+  const pageFromHash = () => {
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    return PAGES.indexOf(h) >= 0 ? h : null;
+  };
+  function replay(node, cls) {
+    node.classList.remove('is-opening', 'is-closing');
+    void node.offsetWidth;
+    node.classList.add(cls);
+  }
+  [winOverlay, winBox].forEach((n) => n.addEventListener('animationend', (e) => {
+    if (e.target === n && n.classList.contains('is-opening')) n.classList.remove('is-opening');
+  }));
+  function setGalleriesFor(page) {
+    Object.keys(galleries).forEach((k) => {
+      if (k === page && W8.open) galleries[k].activate(); else galleries[k].deactivate();
+    });
+  }
+  function showPage(page, animate) {
+    const prev = W8.page;
+    if (prev === page) return;
+    W8.page = page;
+    winTabs.forEach((b) => {
+      const on = b.dataset.page === page;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(winPages).forEach((k) => { winPages[k].hidden = k !== page; });
+    winTitle.setAttribute('data-i18n', PAGE_TITLE[page]);
+    winTitle.textContent = t(PAGE_TITLE[page]);
+    winBody.scrollTop = 0;
+    const node = winPages[page];
+    node.classList.remove('is-entering');
+    if (animate && !reduced && prev) {
+      const dir = PAGES.indexOf(page) > PAGES.indexOf(prev) ? '14px' : '-14px';
+      node.style.setProperty('--dir', dir);
+      void node.offsetWidth;
+      node.classList.add('is-entering');
+    }
+    const sel = winTabs.find((b) => b.dataset.page === page);
+    if (sel && sel.scrollIntoView && sel.parentNode.scrollWidth > sel.parentNode.clientWidth) {
+      sel.parentNode.scrollTo({ left: sel.offsetLeft - 8, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    setGalleriesFor(page);
+  }
+  winPages.tortai && winPages.desertai && Object.values(winPages).forEach((p) => {
+    p.addEventListener('animationend', () => p.classList.remove('is-entering'));
+  });
+
+  function openWin(page, origin, returnTo) {
+    if (W8.open) { showPage(page, true); return; }
+    clearTimeout(W8.closeTimer);
+    W8.open = true;
+    W8.returnTo = returnTo || document.activeElement;
+    if (menuOpen) setMenu(false);
+    W8.page = null;
+    winOverlay.hidden = false;
+    root.classList.add('win-open');
+    heroEl.inert = true;
+    showPage(page, false);
+    const r = winBox.getBoundingClientRect();
+    if (origin && origin.getBoundingClientRect) {
+      const o = origin.getBoundingClientRect();
+      winBox.style.transformOrigin = Math.round(o.left + o.width / 2 - r.left) + 'px ' + Math.round(o.top + o.height / 2 - r.top) + 'px';
+    } else {
+      winBox.style.transformOrigin = '50% 50%';
+    }
+    winBox.scrollLeft = 0;
+    winBox.scrollTop = 0;
+    replay(winOverlay, 'is-opening');
+    replay(winBox, 'is-opening');
+    const sel = winTabs.find((b) => b.dataset.page === page);
+    if (sel) sel.focus({ preventScroll: true });
+  }
+  function closeWin(fromHistory) {
+    if (!W8.open) return;
+    W8.open = false;
+    setGalleriesFor(null);
+    replay(winOverlay, 'is-closing');
+    replay(winBox, 'is-closing');
+    clearTimeout(W8.closeTimer);
+    W8.closeTimer = setTimeout(() => {
+      winOverlay.hidden = true;
+      winOverlay.classList.remove('is-closing');
+      winBox.classList.remove('is-closing');
+    }, reduced ? 170 : 230);
+    root.classList.remove('win-open');
+    heroEl.inert = false;
+    let back = W8.returnTo;
+    if (!back || !back.isConnected || !back.getClientRects().length || heroEl.contains(back) === false) back = null;
+    if (back && nav.contains(back) && !back.getClientRects().length) back = menuBtn;
+    if (back) back.focus({ preventScroll: true });
+    W8.returnTo = null;
+    if (!fromHistory) {
+      if (W8.pushed) history.back();
+      else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    }
+    W8.pushed = false;
+  }
+  function syncToHash() {
+    const page = pageFromHash();
+    if (page) {
+      if (W8.open) showPage(page, true);
+      else { openWin(page, null, null); W8.pushed = false; }
+    } else if (W8.open) {
+      closeWin(true);
+    }
+  }
+  window.addEventListener('popstate', syncToHash);
+  window.addEventListener('hashchange', syncToHash);
+
+  // Nav links (desktop nav and the "Meniu" panel) open the window instead of scrolling.
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const page = a.getAttribute('href').slice(1);
+    if (PAGES.indexOf(page) < 0) return;
+    a.addEventListener('click', (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const fromMenu = menuOpen && nav.contains(a);
+      openWin(page, a, fromMenu ? menuBtn : a);
+      if (pageFromHash() !== page) {
+        history.pushState(null, '', '#' + page);
+        W8.pushed = true;
+      }
+    });
+  });
+
+  // Tabs: click or arrow keys switch pages without closing (the hash follows).
+  function switchTo(page, focusTab) {
+    if (!W8.open || page === W8.page) return;
+    showPage(page, true);
+    history.replaceState(null, '', '#' + page);
+    if (focusTab) {
+      const b = winTabs.find((x) => x.dataset.page === page);
+      if (b) b.focus();
+    }
+  }
+  winTabs.forEach((b) => b.addEventListener('click', () => switchTo(b.dataset.page, false)));
+  winTabs[0].parentNode.addEventListener('keydown', (e) => {
+    const i = winTabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = -1;
+    if (e.key === 'ArrowRight') j = (i + 1) % winTabs.length;
+    else if (e.key === 'ArrowLeft') j = (i - 1 + winTabs.length) % winTabs.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = winTabs.length - 1;
+    if (j < 0) return;
+    e.preventDefault();
+    switchTo(winTabs[j].dataset.page, true);
+  });
+
+  winClose.addEventListener('click', () => closeWin(false));
+  let downOnOverlay = false;
+  winOverlay.addEventListener('pointerdown', (e) => { downOnOverlay = e.target === winOverlay; });
+  winOverlay.addEventListener('click', (e) => {
+    if (e.target === winOverlay && downOnOverlay) closeWin(false);
+    downOnOverlay = false;
+  });
+  // Esc closes; Tab stays inside the window.
+  const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  winOverlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); closeWin(false); return; }
+    if (e.key !== 'Tab') return;
+    const f = Array.from(winBox.querySelectorAll(FOCUSABLE))
+      .filter((n) => n.tabIndex >= 0 && !n.closest('[hidden]') && n.getClientRects().length);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !winBox.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !winBox.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+  });
+  // The glass sheen drifts a little with the pointer, like the jelly's gloss.
+  winBox.addEventListener('pointermove', (e) => {
+    if (reduced || e.pointerType !== 'mouse') return;
+    const r = winBox.getBoundingClientRect();
+    winBox.style.setProperty('--sx', (((e.clientX - r.left) / r.width - 0.5) * 60).toFixed(1) + 'px');
+    winBox.style.setProperty('--sy', (((e.clientY - r.top) / r.height - 0.5) * 40).toFixed(1) + 'px');
+  });
 
   /* ---------- boot ---------- */
   root.dataset.base = base;
-  try { gallery = initGallery(); } catch (err) { console.error('[zele] gallery failed', err); }
+  try {
+    const data = window.ZELE_GALLERY || {};
+    const cakes = createGallery(winPages.tortai, data.items, {
+      subKey: 'gallery.sub', thumbKey: 'gallery.thumb', railKey: 'gallery.rail', altKey: 'gallery.alt', scrollRoot: winBody });
+    const desserts = createGallery(winPages.desertai, data.desserts, {
+      subKey: 'desserts.sub', factKey: 'desserts.fact', thumbKey: 'desserts.thumb', railKey: 'desserts.rail', altKey: 'desserts.alt', scrollRoot: winBody });
+    if (cakes) galleries.tortai = cakes;
+    if (desserts) galleries.desertai = desserts;
+  } catch (err) { console.error('[zele] gallery failed', err); }
   applyLang(lang, true);
   fitSlot();
+  if (pageFromHash()) syncToHash();     // deep link: open that window right away
   (window.__zeleReady || Promise.resolve()).then(startCake);
 })();
 </script>

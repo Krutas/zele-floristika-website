@@ -1,29 +1,56 @@
 """Build the gallery feed for the site from the scraped Facebook DB.
 
-Picks the best cake posts (photo + real comments), shortens every person's
-name to "First L.", and writes:
+Picks the best cake and dessert posts (photo + real comments), shortens every
+person's name to "First L.", and writes:
   site/gallery-data.js   window.ZELE_GALLERY = {...}
   site/gallery/<post_id>.jpg
+  site/gallery/avatars/<hash>.jpg   commenters' 32x32 profile photos (real photos only)
 
 Usage (from the repo root): python3 site/build_gallery.py . [count]
 Post ids listed in site/exclude_posts.txt are skipped (e.g. photos with screenshots pasted on top).
 """
-import json, re, sqlite3, sys, unicodedata
+import hashlib, json, re, shutil, sqlite3, sys, unicodedata
 from pathlib import Path
 from PIL import Image
 
 root = Path(sys.argv[1])
 count = int(sys.argv[2]) if len(sys.argv) > 2 else 24
+DESSERT_COUNT = 12
 fb = root / "fb"
 out_dir = root / "site"
 img_dir = out_dir / "gallery"
 img_dir.mkdir(parents=True, exist_ok=True)
 for old in img_dir.glob("*.jpg"):
     old.unlink()
+av_dir = img_dir / "avatars"
+av_dir.mkdir(exist_ok=True)
+for old in av_dir.glob("*.jpg"):
+    old.unlink()
 
 db = sqlite3.connect(fb / "db" / "facebook_page.db")
 db.row_factory = sqlite3.Row
 PAGE_NAMES = {"žele floristika", "zele floristika"}
+PAGE_ID = db.execute("select profile_id from pages limit 1").fetchone()[0]
+AVATARS = {
+    r["author_id"]: fb / r["avatar_file"]
+    for r in db.execute("select author_id, avatar_file from people where avatar_file is not null and coalesce(avatar_is_default,0)=0")
+    if (fb / r["avatar_file"]).exists()
+}
+if (fb / "media" / "avatars" / f"{PAGE_ID}.jpg").exists():
+    AVATARS.setdefault(PAGE_ID, fb / "media" / "avatars" / f"{PAGE_ID}.jpg")
+
+
+def avatar_for(author_id, page):
+    """Copy a commenter's real profile photo (32x32, as on Facebook) under a hashed name."""
+    key = PAGE_ID if page else author_id
+    src = AVATARS.get(key)
+    if not src:
+        return None
+    name = hashlib.sha1(f"zele:{key}".encode()).hexdigest()[:12] + ".jpg"
+    dest = av_dir / name
+    if not dest.exists():
+        Image.open(src).convert("RGB").save(dest, "JPEG", quality=90)
+    return f"gallery/avatars/{name}"
 
 
 def is_page(name):
@@ -69,6 +96,7 @@ PRAISE = re.compile(
     r"žav|zav|meistr|menas|šauni|sauni|grož|groz|tobul|nuosta|beauty|beautiful|amazing|шедевр|красив|прекрас",
     re.IGNORECASE,
 )
+DESSERT = re.compile(r"desert|rinkin|taurel", re.IGNORECASE)
 OFF_TOPIC = re.compile(r"kain|kiek kainuo|цен|сколько|atsisveikin", re.IGNORECASE)
 
 
@@ -108,10 +136,12 @@ scored = []
 for p in posts:
     if p["id"] in EXCLUDE:
         continue
+    if DESSERT.search(p["message_text"] or ""):
+        continue
     if not p["img"] or not (fb / p["img"]).exists():
         continue
     cs = db.execute(
-        "select author_name, text, reaction_total, created_at_epoch from comments "
+        "select author_id, author_name, text, reaction_total, created_at_epoch from comments "
         "where post_id=? and parent_id is null order by created_at_epoch, id",
         (p["id"],),
     ).fetchall()
@@ -125,10 +155,9 @@ scored.sort(key=lambda s: s[0], reverse=True)
 chosen = scored[:count]
 chosen.sort(key=lambda s: s[1]["created_at_iso"] or "", reverse=True)  # newest first
 
-items = []
-for score, p, cs, visitor in chosen:
+def build_item(p, cs, visitor, max_comments=6, top_n=5):
     # Up to 6 comments: the most-liked visitor comments, kept in time order, plus the page's replies after them.
-    top = [c for c in sorted(visitor, key=rank, reverse=True) if not OFF_TOPIC.search(c["text"] or "")][:5]
+    top = [c for c in sorted(visitor, key=rank, reverse=True) if not OFF_TOPIC.search(c["text"] or "")][:top_n]
     keep_ids = {id(c) for c in top}
     kept_names = {short_name(c["author_name"]) for c in top}
     all_short = {short_name(n) for n in name_list}
@@ -147,13 +176,14 @@ for score, p, cs, visitor in chosen:
     # Drop page replies that would come before any visitor comment.
     while thread and is_page(thread[0]["author_name"]):
         thread.pop(0)
-    thread = thread[:6]
+    thread = thread[:max_comments]
     comments = [
         {
             "name": "Žele floristika" if is_page(c["author_name"]) else short_name(c["author_name"]),
             "page": is_page(c["author_name"]),
             "text": scrub(c["text"]),
             "likes": c["reaction_total"] or 0,
+            "avatar": avatar_for(c["author_id"], is_page(c["author_name"])),
         }
         for c in thread
     ]
@@ -165,7 +195,7 @@ for score, p, cs, visitor in chosen:
     im.save(dest, "JPEG", quality=84, optimize=True, progressive=True)
 
     caption = scrub((p["message_text"] or "").strip())
-    items.append(
+    return (
         {
             "id": p["id"],
             "img": f"gallery/{p['id']}.jpg",
@@ -180,11 +210,32 @@ for score, p, cs, visitor in chosen:
         }
     )
 
+
+items = [build_item(p, cs, visitor) for score, p, cs, visitor in chosen]
+
+# Desserts: posts whose caption is about desserts, with a photo; comments optional.
+desserts = []
+for p in sorted(posts, key=lambda r: r["reaction_total"], reverse=True):
+    if p["id"] in EXCLUDE or not p["img"] or not (fb / p["img"]).exists():
+        continue
+    if not DESSERT.search(p["message_text"] or ""):
+        continue
+    cs = db.execute(
+        "select author_id, author_name, text, reaction_total, created_at_epoch from comments "
+        "where post_id=? and parent_id is null order by created_at_epoch, id",
+        (p["id"],),
+    ).fetchall()
+    visitor = [c for c in cs if not is_page(c["author_name"]) and usable(c["text"], c["author_name"]) and not OFF_TOPIC.search(c["text"] or "")]
+    desserts.append(build_item(p, cs, visitor, max_comments=4, top_n=4))
+    if len(desserts) >= DESSERT_COUNT:
+        break
+
 data = {
     "source": "Facebook page Žele floristika (public comments; names shortened)",
     "items": items,
+    "desserts": desserts,
 }
 js = "window.ZELE_GALLERY = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
 (out_dir / "gallery-data.js").write_text(js, encoding="utf-8")
 total = sum(f.stat().st_size for f in img_dir.glob("*.jpg"))
-print(f"{len(items)} posts, {sum(len(i['comments']) for i in items)} comments, images {total/1024:.0f} KB, data {len(js)/1024:.0f} KB")
+print(f"{len(items)} cakes, {len(desserts)} desserts, {sum(len(i['comments']) for i in items)} comments, images {total/1024:.0f} KB, data {len(js)/1024:.0f} KB")
