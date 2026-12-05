@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Žele floristika | 3D želė tortai Kaune</title>
+<meta name="description" content="3D želė tortai ir desertai Kaune. Kiekvieną žiedą rankomis įšvirkščiame į skaidrią želė, todėl nė vienas tortas nepasikartoja.">
+<meta name="theme-color" content="#E2E5E1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15.5' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ECC43A' fill-opacity='.8'/%3E%3Cg fill='%23F08A1C'%3E%3Cellipse cx='16' cy='10.6' rx='3.1' ry='4.4'/%3E%3Cellipse cx='16' cy='10.6' rx='3.1' ry='4.4' transform='rotate(72 16 16)'/%3E%3Cellipse cx='16' cy='10.6' rx='3.1' ry='4.4' transform='rotate(144 16 16)'/%3E%3Cellipse cx='16' cy='10.6' rx='3.1' ry='4.4' transform='rotate(216 16 16)'/%3E%3Cellipse cx='16' cy='10.6' rx='3.1' ry='4.4' transform='rotate(288 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23B9530A'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/gloock@5/files/gloock-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource/gloock@5/files/gloock-latin-ext-400-normal.woff2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gloock@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/schibsted-grotesk@5/600.css">
+
+<script>
+  /* Runs before first paint: mark JS, restore the language early, and hold the
+     headline reveal (and the cake's entrance) until the faces are ready, capped. */
+  (function () {
+    var d = document.documentElement, lang = null, done = false, resolve;
+    d.classList.add('js');
+    try { lang = localStorage.getItem('zele.lang'); } catch (e) {}
+    if (lang === 'en') {
+      d.lang = 'en';
+      d.classList.add('i18n-pending');
+      setTimeout(function () { d.classList.remove('i18n-pending'); }, 1500);
+    }
+    window.__zeleReady = new Promise(function (r) { resolve = r; });
+    function go() { if (done) return; done = true; d.classList.add('is-ready'); resolve(); }
+    setTimeout(go, 800);
+    try {
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('400 1em Gloock', 'Gėlės Flowers'),
+          document.fonts.load('400 1em "Schibsted Grotesk"', 'želė tortai'),
+          document.fonts.load('600 1em "Schibsted Grotesk"', 'Skambinti ir užsakyti')
+        ]).then(go, go);
+      } else { go(); }
+    } catch (e) { go(); }
+  })();
+</script>
+
+<style>
+  :root {
+    --stone: #E2E5E1;
+    --stone-deep: #CDD3CC;
+    --ink: #1E3A24;
+    --ink-soft: #4C5F4F;
+    --ink-hover: #2B5233;
+    --lime: #B5C83A;
+    --line: rgba(30, 58, 36, 0.14);
+
+    --font-display: "Gloock", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-ui: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    --fs-xs: 0.8125rem;
+    --fs-sm: 0.875rem;
+    --fs-ui: 0.9rem;
+    --fs-nav: 0.95rem;
+    --fs-body: 1.125rem;
+    --fs-mark: 1.5rem;
+    /* the spec's clamp(2.8rem, 6.4vw, 6.4rem), also held down by height so the
+       hero fits short laptop screens */
+    --fs-display: clamp(2.8rem, min(6.4vw, 12svh), 6.4rem);
+
+    --pad-x: clamp(1.25rem, 4.8vw, 4.75rem);
+    --head-h: clamp(3.75rem, 9svh, 5rem);
+    --dock-bottom: 20px;
+    --dock-reserve: 6rem;              /* one-row dock + its bottom offset + breathing room */
+    /* Desktop cake: an oversized disc centred low and right, cropped by the hero.
+       The script nudges it right (or shrinks it) to keep clear of the copy. */
+    --slot-base: min(118svh, 74vw);
+    --ease-out: cubic-bezier(.2, .7, .1, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--stone); }
+  body {
+    margin: 0;
+    background: var(--stone);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-kerning: normal;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  :focus:not(:focus-visible) { outline: none; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- hero + layers ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    overflow: clip;                    /* clips like hidden, but keeps the mobile dock sticky */
+    background: var(--stone);
+    isolation: isolate;
+  }
+  .cake {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .layer {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;              /* empty space and text fall through to the canvas */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .layer a,
+  .layer button,
+  .dock { pointer-events: auto; }
+  .i18n-pending .layer { visibility: hidden; }
+
+  /* ---------- header ---------- */
+  .top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    height: var(--head-h);
+    padding: 0.5rem var(--pad-x) 0;
+  }
+  .wordmark {
+    margin-right: auto;
+    padding: 0.25rem 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-mark);
+    line-height: 1;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 2px;
+  }
+  .nav ul {
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 0.5rem 0;
+    font-size: var(--fs-nav);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+    transition: text-decoration-color .18s ease;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .nav a:focus-visible { text-decoration-color: currentColor; }
+
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+  }
+  .lang button {
+    min-width: 2rem;
+    padding: 0.5rem 0.3rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color .15s ease;
+  }
+  .lang button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+  .lang-sep {
+    width: 1px;
+    height: 0.9rem;
+    background: var(--ink);
+    opacity: 0.28;
+  }
+
+  .menu-btn {
+    display: none;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(30, 58, 36, 0.22);
+    border-radius: 999px;
+    background: transparent;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .menu-ico {
+    position: relative;
+    width: 12px;
+    height: 8px;
+  }
+  .menu-ico::before,
+  .menu-ico::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 12px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform .2s var(--ease-out), top .2s var(--ease-out);
+  }
+  .menu-ico::before { top: 0; }
+  .menu-ico::after { top: 6.5px; }
+  .menu-btn[aria-expanded="true"] .menu-ico::before { top: 3.25px; transform: rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-ico::after { top: 3.25px; transform: rotate(-45deg); }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 3;                        /* over the copy and the dock, under the header */
+    background: rgba(226, 229, 225, 0.62);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: auto;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+  }
+  .menu-open .scrim {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .18s ease, visibility 0s;
+  }
+
+  /* ---------- main: copy upper left, the cake bleeds off the lower right ---------- */
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(0.75rem, 18svh - 4.5rem, 8rem) var(--pad-x) var(--dock-reserve);
+  }
+  .copy { min-width: 0; max-width: 100%; }
+  .title {
+    display: grid;                     /* grid items: line masks' margins don't collapse */
+    justify-items: start;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--fs-display);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    /* room for diacritics and descenders inside the mask, cancelled out in layout */
+    padding: 0.14em 0.06em 0.16em;
+    margin: -0.14em -0.06em -0.16em;
+  }
+  .line-in {
+    display: block;
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: calc(100ms + var(--i, 0) * 90ms);
+  }
+  @keyframes rise { from { transform: translateY(135%); } to { transform: none; } }
+  .title.is-settled .line-in { animation: none; }
+
+  .sub {
+    max-width: min(40ch, 46vw);
+    margin: clamp(0.9rem, 3svh, 1.6rem) 0 0;
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: clamp(1.1rem, 3.6svh, 2rem);
+  }
+  .contact {
+    margin: clamp(0.7rem, 2.2svh, 1.25rem) 0 0;
+    font-size: var(--fs-ui);
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .sub, .ctas, .contact { animation: fade 400ms ease 550ms both; }
+  @keyframes fade { from { opacity: 0; } }
+
+  .js:not(.is-ready) .line-in,
+  .js:not(.is-ready) .sub,
+  .js:not(.is-ready) .ctas,
+  .js:not(.is-ready) .contact { animation-play-state: paused; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--stone);
+    font-family: var(--font-ui);
+    font-size: var(--fs-nav);
+    font-weight: 600;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .16s ease, transform .16s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .link {
+    padding: 0.5rem 0;
+    font-size: var(--fs-nav);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: rgba(30, 58, 36, 0.45);
+    transition: text-decoration-color .16s ease;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* The engine reads this box (plate diameter = its width); it stays empty and
+     invisible, and may reach past the hero, which crops it. */
+  .slot {
+    position: absolute;
+    width: var(--slot-size, var(--slot-base));
+    height: var(--slot-size, var(--slot-base));
+    left: calc(var(--slot-cx, 78%) - var(--slot-size, var(--slot-base)) / 2);
+    top: calc(80% - var(--slot-size, var(--slot-base)) / 2);
+  }
+  /* Without the engine, a still cake keeps the page from looking empty. */
+  .no-engine .slot {
+    --jl: rgba(255, 233, 160, 0.85);
+    --jb: rgba(236, 196, 58, 0.78);
+    --jr: #C79A18;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.55) 0 7%, rgba(255, 255, 255, 0) 22%),
+      radial-gradient(circle closest-side, var(--jl) 0%, var(--jb) 62%, var(--jr) 85%, #EEF0EC 86.5%, #FFFFFF 93%, #EEF0EC 100%);
+    box-shadow: 0.6rem 1rem 2.2rem rgba(30, 58, 36, 0.18);
+  }
+  .no-engine[data-base="clear"] .slot { --jl: rgba(255, 255, 255, 0.8); --jb: rgba(236, 242, 236, 0.7); --jr: #AEB8AC; }
+  .no-engine[data-base="pink"] .slot { --jl: rgba(255, 216, 226, 0.9); --jb: rgba(240, 150, 172, 0.75); --jr: #C9607E; }
+  .no-engine[data-base="dark"] .slot { --jl: rgba(138, 90, 58, 0.95); --jb: rgba(58, 34, 22, 0.94); --jr: #24140C; }
+
+  /* ---------- dock ---------- */
+  .dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(var(--dock-bottom), env(safe-area-inset-bottom));
+    z-index: 2;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: rgba(226, 229, 225, 0.74);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(30, 58, 36, 0.14);
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  [data-base="dark"] .dock { background: rgba(226, 229, 225, 0.9); }
+  /* without the engine nothing appears on the cake, so there is nothing to count */
+  .no-engine .status,
+  .no-engine .dock-rule--b { display: none !important; }
+  .dock.is-morphing {
+    overflow: hidden;
+    transition: width 220ms var(--ease-out), height 220ms var(--ease-out);
+  }
+  .picks {
+    grid-area: picks;
+    display: flex;
+    gap: 4px;
+    flex: none;
+  }
+  .pick {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color .15s ease, box-shadow .15s ease;
+  }
+  .pick svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    transition: transform .2s var(--ease-out);
+  }
+  .pick:active svg { transform: scale(.88); }
+  .pick[aria-pressed="true"] {
+    background: rgba(181, 200, 58, 0.12);
+    box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 6px 2.5px rgba(181, 200, 58, 0.85);
+  }
+
+  .pick-name {
+    grid-area: name;
+    flex: none;
+    min-width: 5.4em;
+    padding: 0 2px;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .dock-rule {
+    flex: none;
+    width: 1px;
+    height: 24px;
+    background: var(--line);
+  }
+  .dock-rule--a { grid-area: rule; }
+
+  .bases {
+    grid-area: bases;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .base {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: box-shadow .15s ease;
+  }
+  .base::before {                     /* the jelly drop */
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.8) 0 12%, rgba(255, 255, 255, 0) 38%),
+      var(--c, #E9C23C);
+    box-shadow: inset 0 0 0 1px rgba(30, 58, 36, 0.2), inset -1px -2px 3px rgba(30, 58, 36, 0.14);
+    transition: transform .2s var(--ease-out);
+  }
+  .base:active::before { transform: scale(.9); }
+  .base[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+  .status {
+    grid-area: status;
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 6px 0 4px;
+  }
+  .hint {
+    margin: 0;
+    font-size: var(--fs-ui);
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+  .tally {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .status > .hint,
+  .status > .tally { transition: opacity 200ms ease, visibility 0s linear 0s; }
+  .status[data-state="hint"] > .tally,
+  .status[data-state="tally"] > .hint {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+
+  .bunch {
+    grid-area: bunch;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c, #F5A12B);
+    box-shadow: inset 0 0 0 1px rgba(30, 58, 36, 0.24);
+  }
+  .pop { animation: pop 250ms cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  .more {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .count {
+    grid-area: count;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .btn--sm {
+    grid-area: order;
+    padding: 0.7rem 1.05rem;
+    font-size: var(--fs-sm);
+  }
+  .reset {
+    grid-area: reset;
+    padding: 0.5rem 0.2rem;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition: color .15s ease, text-decoration-color .15s ease;
+  }
+
+  @media (hover: hover) {
+    .nav a:hover { text-decoration-color: currentColor; }
+    .lang button:hover { color: var(--ink); }
+    .btn:hover { background: var(--ink-hover); }
+    .link:hover { text-decoration-color: currentColor; }
+    .pick:not([aria-pressed="true"]):hover { background: rgba(30, 58, 36, 0.06); }
+    .base:hover::before { transform: scale(1.08); }
+    .reset:hover { color: var(--ink); text-decoration-color: currentColor; }
+  }
+
+  /* ---------- dock on two rows (controls above, status below) ---------- */
+  @media (max-width: 1199.98px) {
+    :root { --dock-reserve: 8.75rem; }
+    .dock {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas: "picks name rule bases" "status status status status";
+      gap: 2px 10px;
+      padding: 8px 10px 6px;
+    }
+    .dock-rule--b { display: none; }
+    .status { min-height: 38px; padding: 0 6px; }
+    .status[data-state="hint"] > .tally,
+    .status[data-state="tally"] > .hint { left: 6px; }
+  }
+
+  /* ---------- stacked (portrait): copy, then cake, dock pinned at the bottom ----------
+     Two columns whenever width >= 900, or width >= 640 and width/height >= 1.15
+     (landscape phones and small tablets); the script uses the same test. */
+  @media (max-width: 639.98px), (max-width: 899.98px) and (max-aspect-ratio: 1149/1000) {
+    :root { --head-h: 4.25rem; }
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+    }
+    .copy { margin: clamp(0.5rem, 3svh, 3rem) var(--pad-x) 0; }
+    .sub { max-width: 40ch; }
+    /* ~128vw disc centred under the copy. A band of it always stays clear of
+       the dock (the hero grows and scrolls rather than squeezing the cake);
+       the rest runs under the dock and off the bottom of the hero. */
+    .slot {
+      position: relative;
+      left: auto;
+      top: auto;
+      flex: none;
+      align-self: center;
+      width: 128vw;
+      height: 128vw;
+      margin: 20px 0 calc(clamp(260px, 62vw, 520px) - 128vw);
+    }
+    .dock {
+      position: sticky;
+      left: auto;
+      right: auto;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      align-self: center;
+      margin: auto 0 max(8px, env(safe-area-inset-bottom));
+    }
+  }
+  /* short portrait screens: tighter copy, so more of the cake shows above the fold */
+  @media (max-width: 639.98px) and (max-height: 699.98px),
+         (max-width: 899.98px) and (max-aspect-ratio: 1149/1000) and (max-height: 699.98px) {
+    .copy { margin-top: 0.25rem; }
+    .sub { margin-top: 0.75rem; }
+    .ctas { margin-top: 1.1rem; }
+    .contact { margin-top: 0.6rem; }
+  }
+
+  @media (max-width: 719.98px) {
+    :root { --head-h: 3.75rem; }
+    .top {
+      gap: 0.75rem;
+      padding: 0.25rem 1.25rem 0;
+    }
+    .wordmark { font-size: 1.375rem; }
+    .menu-btn { display: inline-flex; }
+    .nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.25rem);
+      left: 1rem;
+      right: 1rem;
+      padding: 0.5rem;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(30, 58, 36, 0.1);
+      pointer-events: auto;
+    }
+    .nav.is-open { display: block; animation: panel .18s var(--ease-out) both; }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav a {
+      display: block;
+      padding: 0.85rem 0.9rem;
+      font-size: var(--fs-body);
+      border-radius: 12px;
+    }
+    .nav a:focus-visible { outline-offset: -2px; }
+  }
+  @media (max-width: 719.98px) and (hover: hover) {
+    .nav a:hover { background: rgba(30, 58, 36, 0.05); }
+  }
+  @keyframes panel { from { opacity: 0; transform: translateY(-4px); } }
+
+  /* ---------- phones ---------- */
+  @media (max-width: 559.98px) {
+    .sub { margin-top: 1.1rem; font-size: 1.0625rem; line-height: 1.5; }
+    .ctas { margin-top: 1.5rem; gap: 0.5rem 1.25rem; }
+    .ctas .btn { padding: 0.95rem 1.3rem; }
+    .contact { margin-top: 0.9rem; }
+    .dock {
+      align-self: stretch;
+      width: auto;
+      max-width: none;
+      margin-left: 8px;
+      margin-right: 8px;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "picks . bases" "status status status";
+      white-space: normal;
+    }
+    .pick-name,
+    .dock-rule--a { display: none; }
+    .status { min-height: 0; padding: 4px 4px 2px; }
+    .status[data-state="hint"] > .tally,
+    .status[data-state="tally"] > .hint { top: 4px; left: 4px; right: 4px; transform: none; }
+    .tally {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "bunch count count" "order order reset";
+      align-items: center;
+      gap: 8px 12px;
+      width: 100%;
+    }
+    .tally .btn { width: 100%; padding: 0.8rem 1rem; }
+    .reset { padding: 0.6rem 0.25rem; }
+  }
+
+  /* ---------- two columns but short (landscape phones, < 560px tall) ---------- */
+  @media (min-width: 900px) and (max-height: 559.98px),
+         (min-width: 640px) and (min-aspect-ratio: 23/20) and (max-height: 559.98px) {
+    :root {
+      --head-h: 3.25rem;
+      --fs-display: clamp(2rem, min(6.4vw, 11svh), 6.4rem);
+      --dock-bottom: 10px;
+      --dock-reserve: 78px;            /* compact dock (56px) + offset + gap: copy never runs under it */
+    }
+    .top { padding-top: 0.25rem; }
+    .wordmark { font-size: 1.3rem; }
+    .main { padding-top: clamp(0.25rem, 3svh, 1rem); }
+    .sub { max-width: min(36ch, 46vw); margin-top: 0.55rem; font-size: 0.9375rem; line-height: 1.42; }
+    .ctas { margin-top: 0.8rem; gap: 0.4rem 1.25rem; }
+    .ctas .btn { padding: 0.75rem 1.2rem; }
+    .ctas .link { padding: 0.35rem 0; }
+    .contact { margin-top: 0.45rem; font-size: 0.85rem; }
+    .dock {
+      display: flex;
+      left: auto;
+      right: max(12px, env(safe-area-inset-right));
+      max-width: calc(100% - 24px);
+      margin: 0;
+      gap: 8px;
+      padding: 6px 8px;
+    }
+    .pick-name,
+    .hint,
+    .bunch,
+    .reset { display: none; }
+    .dock-rule--b { display: block; }
+    .dock[data-state="hint"] .status,
+    .dock[data-state="hint"] .dock-rule--b { display: none; }
+    .status { min-height: 40px; padding: 0 2px; }
+    .tally { gap: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line-in, .sub, .ctas, .contact, .pop, .nav.is-open { animation: none !important; }
+    *, *::before, *::after {
+      transition-duration: 0s !important;
+      transition-delay: 0s !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <canvas class="cake" id="cake" aria-hidden="true"></canvas>
+
+  <div class="layer">
+    <header class="top">
+      <a class="wordmark" href="./">Žele floristika</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+        <span data-i18n="nav.menu">Meniu</span><span class="menu-ico" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Pagrindinis meniu" data-i18n-aria="nav.label">
+        <ul>
+          <li><a href="#tortai" data-i18n="nav.cakes">Tortai</a></li>
+          <li><a href="#desertai" data-i18n="nav.desserts">Desertai</a></li>
+          <li><a href="#uzsakymas" data-i18n="nav.order">Kaip užsakyti</a></li>
+          <li><a href="#kontaktai" data-i18n="nav.contact">Kontaktai</a></li>
+        </ul>
+      </nav>
+      <div class="lang" role="group" aria-label="Kalba" data-i18n-aria="lang.label">
+        <button type="button" data-lang="lt" lang="lt" aria-pressed="true" aria-label="LT, lietuvių">LT</button>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="EN, English">EN</button>
+      </div>
+    </header>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <main class="main">
+      <section class="copy" id="copy" aria-labelledby="hero-title">
+        <h1 class="title" id="hero-title" data-i18n="hero.title"><span class="line"><span class="line-in" style="--i:0">Gėlės, kurias</span></span><span class="line"><span class="line-in" style="--i:1">galima valgyti.</span></span></h1>
+        <p class="sub" data-i18n="hero.sub">3D želė tortai ir desertai Kaune. Kiekvieną žiedą rankomis įšvirkščiame į skaidrią želė, todėl nė vienas tortas nepasikartoja.</p>
+        <div class="ctas">
+          <a class="btn" href="tel:+37067506683" data-i18n="cta.call">Skambinti ir užsakyti</a>
+          <a class="link" href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="cta.fb">Tortai Facebook’e</a>
+        </div>
+        <p class="contact" data-i18n="hero.contact">Tel. (8-675) 06683, Kaunas</p>
+      </section>
+
+      <div class="slot" id="cake-slot" aria-hidden="true"></div>
+
+      <div class="dock" id="dock" data-state="hint" role="toolbar" aria-label="Sukurkite savo tortą" data-i18n-aria="dock.label">
+        <div class="picks" id="picks" role="group" aria-label="Žiedas" data-i18n-aria="dock.flower">
+          <button class="pick" type="button" data-flower="peony" aria-pressed="true" aria-label="Bijūnas" data-i18n-aria="flower.peony">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="pe1" cx="16" cy="16" r="14.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CC5C08"/><stop offset="0.36" stop-color="#F08A1C"/><stop offset="0.74" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFF4DE"/></radialGradient><radialGradient id="pe2" cx="16" cy="16" r="11.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CC5C08"/><stop offset="0.36" stop-color="#F08A1C"/><stop offset="0.74" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFF4DE"/></radialGradient><radialGradient id="pe3" cx="16" cy="16" r="8.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#CC5C08"/><stop offset="0.36" stop-color="#F08A1C"/><stop offset="0.74" stop-color="#FFD27A"/><stop offset="1" stop-color="#FFF4DE"/></radialGradient><radialGradient id="pe4" cx="16" cy="16" r="5.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B8520A"/><stop offset="0.5" stop-color="#E37A16"/><stop offset="1" stop-color="#FFC867"/></radialGradient><path id="pe-a" d="M16 13.8C13.41 11.88 11.06 8.03 11.3 6.11C11.54 3.52 13.18 1.49 14.5 2.3C15.15 0.91 16.85 0.91 17.5 2.3C18.82 1.49 20.46 3.52 20.7 6.11C20.94 8.03 18.59 11.88 16 13.8Z"/><path id="pe-b" d="M16 14.2C13.75 12.7 11.7 9.69 11.9 8.19C12.11 6.16 13.54 4.57 14.69 5.25C15.26 4.09 16.74 4.09 17.31 5.25C18.46 4.57 19.89 6.16 20.1 8.19C20.3 9.69 18.25 12.7 16 14.2Z"/><path id="pe-c" d="M16 14.6C14.19 13.48 12.54 11.25 12.7 10.14C12.87 8.63 14.02 7.46 14.94 7.95C15.41 7.1 16.59 7.1 17.06 7.95C17.98 7.46 19.13 8.63 19.3 10.14C19.46 11.25 17.82 13.48 16 14.6Z"/><path id="pe-d" d="M16 15.2C14.68 14.46 13.48 12.97 13.6 12.22C13.72 10.95 14.92 10.4 16 10.4C17.08 10.4 18.28 10.95 18.4 12.22C18.52 12.97 17.32 14.46 16 15.2Z"/><path id="pe-s" d="M15 10.2 14.2 3.3M17 10.2 17.8 3.3M16 9.6V2.6"/></defs><g fill="url(#pe1)" stroke="#D97512" stroke-opacity=".45" stroke-width=".4"><use href="#pe-a" transform="rotate(5.5 16 16)"/><use href="#pe-a" transform="rotate(46.6 16 16)"/><use href="#pe-a" transform="rotate(90.2 16 16)"/><use href="#pe-a" transform="rotate(125.7 16 16)"/><use href="#pe-a" transform="rotate(166.1 16 16)"/><use href="#pe-a" transform="rotate(206.9 16 16)"/><use href="#pe-a" transform="rotate(242.8 16 16)"/><use href="#pe-a" transform="rotate(286.1 16 16)"/><use href="#pe-a" transform="rotate(327.3 16 16)"/></g><g fill="none" stroke="#FFF4DC" stroke-opacity=".6" stroke-width=".35" stroke-linecap="round"><use href="#pe-s" transform="rotate(6 16 16)"/><use href="#pe-s" transform="rotate(46 16 16)"/><use href="#pe-s" transform="rotate(86 16 16)"/><use href="#pe-s" transform="rotate(126 16 16)"/><use href="#pe-s" transform="rotate(166 16 16)"/><use href="#pe-s" transform="rotate(206 16 16)"/><use href="#pe-s" transform="rotate(246 16 16)"/><use href="#pe-s" transform="rotate(286 16 16)"/><use href="#pe-s" transform="rotate(326 16 16)"/></g><g fill="url(#pe2)" stroke="#D97512" stroke-opacity=".4" stroke-width=".4"><use href="#pe-b" transform="rotate(31.5 16 16)"/><use href="#pe-b" transform="rotate(68.1 16 16)"/><use href="#pe-b" transform="rotate(115.6 16 16)"/><use href="#pe-b" transform="rotate(158.1 16 16)"/><use href="#pe-b" transform="rotate(211.7 16 16)"/><use href="#pe-b" transform="rotate(255.3 16 16)"/><use href="#pe-b" transform="rotate(292.5 16 16)"/><use href="#pe-b" transform="rotate(348.8 16 16)"/></g><g fill="url(#pe3)" stroke="#CF6A0E" stroke-opacity=".4" stroke-width=".35"><use href="#pe-c" transform="rotate(17.6 16 16)"/><use href="#pe-c" transform="rotate(65.3 16 16)"/><use href="#pe-c" transform="rotate(116.2 16 16)"/><use href="#pe-c" transform="rotate(162.2 16 16)"/><use href="#pe-c" transform="rotate(211.9 16 16)"/><use href="#pe-c" transform="rotate(269.5 16 16)"/><use href="#pe-c" transform="rotate(315.3 16 16)"/></g><g fill="url(#pe4)" stroke="#B8520A" stroke-opacity=".35" stroke-width=".3"><use href="#pe-d" transform="rotate(35 16 16)"/><use href="#pe-d" transform="rotate(107.9 16 16)"/><use href="#pe-d" transform="rotate(176.5 16 16)"/><use href="#pe-d" transform="rotate(255.4 16 16)"/><use href="#pe-d" transform="rotate(327 16 16)"/></g><circle cx="16" cy="16" r="1.3" fill="#A9490A"/></svg>
+          </button>
+          <button class="pick" type="button" data-flower="rose" aria-pressed="false" aria-label="Rožė" data-i18n-aria="flower.rose" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="ro1" cx="16" cy="16" r="14.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9AE5E"/><stop offset="0.38" stop-color="#E9D79C"/><stop offset="0.82" stop-color="#FFF6DC"/><stop offset="1" stop-color="#FFFBEA"/></radialGradient><radialGradient id="ro2" cx="16" cy="16" r="10.9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9AE5E"/><stop offset="0.38" stop-color="#E9D79C"/><stop offset="0.82" stop-color="#FFF6DC"/><stop offset="1" stop-color="#FFFBEA"/></radialGradient><radialGradient id="ro3" cx="16" cy="16" r="6.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C7AB5C"/><stop offset="0.55" stop-color="#E4CF8E"/><stop offset="1" stop-color="#FBF1CF"/></radialGradient><path id="ro-a" d="M16 13.5C12.31 11.79 8.96 8.37 9.3 6.66C9.63 2.79 12.98 1.7 16 1.7C19.02 1.7 22.37 2.79 22.7 6.66C23.04 8.37 19.69 11.79 16 13.5Z"/><path id="ro-b" d="M16 14C12.92 12.72 10.12 10.17 10.4 8.9C10.68 6.01 13.48 5.2 16 5.2C18.52 5.2 21.32 6.01 21.6 8.9C21.88 10.17 19.08 12.72 16 14Z"/></defs><g fill="url(#ro1)" stroke="#B89A48" stroke-opacity=".55" stroke-width=".45"><use href="#ro-a" transform="rotate(20.7 16 16)"/><use href="#ro-a" transform="rotate(78.2 16 16)"/><use href="#ro-a" transform="rotate(139.1 16 16)"/><use href="#ro-a" transform="rotate(198 16 16)"/><use href="#ro-a" transform="rotate(259.3 16 16)"/><use href="#ro-a" transform="rotate(317.7 16 16)"/></g><g fill="url(#ro2)" stroke="#B89A48" stroke-opacity=".5" stroke-width=".42"><use href="#ro-b" transform="rotate(47.8 16 16)"/><use href="#ro-b" transform="rotate(127 16 16)"/><use href="#ro-b" transform="rotate(199 16 16)"/><use href="#ro-b" transform="rotate(269.4 16 16)"/><use href="#ro-b" transform="rotate(340.1 16 16)"/></g><circle cx="16" cy="16" r="6" fill="url(#ro3)" stroke="#B89A48" stroke-opacity=".45" stroke-width=".4"/><path d="M16.6 16.4 16.6 16.6 16.5 16.9 16.2 17.1 15.9 17.1 15.5 17.1 15.1 16.8 14.8 16.4 14.6 15.8 14.7 15.2 15 14.6 15.6 14.1 16.4 13.8 17.3 13.8 18.1 14.2 18.9 14.8 19.3 15.7 19.5 16.8 19.2 17.9 18.6 19 17.6 19.7 16.3 20.1 14.9 20.1 13.6 19.5 12.5 18.4 11.8 17.1 11.6 15.4 12 13.8 12.9 12.3 14.4 11.3 16.1 10.7" fill="none" stroke="#B3953F" stroke-opacity=".6" stroke-width=".45" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 16.6 14.6 16.4 14.3 15.9 14.2 15.4 14.3 14.7 14.6 14.1 15.2 13.6 15.9 13.4 16.8 13.4 17.7 13.7 18.4 14.4 18.9 15.3 19 16.4 18.8 17.5 18.1 18.5 17.1 19.3 15.8 19.7 14.4 19.6 13.1 19 12 18 11.3 16.6 11.1 15 11.5 13.4 12.5 11.9 13.9 10.8 15.7 10.3" fill="none" stroke="#FFFBEA" stroke-opacity=".7" stroke-width=".35" stroke-linecap="round"/></svg>
+          </button>
+          <button class="pick" type="button" data-flower="dandelion" aria-pressed="false" aria-label="Kiaulpienė" data-i18n-aria="flower.dandelion" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><radialGradient id="da1" cx="16" cy="16" r="14.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C98A00"/><stop offset="0.34" stop-color="#F2B807"/><stop offset="0.82" stop-color="#FFE680"/><stop offset="1" stop-color="#FFF1B0"/></radialGradient><radialGradient id="da2" cx="16" cy="16" r="10.8" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C98A00"/><stop offset="0.34" stop-color="#F2B807"/><stop offset="0.82" stop-color="#FFE680"/><stop offset="1" stop-color="#FFF1B0"/></radialGradient><radialGradient id="da3" cx="16" cy="16" r="6.6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B87A00"/><stop offset="0.5" stop-color="#E8AC05"/><stop offset="1" stop-color="#FFD84A"/></radialGradient><radialGradient id="da0" cx="16" cy="16" r="13" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2B807"/><stop offset="0.6" stop-color="#F6C93A"/><stop offset="1" stop-color="#FFE680"/></radialGradient></defs><circle cx="16" cy="16" r="12.4" fill="url(#da0)" fill-opacity=".28"/><path d="M16 14.2Q16.2 9 17.3 3.9M16.2 14.2Q17.1 8.2 19 2.4M16.6 14.3Q18.7 9.3 22.2 5M16.8 14.4Q19 10.1 21.8 6.2M17 14.5Q20.4 10.1 25.1 6.8M17.1 14.6Q20.3 10.8 24.3 7.8M17.3 14.8Q21.2 11.3 25.5 8.2M17.4 14.9Q22.6 11.2 28.7 8.8M17.5 15Q21.9 12.3 26.6 10M17.6 15.2Q23.2 12.6 29 10.8M17.7 15.5Q23.1 14.1 28.6 13.5M17.8 15.7Q22.8 15.4 27.8 16.2M17.8 15.8Q23.3 15.6 28.8 16.1M17.8 16.1Q24.1 17 30.2 19.4M17.8 16.3Q23.9 17.7 29.8 19.9M17.7 16.6Q23.4 18.9 28.6 22.5M17.6 16.7Q23.4 19.5 28.8 23.1M17.5 17Q22.5 20.4 27 24.6M17.4 17.1Q21.1 20.4 24.4 24.1M17.2 17.3Q20.4 21.5 22.6 26.2M17.1 17.5Q19.9 22.3 21.3 27.8M16.8 17.6Q19.1 22.9 19.9 28.7M16.7 17.7Q18.2 22.5 18.4 27.7M16.3 17.8Q17.1 22.9 17.2 28.2M16.1 17.8Q16.4 24.1 15.8 30.5M15.9 17.8Q15 24 12.8 30M15.8 17.8Q14.9 22.7 13.6 27.5M15.4 17.7Q13.4 22.5 10.2 26.7M15.4 17.7Q12.8 23.3 9 28.3M15.1 17.6Q12.4 21.8 8.6 25.4M15 17.5Q11.8 21.6 7.8 25M14.7 17.2Q10.3 21 5.3 24.1M14.5 17Q10.3 19.9 5.7 22.4M14.5 17Q9.7 19.8 4.7 22.2M14.4 16.8Q9.4 18.9 4 19.9M14.3 16.6Q9.1 17.9 3.5 17.8M14.2 16.2Q8.3 16.4 2.5 15.3M14.2 16.1Q9.2 16.1 4.1 15.6M14.2 16Q7.9 15.3 1.9 13.3M14.3 15.5Q9.7 13.9 5.5 11.3M14.3 15.4Q8.7 13.2 3.5 10.1M14.4 15.1Q10.3 12.4 6.8 8.8M14.5 15Q9.7 11 5.8 5.9M14.7 14.8Q10.5 10.3 7.6 4.8M14.8 14.7Q11.1 10 8.8 4.4M15 14.5Q12.5 9.6 11.2 4.2M15.2 14.4Q13.2 9 12.3 3.2M15.3 14.3Q13.6 8.8 13.1 3M15.5 14.3Q14.4 8.5 15 2.5M15.9 14.2Q15.9 8.2 16.8 2.2" fill="none" stroke="url(#da1)" stroke-width=".6" stroke-linecap="round"/><path d="M16.2 14.5Q17 10.5 18.6 6.8M16.4 14.6Q17.7 11.5 19.9 9M16.5 14.6Q18.3 10.9 20.9 7.7M16.8 14.7Q19.3 11.3 22.6 8.5M17 14.9Q20.4 11.8 24.3 9.3M17.1 15Q20.1 12.9 23.6 11.7M17.3 15.2Q20.4 13.9 24 13.7M17.4 15.6Q21.2 14.8 25.2 15.4M17.5 15.7Q21.6 15.2 25.8 15.4M17.5 16Q21.9 16.5 26 18.5M17.5 16.3Q21 17.5 24.3 19.5M17.4 16.5Q20.5 17.8 23.3 19.8M17.3 16.8Q20.9 19.4 23.6 23.1M17.1 17Q19.7 19.5 21.8 22.4M17 17.1Q19.3 19.9 21.1 23M16.8 17.3Q18.8 20.9 19.9 24.9M16.6 17.4Q18 21.6 17.8 26.2M16.4 17.5Q17 20.7 17.3 23.9M16 17.5Q15.8 20.7 14.6 23.8M15.9 17.5Q15.1 21 13.2 24.3M15.7 17.5Q14.8 20.7 13.1 23.7M15.5 17.4Q13.7 21.5 11.2 25.2M15.2 17.3Q13.3 19.9 10.7 21.9M15 17.1Q11.9 19.9 8.1 21.7M14.8 16.9Q10.8 19.2 6.1 20.3M14.7 16.8Q11.2 18.5 7.5 19.7M14.6 16.6Q10.9 17.6 6.9 17.6M14.5 16.3Q11 16.7 7.4 16.5M14.5 16Q10.6 15.5 6.8 13.9M14.5 15.7Q10.9 14.5 7.8 12.3M14.6 15.4Q11.7 13.8 9.5 11.2M14.7 15.2Q12 13.3 9.7 10.8M14.8 15.1Q11.5 11.9 8.8 8.2M15 14.9Q12.4 11.2 10.9 6.8M15.3 14.7Q13.7 11.2 13.1 7.2M15.4 14.6Q14 10.6 13.9 6.2M15.7 14.5Q15 10.3 14.9 6M16 14.5Q16.4 9.8 18.5 5.4" fill="none" stroke="url(#da2)" stroke-width=".7" stroke-linecap="round"/><path d="M16 15Q16.2 12.4 17.1 10M16.3 15Q17.3 12.6 18.8 10.4M16.4 15.1Q17.6 13.2 19.3 11.7M16.7 15.3Q18.3 13.7 20.2 12.4M16.8 15.5Q18.5 14.7 20.4 14.7M16.9 15.6Q18.9 15.1 21.1 15.4M17 15.8Q18.9 15.7 20.7 16.2M17 16.1Q19.5 16.9 21.7 18.4M16.9 16.4Q18.8 17.6 20.1 19.7M16.9 16.5Q18.4 17.7 19.5 19.4M16.7 16.7Q18.2 18.8 18.9 21.2M16.5 16.9Q17.4 19.3 17.6 22.1M16.3 17Q16.5 19.1 15.9 21.2M16 17Q15.6 18.9 14.4 20.6M15.7 17Q14.8 19 13.2 20.8M15.6 16.9Q14.4 18.9 12.6 20.4M15.3 16.7Q14 17.8 12.1 18.2M15.2 16.6Q13.3 17.5 11 17.7M15.1 16.3Q12.9 16.9 10.5 16.5M15 16.2Q12.7 16.3 10.4 15.9M15 15.8Q12.4 15.1 9.9 13.9M15.1 15.6Q13.4 14.8 12 13.5M15.2 15.4Q13.2 13.6 11.8 11.2M15.3 15.3Q14.2 13.7 13.7 11.8M15.6 15.1Q15.1 13.3 15.3 11.4M15.7 15Q15.3 13.2 15.3 11.2" fill="none" stroke="url(#da3)" stroke-width=".85" stroke-linecap="round"/><circle cx="16" cy="16" r="1.9" fill="#C68400"/></svg>
+          </button>
+          <button class="pick" type="button" data-flower="daisy" aria-pressed="false" aria-label="Ramunė" data-i18n-aria="flower.daisy" tabindex="-1">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><path id="dy-a" d="M16 13C15.12 11.28 14.32 7.83 14.4 6.1C14.48 2.19 15.28 1.5 16 1.5C16.72 1.5 17.52 2.19 17.6 6.1C17.68 7.83 16.88 11.28 16 13Z"/><path id="dy-b" d="M16 13C15.15 11.44 14.37 8.32 14.45 6.76C14.53 3.22 15.3 2.6 16 2.6C16.7 2.6 17.47 3.22 17.55 6.76C17.63 8.32 16.85 11.44 16 13Z"/><radialGradient id="dy0" cx="15" cy="14.7" r="5.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FDE7A6"/><stop offset="0.5" stop-color="#F2C14E"/><stop offset="1" stop-color="#D3962A"/></radialGradient><path id="dy-s" d="M16 9.6V4"/></defs><g fill="#F1F3EC" stroke="#AEB6A6" stroke-width=".4"><use href="#dy-a" transform="rotate(0 16 16)"/><use href="#dy-a" transform="rotate(27.7 16 16)"/><use href="#dy-a" transform="rotate(55.4 16 16)"/><use href="#dy-a" transform="rotate(83.1 16 16)"/><use href="#dy-a" transform="rotate(110.8 16 16)"/><use href="#dy-a" transform="rotate(138.5 16 16)"/><use href="#dy-a" transform="rotate(166.2 16 16)"/><use href="#dy-a" transform="rotate(193.8 16 16)"/><use href="#dy-a" transform="rotate(221.5 16 16)"/><use href="#dy-a" transform="rotate(249.2 16 16)"/><use href="#dy-a" transform="rotate(276.9 16 16)"/><use href="#dy-a" transform="rotate(304.6 16 16)"/><use href="#dy-a" transform="rotate(332.3 16 16)"/></g><g fill="#FFFFFF" stroke="#AEB6A6" stroke-width=".4"><use href="#dy-b" transform="rotate(13.8 16 16)"/><use href="#dy-b" transform="rotate(41.5 16 16)"/><use href="#dy-b" transform="rotate(69.2 16 16)"/><use href="#dy-b" transform="rotate(96.9 16 16)"/><use href="#dy-b" transform="rotate(124.6 16 16)"/><use href="#dy-b" transform="rotate(152.3 16 16)"/><use href="#dy-b" transform="rotate(180 16 16)"/><use href="#dy-b" transform="rotate(207.7 16 16)"/><use href="#dy-b" transform="rotate(235.4 16 16)"/><use href="#dy-b" transform="rotate(263.1 16 16)"/><use href="#dy-b" transform="rotate(290.8 16 16)"/><use href="#dy-b" transform="rotate(318.5 16 16)"/><use href="#dy-b" transform="rotate(346.2 16 16)"/></g><g stroke="#D8DDCD" stroke-width=".4" stroke-linecap="round"><use href="#dy-s" transform="rotate(13.8 16 16)"/><use href="#dy-s" transform="rotate(41.5 16 16)"/><use href="#dy-s" transform="rotate(69.2 16 16)"/><use href="#dy-s" transform="rotate(96.9 16 16)"/><use href="#dy-s" transform="rotate(124.6 16 16)"/><use href="#dy-s" transform="rotate(152.3 16 16)"/><use href="#dy-s" transform="rotate(180 16 16)"/><use href="#dy-s" transform="rotate(207.7 16 16)"/><use href="#dy-s" transform="rotate(235.4 16 16)"/><use href="#dy-s" transform="rotate(263.1 16 16)"/><use href="#dy-s" transform="rotate(290.8 16 16)"/><use href="#dy-s" transform="rotate(318.5 16 16)"/><use href="#dy-s" transform="rotate(346.2 16 16)"/></g><circle cx="16" cy="16" r="4.3" fill="url(#dy0)" stroke="#C68A26" stroke-opacity=".5" stroke-width=".35"/><g fill="#B97F1C" fill-opacity=".7"><circle cx="16.82" cy="17.07" r=".32"/><circle cx="14.46" cy="15.73" r=".32"/><circle cx="17.47" cy="15.06" r=".32"/><circle cx="15.5" cy="17.85" r=".32"/><circle cx="15.05" cy="14.17" r=".32"/><circle cx="18.07" cy="16.76" r=".32"/><circle cx="13.84" cy="16.89" r=".32"/><circle cx="17.05" cy="13.77" r=".32"/><circle cx="16.77" cy="18.47" r=".32"/><circle cx="13.66" cy="14.65" r=".32"/><circle cx="18.75" cy="15.4" r=".32"/><circle cx="14.32" cy="18.39" r=".32"/><circle cx="15.61" cy="13" r=".32"/><circle cx="18.39" cy="18.01" r=".32"/><circle cx="12.79" cy="16.13" r=".32"/><circle cx="18.35" cy="13.67" r=".32"/><circle cx="15.84" cy="19.4" r=".32"/><circle cx="13.77" cy="13.32" r=".32"/><circle cx="19.54" cy="16.48" r=".32"/></g><ellipse cx="14.7" cy="14.4" rx="1.3" ry=".8" fill="#FFF" fill-opacity=".55" transform="rotate(-30 14.7 14.4)"/></svg>
+          </button>
+        </div>
+        <span class="pick-name" id="pick-name" data-i18n="flower.peony" aria-hidden="true">Bijūnas</span>
+        <span class="dock-rule dock-rule--a" aria-hidden="true"></span>
+        <div class="bases" id="bases" role="group" aria-label="Želė spalva" data-i18n-aria="dock.base">
+          <button class="base" type="button" data-base="amber" aria-pressed="true" aria-label="Gintarinė" data-i18n-aria="base.amber" style="--c:#E9C23C"></button>
+          <button class="base" type="button" data-base="clear" aria-pressed="false" aria-label="Skaidri" data-i18n-aria="base.clear" style="--c:#E9EFE9" tabindex="-1"></button>
+          <button class="base" type="button" data-base="pink" aria-pressed="false" aria-label="Rožinė" data-i18n-aria="base.pink" style="--c:#EE97AE" tabindex="-1"></button>
+          <button class="base" type="button" data-base="dark" aria-pressed="false" aria-label="Tamsi" data-i18n-aria="base.dark" style="--c:#3A2216" tabindex="-1"></button>
+        </div>
+        <span class="dock-rule dock-rule--b" aria-hidden="true"></span>
+        <div class="status" id="status" data-state="hint">
+          <p class="hint" data-i18n="dock.hint">Išsirinkite žiedą ir palieskite tortą</p>
+          <div class="tally" id="tally">
+            <span class="bunch" aria-hidden="true"><span class="dots" id="dots"></span><span class="more" id="more" hidden></span></span>
+            <span class="count" id="count"></span>
+            <a class="btn btn--sm" href="tel:+37067506683" data-i18n="dock.order">Užsakyti telefonu</a>
+            <button class="reset" id="reset" type="button" data-i18n="dock.reset">Pradėti iš naujo</button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </main>
+  </div>
+</div>
+
+<script src="jelly.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const I18N = {
+    lt: {
+      'meta.title': 'Žele floristika | 3D želė tortai Kaune',
+      'nav.label': 'Pagrindinis meniu',
+      'lang.label': 'Kalba',
+      'nav.cakes': 'Tortai',
+      'nav.desserts': 'Desertai',
+      'nav.order': 'Kaip užsakyti',
+      'nav.contact': 'Kontaktai',
+      'nav.menu': 'Meniu',
+      'hero.title': 'Gėlės, kurias<br>galima valgyti.',
+      'hero.sub': '3D želė tortai ir desertai Kaune. Kiekvieną žiedą rankomis įšvirkščiame į skaidrią želė, todėl nė vienas tortas nepasikartoja.',
+      'cta.call': 'Skambinti ir užsakyti',
+      'cta.fb': 'Tortai Facebook’e',
+      'hero.contact': 'Tel. (8-675) 06683, Kaunas',
+      'dock.label': 'Sukurkite savo tortą',
+      'dock.flower': 'Žiedas',
+      'live.count': 'Torte: {n}',
+      'live.reset': 'Tortas išvalytas',
+      'dock.hint': 'Išsirinkite žiedą ir palieskite tortą',
+      'dock.base': 'Želė spalva',
+      'dock.order': 'Užsakyti telefonu',
+      'dock.reset': 'Pradėti iš naujo',
+      'flower.peony': 'Bijūnas',
+      'flower.rose': 'Rožė',
+      'flower.dandelion': 'Kiaulpienė',
+      'flower.daisy': 'Ramunė',
+      'base.amber': 'Gintarinė',
+      'base.clear': 'Skaidri',
+      'base.pink': 'Rožinė',
+      'base.dark': 'Tamsi',
+    },
+    en: {
+      'meta.title': 'Žele floristika | 3D jelly cakes in Kaunas',
+      'nav.label': 'Main menu',
+      'lang.label': 'Language',
+      'nav.cakes': 'Cakes',
+      'nav.desserts': 'Desserts',
+      'nav.order': 'How to order',
+      'nav.contact': 'Contact',
+      'nav.menu': 'Menu',
+      'hero.title': 'Flowers<br>you can eat.',
+      'hero.sub': '3D jelly cakes and desserts in Kaunas. Every flower is injected by hand into clear jelly, so no two cakes are the same.',
+      'cta.call': 'Call to order',
+      'cta.fb': 'Our cakes on Facebook',
+      'hero.contact': 'Tel. +370 675 06683, Kaunas',
+      'dock.label': 'Design your cake',
+      'dock.flower': 'Flower',
+      'live.count': 'On the cake: {n}',
+      'live.reset': 'Cake cleared',
+      'dock.hint': 'Pick a flower, then tap the cake',
+      'dock.base': 'Jelly colour',
+      'dock.order': 'Order by phone',
+      'dock.reset': 'Start over',
+      'flower.peony': 'Peony',
+      'flower.rose': 'Rose',
+      'flower.dandelion': 'Dandelion',
+      'flower.daisy': 'Daisy',
+      'base.amber': 'Amber',
+      'base.clear': 'Clear',
+      'base.pink': 'Pink',
+      'base.dark': 'Dark',
+    },
+  };
+
+  const STORE_KEY = 'zele.lang';
+  const MAX_DOTS = 12;
+  const MAX_VISITOR = 14;              // the engine keeps at most 14 visitor flowers
+  const JC = window.JellyCake;
+  const FLOWER_COLORS = Object.assign(
+    { peony: '#F5A12B', rose: '#EFE2B4', dandelion: '#F2C20A', daisy: '#FFFFFF' },
+    (JC && JC.FLOWER_COLORS) || {});
+  const BASE_COLORS = Object.assign(
+    { amber: '#E9C23C', clear: '#E9EFE9', pink: '#EE97AE', dark: '#3A2216' },
+    (JC && JC.BASE_COLORS) || {});
+
+  const root = document.documentElement;
+  const mqReduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const reduced = !!(mqReduce && mqReduce.matches);
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('cake');
+  const slotEl = $('cake-slot');
+  const copyEl = $('copy');
+  const titleEl = $('hero-title');
+  const dock = $('dock');
+  const picks = Array.from(document.querySelectorAll('.pick'));
+  const baseBtns = Array.from(document.querySelectorAll('.base'));
+  const pickName = $('pick-name');
+  const statusEl = $('status');
+  const dotsEl = $('dots');
+  const moreEl = $('more');
+  const countEl = $('count');
+  const resetBtn = $('reset');
+  const liveEl = $('live');
+  const langBtns = Array.from(document.querySelectorAll('[data-lang]'));
+  const menuBtn = $('menu-btn');
+  const nav = $('nav');
+  const scrim = $('scrim');
+
+  let lang = 'lt';
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    if (saved === 'lt' || saved === 'en') lang = saved;
+  } catch (e) { /* storage unavailable */ }
+
+  let flower = 'peony';
+  let base = 'amber';
+  const injected = [];                 // dot colours of the visitor's flowers, oldest first
+  let clearTimer = 0;
+
+  const t = (key) => (I18N[lang] && I18N[lang][key] != null ? I18N[lang][key] : I18N.lt[key]);
+
+  // "žiedas" plural rules (lt) / flower(s) (en)
+  function countText(n) {
+    if (lang === 'lt') {
+      const w = (n % 10 === 1 && n % 100 !== 11) ? 'žiedas'
+        : (n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20)) ? 'žiedai'
+        : 'žiedų';
+      return n + ' ' + w;
+    }
+    return n + ' ' + (n === 1 ? 'flower' : 'flowers');
+  }
+
+  baseBtns.forEach((b) => b.style.setProperty('--c', BASE_COLORS[b.dataset.base]));
+
+  /* ---------- engine (with a stand-in if jelly.js is missing or fails) ---------- */
+  const noop = () => {};
+  let cake = {
+    setFlower: noop, setBase: noop, injectRandom: noop, reset: noop,
+    getCount: () => 0, relayout: noop, destroy: noop,
+  };
+
+  // Keeps the dock working without jelly.js: taps inside the jelly circle and
+  // keyboard injections still report back, so the tally behaves the same.
+  function createStandIn(cv, opts) {
+    let type = 'peony';
+    let count = 0;
+    let down = null;
+    const inject = () => {
+      count = Math.min(count + 1, MAX_VISITOR);
+      if (opts.onInject) opts.onInject({ type, color: FLOWER_COLORS[type] });
+    };
+    const inJelly = (x, y) => {
+      const r = opts.getSlot();
+      const R = (r.width / 2) * 0.86;
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+      return dx * dx + dy * dy <= R * R;
+    };
+    const onDown = (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; };
+    const onUp = (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (dx * dx + dy * dy <= 100 && performance.now() - down.t <= 450 && inJelly(e.clientX, e.clientY)) inject();
+      down = null;
+    };
+    cv.addEventListener('pointerdown', onDown);
+    cv.addEventListener('pointerup', onUp);
+    return {
+      setFlower(next) { type = next; },
+      setBase: noop,
+      injectRandom: inject,
+      reset() { count = 0; },
+      getCount() { return count; },
+      relayout: noop,
+      destroy() { cv.removeEventListener('pointerdown', onDown); cv.removeEventListener('pointerup', onUp); },
+    };
+  }
+
+  // Calls into the engine never take the shell down with them.
+  function guard(c) {
+    const call = (name, fallback) => (...args) => {
+      try { return typeof c[name] === 'function' ? c[name](...args) : fallback; }
+      catch (err) { console.error('[zele] cake.' + name + ' failed', err); return fallback; }
+    };
+    return {
+      setFlower: call('setFlower'),
+      setBase: call('setBase'),
+      injectRandom: call('injectRandom'),
+      reset: call('reset'),
+      getCount: call('getCount', 0),
+      relayout: call('relayout'),
+      destroy: call('destroy'),
+    };
+  }
+
+  function startCake() {
+    const opts = {
+      reducedMotion: reduced,
+      getSlot: () => { fitSlot(); return slotEl.getBoundingClientRect(); },
+      onInject,
+    };
+    let c = null;
+    if (window.JellyCake && typeof window.JellyCake.create === 'function') {
+      try { c = window.JellyCake.create(canvas, opts); }
+      catch (err) { console.error('[zele] JellyCake.create failed; using a stand-in', err); }
+    } else {
+      console.warn('[zele] jelly.js not loaded; using a stand-in');
+    }
+    if (!c) root.classList.add('no-engine');
+    cake = guard(c || createStandIn(canvas, opts));
+    if (flower !== 'peony') cake.setFlower(flower);
+    if (base !== 'amber') cake.setBase(base);
+    watchLayout();
+  }
+
+  /* ---------- fit the oversized desktop cake around the copy ---------- */
+  // CSS places a min(118svh, 74vw) disc centred at 78% / 80% of the hero. Here we
+  // push it right (and, past a limit, shrink it) until its curved edge keeps a
+  // clear margin from every line of the copy. Below 900px CSS alone lays it out.
+  const layerEl = document.querySelector('.layer');
+  const wideMq = window.matchMedia
+    ? matchMedia('(min-width: 900px), (min-width: 640px) and (min-aspect-ratio: 23/20)')
+    : { matches: true };
+  const FIT = { cx: 0.78, cy: 0.80, cxMax: 0.88, minScale: 0.55 };
+  let fitState = '';
+  let fitFloor = null;                 // per viewport: never move back left (no jump on LT/EN switch)
+
+  function textBoxes(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return Array.from(range.getClientRects());
+  }
+  function copyBoxes(ox, oy) {
+    const out = [];
+    const add = (b) => {
+      if (b.width && b.height) out.push({ t: b.top - oy, r: b.right - ox, b: b.bottom - oy });
+    };
+    copyEl.querySelectorAll('.line').forEach((el) => add(el.getBoundingClientRect()));  // masks never move
+    copyEl.querySelectorAll('.sub, .contact').forEach((el) => textBoxes(el).forEach(add));
+    copyEl.querySelectorAll('.ctas > *').forEach((el) => add(el.getBoundingClientRect()));
+    return out;
+  }
+  // Smallest centre x keeping a circle (radius r, centre height cy) `gap` away from every box.
+  function minCx(boxes, r, cy, gap) {
+    const need = r + gap;
+    let m = -Infinity;
+    for (const b of boxes) {
+      const dy = cy - Math.min(Math.max(cy, b.t), b.b);
+      if (Math.abs(dy) < need) m = Math.max(m, b.r + Math.sqrt(need * need - dy * dy));
+    }
+    return m;
+  }
+  function fitSlot() {
+    if (!wideMq.matches) {
+      fitFloor = null;
+      if (fitState) {
+        slotEl.style.removeProperty('--slot-size');
+        slotEl.style.removeProperty('--slot-cx');
+        fitState = '';
+      }
+      return;
+    }
+    const L = layerEl.getBoundingClientRect();
+    const W = L.width, H = L.height;
+    const base = Math.min(1.18 * window.innerHeight, 0.74 * window.innerWidth);
+    const cy = FIT.cy * H;
+    const gap = Math.max(48, Math.min(96, 0.05 * W));
+    const boxes = copyBoxes(L.left, L.top);
+    let size = base;
+    let cx = Math.max(FIT.cx * W, minCx(boxes, size / 2, cy, gap));
+    if (cx > FIT.cxMax * W) {
+      let lo = base * FIT.minScale, hi = base;
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        if (minCx(boxes, mid / 2, cy, gap) <= FIT.cxMax * W) lo = mid; else hi = mid;
+      }
+      size = lo;
+      cx = Math.max(FIT.cx * W, minCx(boxes, size / 2, cy, gap));
+    }
+    // Only settle once the faces are in: fallback-font metrics must not stick.
+    const settled = !document.fonts || document.fonts.status === 'loaded';
+    const view = Math.round(W) + 'x' + Math.round(H);
+    if (settled && fitFloor && fitFloor.view === view) {
+      cx = Math.max(cx, fitFloor.cx);
+      size = Math.min(size, fitFloor.size);
+    }
+    fitFloor = settled ? { view, cx, size } : null;
+    const state = Math.round(size) + ',' + Math.round(cx);
+    if (state === fitState) return;
+    fitState = state;
+    slotEl.style.setProperty('--slot-size', Math.round(size) + 'px');
+    slotEl.style.setProperty('--slot-cx', Math.round(cx) + 'px');
+  }
+
+  /* ---------- keep the cake on its slot ---------- */
+  let relayoutRaf = 0;
+  let relayoutForce = false;
+  let slotKey = '';
+  function readSlotKey() {
+    const s = slotEl.getBoundingClientRect();
+    const c = canvas.getBoundingClientRect();
+    return [s.left - c.left, s.top - c.top, s.width, c.width, c.height].map(Math.round).join(',');
+  }
+  function relayout(onlyIfMoved) {
+    if (!onlyIfMoved) relayoutForce = true;
+    if (relayoutRaf) return;
+    relayoutRaf = requestAnimationFrame(() => {
+      relayoutRaf = 0;
+      fitSlot();
+      const key = readSlotKey();
+      const force = relayoutForce;
+      relayoutForce = false;
+      if (!force && key === slotKey) return;
+      slotKey = key;
+      cake.relayout();
+    });
+  }
+  function watchLayout() {
+    slotKey = readSlotKey();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => relayout(false));
+    window.addEventListener('resize', () => relayout(false));
+    // Copy reflow (fonts, language) moves or refits the slot without any resize
+    // event: under the copy on narrow screens, around it on wide ones.
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => relayout(true));
+      ro.observe(copyEl);
+      ro.observe(slotEl);
+    }
+  }
+
+  /* ---------- dock size morph (FLIP on width/height) ---------- */
+  let morphTimer = 0;
+  function morph(mutate, instant) {
+    if (instant || reduced || !dock.getClientRects().length) { mutate(); return; }
+    clearTimeout(morphTimer);
+    dock.classList.remove('is-morphing');
+    dock.style.width = '';
+    dock.style.height = '';
+    const from = dock.getBoundingClientRect();
+    mutate();
+    const to = dock.getBoundingClientRect();
+    if (Math.abs(from.width - to.width) < 0.5 && Math.abs(from.height - to.height) < 0.5) return;
+    dock.style.width = from.width + 'px';
+    dock.style.height = from.height + 'px';
+    void dock.offsetWidth;
+    dock.classList.add('is-morphing');
+    dock.style.width = to.width + 'px';
+    dock.style.height = to.height + 'px';
+    morphTimer = setTimeout(() => {
+      dock.classList.remove('is-morphing');
+      dock.style.width = '';
+      dock.style.height = '';
+    }, 240);
+  }
+
+  /* ---------- tally ---------- */
+  function makeDot(color, pop) {
+    const d = document.createElement('span');
+    d.className = pop ? 'dot pop' : 'dot';
+    d.style.setProperty('--c', color);
+    if (pop) d.addEventListener('animationend', () => d.classList.remove('pop'), { once: true });
+    return d;
+  }
+  function renderMore(pop) {
+    const extra = injected.length - MAX_DOTS;
+    if (extra > 0) {
+      moreEl.textContent = '+' + extra;
+      moreEl.hidden = false;
+      if (pop && !reduced) {
+        moreEl.classList.remove('pop');
+        void moreEl.offsetWidth;
+        moreEl.classList.add('pop');
+      }
+    } else {
+      moreEl.hidden = true;
+    }
+  }
+  function renderDots() {
+    dotsEl.textContent = '';
+    injected.slice(0, MAX_DOTS).forEach((c) => dotsEl.appendChild(makeDot(c, false)));
+    renderMore(false);
+  }
+  function renderCount() { countEl.textContent = countText(injected.length); }
+  function announce(cleared) {
+    liveEl.textContent = cleared ? t('live.reset') : t('live.count').replace('{n}', countText(injected.length));
+  }
+  function setState(state) {
+    statusEl.dataset.state = state;
+    dock.dataset.state = state;        // the compact landscape dock hides its status when idle
+  }
+  // Flowers currently on the cake, as the engine reports them (it keeps at most 14).
+  function onCake() {
+    const n = cake.getCount();
+    return (typeof n === 'number' && isFinite(n) && n >= 1)
+      ? Math.min(Math.round(n), MAX_VISITOR)
+      : Math.min(injected.length, MAX_VISITOR);
+  }
+
+  function onInject(info) {
+    const type = info && info.type;
+    const color = (info && info.color) || FLOWER_COLORS[type] || FLOWER_COLORS.peony;
+    if (clearTimer) {                  // a reset is still fading out: finish it now
+      clearTimeout(clearTimer);
+      clearTimer = 0;
+      dotsEl.textContent = '';
+      moreEl.hidden = true;
+    }
+    injected.push(color);
+    const n = onCake();
+    let rebuild = false;
+    while (injected.length > n) { injected.shift(); rebuild = true; }
+    morph(() => {
+      setState('tally');
+      if (rebuild) renderDots();
+      else if (injected.length <= MAX_DOTS) dotsEl.appendChild(makeDot(color, !reduced));
+      else renderMore(true);
+      renderCount();
+    });
+    announce();
+  }
+
+  resetBtn.addEventListener('click', () => {
+    const hadFocus = statusEl.contains(document.activeElement);
+    cake.reset();
+    injected.length = 0;
+    morph(() => setState('hint'));
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => {
+      clearTimer = 0;
+      dotsEl.textContent = '';
+      moreEl.hidden = true;
+      renderCount();
+    }, reduced ? 0 : 220);
+    if (hadFocus) {
+      const sel = picks.find((b) => b.dataset.flower === flower);
+      if (sel) sel.focus({ preventScroll: true });
+    }
+    announce(true);
+  });
+
+  /* ---------- flowers and jelly colours ---------- */
+  function press(buttons, key, value) {
+    buttons.forEach((b) => {
+      const on = b.dataset[key] === value;
+      b.setAttribute('aria-pressed', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  function selectFlower(next) {
+    press(picks, 'flower', next);
+    if (next === flower) return;
+    flower = next;
+    pickName.setAttribute('data-i18n', 'flower.' + next);
+    morph(() => { pickName.textContent = t('flower.' + next); });
+    cake.setFlower(next);
+  }
+  picks.forEach((b) => {
+    b.addEventListener('click', (e) => {
+      selectFlower(b.dataset.flower);
+      if (e.detail === 0) cake.injectRandom();   // keyboard activation injects too
+    });
+  });
+
+  function selectBase(next) {
+    press(baseBtns, 'base', next);
+    if (next === base) return;
+    base = next;
+    root.dataset.base = next;          // denser dock glass over dark jelly; no-engine still cake
+    cake.setBase(next);
+  }
+  baseBtns.forEach((b) => b.addEventListener('click', () => selectBase(b.dataset.base)));
+
+  // roving focus inside each group: one tab stop, arrows move
+  function rove(group, buttons) {
+    group.addEventListener('keydown', (e) => {
+      const i = buttons.indexOf(document.activeElement);
+      if (i < 0) return;
+      const n = buttons.length;
+      let j = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = n - 1;
+      if (j < 0) return;
+      e.preventDefault();
+      buttons.forEach((b, k) => { b.tabIndex = k === j ? 0 : -1; });
+      buttons[j].focus();
+    });
+    // leaving the group puts the tab stop back on the selected button
+    group.addEventListener('focusout', (e) => {
+      if (group.contains(e.relatedTarget)) return;
+      buttons.forEach((b) => { b.tabIndex = b.getAttribute('aria-pressed') === 'true' ? 0 : -1; });
+    });
+  }
+  rove($('picks'), picks);
+  rove($('bases'), baseBtns);
+
+  /* ---------- i18n ---------- */
+  function renderTitle(el, value, animate) {
+    el.textContent = '';
+    value.split(/<br\s*\/?>/i).forEach((text, i) => {
+      const line = document.createElement('span');
+      line.className = 'line';
+      const inner = document.createElement('span');
+      inner.className = 'line-in';
+      inner.style.setProperty('--i', i);
+      inner.textContent = text.trim();
+      line.appendChild(inner);
+      el.appendChild(line);
+    });
+    el.classList.toggle('is-settled', !animate);
+  }
+
+  function applyLang(next, initial) {
+    lang = I18N[next] ? next : 'lt';
+    root.lang = lang;
+    morph(() => {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const value = t(el.getAttribute('data-i18n'));
+        if (value == null) return;
+        if (el === titleEl) {
+          if (!(initial && lang === 'lt')) renderTitle(el, value, initial);
+        } else {
+          el.textContent = value;
+        }
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const value = t(el.getAttribute('data-i18n-aria'));
+        if (value != null) el.setAttribute('aria-label', value);
+      });
+      langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      renderCount();
+    }, initial);
+    document.title = t('meta.title');
+    root.classList.remove('i18n-pending');
+  }
+
+  langBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const next = b.dataset.lang;
+      if (next === lang) return;
+      applyLang(next, false);
+      try { localStorage.setItem(STORE_KEY, next); } catch (e) { /* ignore */ }
+      if (injected.length) announce();
+    });
+  });
+
+  /* ---------- small-screen menu ---------- */
+  let menuOpen = false;
+  function setMenu(open, opts = {}) {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
+    dock.inert = open;                 // the overlay covers the dock; keep it out of reach too
+    if (open && opts.focusFirst) {
+      const first = nav.querySelector('a');
+      if (first) first.focus();
+    }
+    if (!open && opts.returnFocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', (e) => setMenu(!menuOpen, { focusFirst: e.detail === 0 }));
+  scrim.addEventListener('click', () => setMenu(false));
+  // focus moving anywhere outside the button and the panel closes it
+  [menuBtn, nav].forEach((el) => el.addEventListener('focusout', (e) => {
+    const to = e.relatedTarget;
+    if (menuOpen && to && to !== menuBtn && !nav.contains(to)) setMenu(false);
+  }));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuOpen) setMenu(false, { returnFocus: true });
+  });
+  if (window.matchMedia) {
+    const wide = matchMedia('(min-width: 720px)');
+    const onWide = () => { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else if (wide.addListener) wide.addListener(onWide);
+  }
+
+  /* ---------- boot ---------- */
+  root.dataset.base = base;
+  applyLang(lang, true);
+  fitSlot();
+  (window.__zeleReady || Promise.resolve()).then(startCake);
+})();
+</script>
+</body>
+</html>
