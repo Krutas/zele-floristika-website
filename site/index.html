@@ -138,7 +138,9 @@
   .layer a,
   .layer button,
   .dock { pointer-events: auto; }
-  .i18n-pending .layer { visibility: hidden; }
+  .i18n-pending .layer,
+  .i18n-pending .gallery,
+  .i18n-pending .foot { visibility: hidden; }
 
   /* ---------- header ---------- */
   .top {
@@ -765,8 +767,406 @@
     .tally { gap: 10px; }
   }
 
+  /* ---------- gallery: real cakes, real comments ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  .gallery {
+    /* as large as it can be while photo, caption and rail still fit one screen */
+    --g-photo-h: min(max(min(380px, 78svh), 100svh - 380px), 700px, 62vw);
+    --g-plate: 12px;
+    --g-photo-w: calc(var(--g-photo-h) * 0.75 + 2 * var(--g-plate));
+    --g-gap: clamp(2rem, 5vw, 5.5rem);
+    --g-thread: 460px;
+    position: relative;
+    padding: clamp(4rem, 9vw, 7.5rem) var(--pad-x) clamp(3rem, 6vw, 5rem);
+    background: var(--stone);
+    border-top: 1px solid var(--line);
+  }
+  .gallery:focus { outline: none; }
+  .g-wrap {
+    width: min(100%, calc(var(--g-photo-w) + var(--g-gap) + var(--g-thread)));
+    margin: 0 auto;
+  }
+  .g-head { max-width: 44rem; margin-bottom: clamp(2rem, 4.5vw, 3.5rem); }
+  .g-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, min(4.6vw, 8svh), 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .g-sub {
+    max-width: 46ch;
+    margin: 1rem 0 0;
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+
+  .g-stage {
+    display: grid;
+    grid-template-columns: var(--g-photo-w) minmax(0, 1fr);
+    column-gap: var(--g-gap);
+    align-items: start;
+  }
+  .g-figure { margin: 0; min-width: 0; }
+  .g-tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .3s var(--ease-out);
+  }
+  .g-photo {                          /* the white plate the photo sits on */
+    position: relative;
+    padding: var(--g-plate);
+    background: #FFFFFF;
+    border-radius: 28px;
+    box-shadow:
+      0 1px 2px rgba(30, 58, 36, 0.06),
+      0 10px 22px -12px rgba(30, 58, 36, 0.16),
+      0 34px 60px -26px rgba(30, 58, 36, 0.3);
+    touch-action: pan-y;               /* horizontal swipes reach the script, vertical ones scroll */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .g-photo::after {                   /* gloss that follows the pointer */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 25%), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 42%);
+    opacity: var(--go, 0);
+    transition: opacity .35s ease;
+  }
+  .g-pic {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--stone-deep);
+  }
+  .g-pic img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+  }
+  .g-pic img.is-out { opacity: 0; transition: opacity .38s ease; }
+  .g-photo.is-wobble { animation: g-wobble 600ms cubic-bezier(.3, .7, .3, 1) both; }
+  @keyframes g-wobble {
+    0%   { transform: scale(.94); }
+    36%  { transform: scale(1.03, .98); }
+    60%  { transform: scale(.985, 1.015); }
+    80%  { transform: scale(1.006, .996); }
+    100% { transform: none; }
+  }
+
+  .g-info {
+    min-height: calc(3 * 1.45em + 2.9rem);   /* caption may be empty: keep the rail from jumping */
+    margin-top: 1.1rem;
+    padding: 0 0.25rem;
+    font-size: 0.95rem;
+  }
+  .g-caption {
+    display: -webkit-box;
+    margin: 0 0 0.6rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    white-space: pre-line;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .g-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    font-size: var(--fs-ui);
+    color: var(--ink-soft);
+  }
+  .g-reacts { display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+  .g-heart { flex: none; width: 15px; height: 15px; fill: #D9577A; }
+  .g-meta .link { padding: 0.35rem 0; font-size: var(--fs-ui); }
+
+  .g-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: var(--g-thread);
+    margin: 0;
+    padding: 4px 0 0;
+    list-style: none;
+    transition: opacity .18s ease;
+  }
+  .g-thread.is-leaving { opacity: 0; }
+  .c {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 94%;
+  }
+  .c--shop { flex-direction: row-reverse; align-self: flex-end; }
+  .c-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--b, #EBC35A);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    transition: opacity .2s ease;
+  }
+  .c--shop .c-badge {
+    background: var(--lime);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .c-bubble {
+    min-width: 0;
+    padding: 0.55rem 0.9rem 0.6rem;
+    border-radius: 6px 18px 18px 18px;
+    background: #FFFFFF;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(30, 58, 36, 0.06), 0 8px 18px -10px rgba(30, 58, 36, 0.2);
+    transform-origin: 0 0;
+  }
+  .c--shop .c-bubble {
+    border-radius: 18px 6px 18px 18px;
+    background: var(--ink);
+    color: var(--stone);
+    transform-origin: 100% 0;
+  }
+  .c-name { margin: 0 0 0.1rem; font-size: 0.85rem; font-weight: 600; line-height: 1.35; }
+  .c-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.42;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .c-likes {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .c-likes .g-heart { width: 12px; height: 12px; }
+  .c--shop .c-likes { color: #B9C2BA; }
+  .c-typing {                         /* "someone is typing" ghost bubble */
+    position: absolute;
+    top: 0;
+    left: 44px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 6px 18px 18px 18px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 1px 2px rgba(30, 58, 36, 0.05);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .c--shop .c-typing { left: auto; right: 44px; border-radius: 18px 6px 18px 18px; background: rgba(30, 58, 36, 0.82); }
+  .c-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-soft); }
+  .c--shop .c-typing i { background: var(--stone); }
+  .c[data-s="wait"] .c-badge,
+  .c[data-s="wait"] .c-bubble,
+  .c[data-s="typing"] .c-bubble { opacity: 0; }
+  .c[data-s="typing"] .c-typing { opacity: 1; animation: c-ghost 220ms var(--ease-out) both; }
+  .c[data-s="typing"] .c-typing i { animation: c-dot 0.9s ease-in-out infinite; }
+  .c[data-s="typing"] .c-typing i:nth-child(2) { animation-delay: .14s; }
+  .c[data-s="typing"] .c-typing i:nth-child(3) { animation-delay: .28s; }
+  .c[data-s="in"] .c-bubble { animation: c-pop 460ms cubic-bezier(.3, .7, .3, 1) both; }
+  @keyframes c-ghost { from { opacity: 0; transform: scale(.7); } }
+  @keyframes c-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  @keyframes c-pop {                  /* jelly: squash and stretch, then settle */
+    0%   { opacity: 0; transform: scale(.6, .52); }
+    38%  { opacity: 1; transform: scale(1.06, .95); }
+    62%  { transform: scale(.96, 1.04); }
+    82%  { transform: scale(1.012, .992); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  .g-railbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .g-rail {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 12px;
+    padding: 6px 4px 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(30, 58, 36, 0.25) transparent;
+  }
+  .g-thumb {
+    position: relative;
+    flex: none;
+    width: 96px;
+    padding: 4px;
+    border: 0;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(30, 58, 36, 0.08), 0 6px 14px -8px rgba(30, 58, 36, 0.28);
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: transform .2s var(--ease-out), box-shadow .2s ease;
+  }
+  .g-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--stone-deep);
+    -webkit-user-drag: none;
+  }
+  .g-thumb[aria-current="true"] {
+    box-shadow: 0 0 0 2px var(--ink), 0 6px 14px -8px rgba(30, 58, 36, 0.28);
+  }
+  .g-prog {                           /* auto-advance countdown on the active thumbnail */
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 9px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .g-prog::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .g-thumb.is-counting .g-prog { opacity: 1; }
+  .g-thumb.is-counting .g-prog::after { animation: g-prog var(--g-dur, 3500ms) linear forwards; }
+  .gallery.is-held .g-thumb.is-counting .g-prog::after { animation-play-state: paused; }
+  @keyframes g-prog { to { transform: scaleX(1); } }
+
+  .g-btn,
+  .g-play {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border: 1px solid rgba(30, 58, 36, 0.22);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .g-btn { width: 44px; padding: 0; }
+  .g-btn svg { width: 18px; height: 18px; }
+  .g-play {
+    gap: 0.5rem;
+    padding: 0 1rem 0 0.85rem;
+    font-size: var(--fs-ui);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .g-play svg { width: 14px; height: 14px; }
+  .g-play .ico-play,
+  .g-play.is-paused .ico-pause { display: none; }
+  .g-play.is-paused .ico-play { display: block; }
+  @media (hover: hover) {
+    .g-btn:hover, .g-play:hover { background: rgba(30, 58, 36, 0.06); }
+    .g-thumb:hover { transform: translateY(-2px); }
+    .foot a:hover { text-decoration-color: currentColor; }
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding: 1.75rem var(--pad-x) max(1.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-ui);
+    color: var(--ink-soft);
+  }
+  .foot-mark {
+    margin-right: auto;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .foot a {
+    padding: 0.4rem 0;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    text-decoration-color: rgba(30, 58, 36, 0.45);
+    border-radius: 2px;
+  }
+
+  /* gallery stacks with the hero: photo, then the thread, then the rail */
+  @media (max-width: 639.98px), (max-width: 899.98px) and (max-aspect-ratio: 1149/1000) {
+    .gallery { --g-photo-h: min(78svh, 560px, calc((100vw - 2 * var(--pad-x)) * 4 / 3)); }
+    .g-wrap { width: 100%; }
+    .g-head { margin-bottom: 1.75rem; }
+    .g-stage { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+    .g-figure { justify-self: center; width: min(100%, 520px, var(--g-photo-w)); }
+    .g-info { min-height: 0; }
+    .g-thread { justify-self: center; width: min(100%, 520px); max-width: none; }
+    .g-railbar { flex-wrap: wrap; row-gap: 12px; }
+    .g-rail { order: -1; flex-basis: 100%; margin: 0 calc(-1 * var(--pad-x)); padding-left: var(--pad-x); padding-right: var(--pad-x); scroll-padding: 0 var(--pad-x); }
+    .g-thumb { width: 88px; }
+    .g-play { margin-right: auto; }
+  }
+  @media (max-width: 559.98px) {
+    .g-sub { font-size: 1.0625rem; }
+    .g-photo { border-radius: 24px; --g-plate: 10px; }
+    .g-pic { border-radius: 15px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .line-in, .sub, .ctas, .contact, .pop, .nav.is-open { animation: none !important; }
+    .g-photo.is-wobble, .c-bubble, .c-typing, .c-typing i, .g-prog::after { animation: none !important; }
+    .g-tilt { transform: none; }
     *, *::before, *::after {
       transition-duration: 0s !important;
       transition-delay: 0s !important;
@@ -853,7 +1253,59 @@
   </div>
 </div>
 
+<section class="gallery" id="tortai" aria-labelledby="gallery-title" tabindex="-1">
+  <div class="g-wrap">
+    <header class="g-head">
+      <h2 class="g-title" id="gallery-title" data-i18n="gallery.title">Tortai ir ką apie juos sako</h2>
+      <p class="g-sub" data-i18n="gallery.sub">Tikri komentarai iš mūsų Facebook puslapio. Vardai sutrumpinti.</p>
+    </header>
+
+    <div class="g-stage" id="g-stage">
+      <figure class="g-figure">
+        <div class="g-tilt" id="g-tilt">
+          <div class="g-photo" id="g-photo">
+            <div class="g-pic" id="g-pic"></div>
+          </div>
+        </div>
+        <figcaption class="g-info">
+          <p class="g-caption" id="g-caption" hidden></p>
+          <p class="g-meta">
+            <time class="g-date" id="g-date"></time>
+            <span class="g-reacts"><svg class="g-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.5 3 9.2 3 6.6 5 4.5 7.6 4.5c1.8 0 3.3 1 4.4 2.6 1.1-1.6 2.6-2.6 4.4-2.6C19 4.5 21 6.6 21 9.2c0 4.3-4.4 7.9-8.2 11.1-.2.2-.5.3-.8.3z"/></svg><span id="g-reacts-n"></span><span class="sr-only" id="g-reacts-sr"></span></span>
+            <span class="g-count" id="g-comments"></span>
+            <a class="link g-fb" id="g-fb" href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="gallery.fb">Žiūrėti Facebook’e</a>
+          </p>
+        </figcaption>
+      </figure>
+      <ul class="g-thread" id="g-thread" aria-label="Komentarai" data-i18n-aria="gallery.thread"></ul>
+    </div>
+
+    <div class="g-railbar">
+      <button class="g-play" id="g-play" type="button">
+        <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="9.6" y="2" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg>
+        <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 2.6v10.8c0 .8.9 1.3 1.6.9l8.3-5.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9z" fill="currentColor"/></svg>
+        <span id="g-play-label">Sustabdyti</span>
+      </button>
+      <button class="g-btn" id="g-prev" type="button" aria-label="Ankstesnis" data-i18n-aria="gallery.prev">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="g-rail" id="g-rail" role="group" aria-label="Visi tortai" data-i18n-aria="gallery.rail"></div>
+      <button class="g-btn" id="g-next" type="button" aria-label="Kitas" data-i18n-aria="gallery.next">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="sr-only" id="g-live" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="foot-mark">Žele floristika</span>
+  <a href="tel:+37067506683" data-i18n="hero.contact">Tel. (8-675) 06683, Kaunas</a>
+  <a href="https://www.facebook.com/share/1AAeZFTjeo/" target="_blank" rel="noopener" data-i18n="cta.fb">Tortai Facebook’e</a>
+</footer>
+
 <script src="jelly.js"></script>
+<script src="gallery-data.js"></script>
 <script>
 (() => {
   'use strict';
@@ -889,6 +1341,20 @@
       'base.clear': 'Skaidri',
       'base.pink': 'Rožinė',
       'base.dark': 'Tamsi',
+      'gallery.title': 'Tortai ir ką apie juos sako',
+      'gallery.sub': 'Tikri komentarai iš mūsų Facebook puslapio. Vardai sutrumpinti.',
+      'gallery.fb': 'Žiūrėti Facebook\u2019e',
+      'gallery.prev': 'Ankstesnis',
+      'gallery.next': 'Kitas',
+      'gallery.pause': 'Sustabdyti',
+      'gallery.play': 'Paleisti',
+      'gallery.thumb': 'Tortas {n} iš {total}',
+      'gallery.rail': 'Visi tortai',
+      'gallery.thread': 'Komentarai',
+      'gallery.alt': '3D želė tortas',
+      'gallery.comments': 'komentaras|komentarai|komentarų',
+      'gallery.reactions': 'reakcija|reakcijos|reakcijų',
+      'gallery.likes': 'Patinka:',
     },
     en: {
       'meta.title': 'Žele floristika | 3D jelly cakes in Kaunas',
@@ -920,6 +1386,20 @@
       'base.clear': 'Clear',
       'base.pink': 'Pink',
       'base.dark': 'Dark',
+      'gallery.title': 'Cakes, and what people said',
+      'gallery.sub': 'Real comments from our Facebook page. Names shortened.',
+      'gallery.fb': 'View on Facebook',
+      'gallery.prev': 'Previous',
+      'gallery.next': 'Next',
+      'gallery.pause': 'Pause',
+      'gallery.play': 'Play',
+      'gallery.thumb': 'Cake {n} of {total}',
+      'gallery.rail': 'All cakes',
+      'gallery.thread': 'Comments',
+      'gallery.alt': '3D jelly cake',
+      'gallery.comments': 'comment|comments',
+      'gallery.reactions': 'reaction|reactions',
+      'gallery.likes': 'Likes:',
     },
   };
 
@@ -1384,6 +1864,7 @@
       renderCount();
     }, initial);
     document.title = t('meta.title');
+    if (gallery) gallery.relabel();
     root.classList.remove('i18n-pending');
   }
 
@@ -1430,8 +1911,441 @@
     else if (wide.addListener) wide.addListener(onWide);
   }
 
+  /* ---------- gallery: real cakes, real comments ---------- */
+  // Everything from gallery-data.js is user-written text: it only ever goes in
+  // through textContent / createElement, never as markup.
+  let gallery = null;
+
+  function initGallery() {
+    const section = $('tortai');
+    const data = window.ZELE_GALLERY;
+    const items = (data && Array.isArray(data.items) ? data.items : [])
+      .filter((it) => it && typeof it.img === 'string' && it.img);
+    if (!section) return null;
+    if (!items.length) { section.hidden = true; return null; }
+
+    const N = items.length;
+    const PALETTE = ['#F7B26A', '#F6D44A', '#A9D18E', '#F4AFC2', '#CDB8EA', '#EBC35A'];  // peony, dandelion, leaf, pink, lilac, amber
+    const AUTO_MS = 3500;              // after a thread finishes
+    const IDLE_MS = 12000;             // no auto-advance this soon after the visitor touched anything
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const HEART_D = 'M12 20.6c-.3 0-.6-.1-.8-.3C7.4 17.1 3 13.5 3 9.2 3 6.6 5 4.5 7.6 4.5c1.8 0 3.3 1 4.4 2.6 1.1-1.6 2.6-2.6 4.4-2.6C19 4.5 21 6.6 21 9.2c0 4.3-4.4 7.9-8.2 11.1-.2.2-.5.3-.8.3z';
+    const el = {
+      stage: $('g-stage'), tilt: $('g-tilt'), photo: $('g-photo'), pic: $('g-pic'),
+      caption: $('g-caption'), date: $('g-date'), reacts: $('g-reacts-n'), reactsSr: $('g-reacts-sr'),
+      comments: $('g-comments'), fb: $('g-fb'), thread: $('g-thread'), rail: $('g-rail'),
+      prev: $('g-prev'), next: $('g-next'), play: $('g-play'), playLabel: $('g-play-label'), live: $('g-live'),
+    };
+    const fine = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+
+    let active = -1;
+    let lis = [];
+    let userPaused = false, hovering = false, kbFocus = false;
+    let sectionSeen = false, stageSeen = false;   // >= 50% of the section / enough of the stage on screen
+    let lastInteract = -Infinity;
+    let threadDone = false, counting = false;
+    let idleTimer = 0, leaveTimer = 0, swapToken = 0;
+    const step = { timer: 0, fn: null, waiting: false };
+    const preloaded = new Set();
+
+    /* -- small helpers -- */
+    const fmt = (key, vars) => t(key).replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+    function forms(key, n) {
+      const f = t(key).split('|');
+      if (lang === 'lt' && f.length === 3) {
+        return (n % 10 === 1 && n % 100 !== 11) ? f[0]
+          : (n % 10 >= 2 && (n % 100 < 10 || n % 100 >= 20)) ? f[1] : f[2];
+      }
+      return n === 1 ? f[0] : f[f.length - 1];
+    }
+    const num = (n) => { try { return Number(n).toLocaleString(lang === 'lt' ? 'lt-LT' : 'en-GB'); } catch (e) { return String(n); } };
+    function fmtDate(iso) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+      if (!m) return '';
+      const d = new Date(+m[1], +m[2] - 1, +m[3]);
+      try {
+        return new Intl.DateTimeFormat(lang === 'lt' ? 'lt-LT' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+      } catch (e) { return iso; }
+    }
+    function initials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      const first = (w) => Array.from(w.replace(/[^\p{L}\p{N}]/gu, ''))[0] || '';
+      const a = first(parts[0] || '');
+      const b = parts.length > 1 ? first(parts[parts.length - 1]) : '';
+      return (a + b).toLocaleUpperCase() || '?';
+    }
+    function badgeColor(name) {        // FNV-1a over code points: stable per commenter
+      let h = 2166136261;
+      for (const ch of String(name || '')) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+      return PALETTE[(h >>> 0) % PALETTE.length];
+    }
+    function heart() {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'g-heart');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      const path = document.createElementNS(SVG_NS, 'path');
+      path.setAttribute('d', HEART_D);
+      svg.appendChild(path);
+      return svg;
+    }
+    const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : '');
+    const wrap = (i) => ((i % N) + N) % N;
+
+    /* -- rail -- */
+    const thumbs = items.map((it, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'g-thumb';
+      b.tabIndex = -1;
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = it.w || 526;
+      img.height = it.h || 699;
+      img.draggable = false;
+      img.src = it.img;
+      const prog = document.createElement('span');
+      prog.className = 'g-prog';
+      prog.setAttribute('aria-hidden', 'true');
+      b.append(img, prog);
+      b.addEventListener('click', () => go(i, true));
+      el.rail.appendChild(b);
+      return b;
+    });
+    function scrollRail(i, smooth) {
+      const b = thumbs[i], r = el.rail;
+      const left = b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2;
+      try { r.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduced ? 'smooth' : 'auto' }); }
+      catch (e) { r.scrollLeft = Math.max(0, left); }
+    }
+    function preload(i) {
+      const it = items[wrap(i)];
+      if (preloaded.has(it.img)) return;
+      preloaded.add(it.img);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = it.img;
+    }
+
+    /* -- photo + info -- */
+    function showPhoto(it, animate) {
+      const token = ++swapToken;
+      const img = document.createElement('img');
+      img.alt = t('gallery.alt');
+      img.width = it.w || 526;
+      img.height = it.h || 699;
+      img.decoding = 'async';
+      img.draggable = false;
+      img.src = it.img;
+      const olds = Array.from(el.pic.querySelectorAll('img'));
+      el.pic.insertBefore(img, el.pic.firstChild);          // under the old one, which fades away
+      if (!animate) { olds.forEach((o) => o.remove()); return; }
+      const ready = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+      Promise.race([ready, new Promise((r) => setTimeout(r, 450))]).then(() => {
+        if (token !== swapToken) return;
+        olds.forEach((o) => { o.classList.add('is-out'); setTimeout(() => o.remove(), 420); });
+        el.photo.classList.remove('is-wobble');
+        void el.photo.offsetWidth;
+        el.photo.classList.add('is-wobble');
+      });
+    }
+    el.photo.addEventListener('animationend', (e) => {
+      if (e.animationName === 'g-wobble') el.photo.classList.remove('is-wobble');
+    });
+    function renderInfo() {
+      const it = items[active];
+      const caption = String(it.caption || '').trim();
+      el.caption.textContent = caption;
+      el.caption.hidden = !caption;
+      el.date.textContent = fmtDate(it.date);
+      el.date.dateTime = it.date || '';
+      const r = Math.max(0, Number(it.reactions) || 0);
+      el.reacts.textContent = num(r);
+      el.reactsSr.textContent = ' ' + forms('gallery.reactions', r);
+      const c = Math.max(0, Number(it.comments_total) || (it.comments || []).length);
+      el.comments.textContent = num(c) + ' ' + forms('gallery.comments', c);
+      const href = safeUrl(it.permalink);
+      el.fb.hidden = !href;
+      if (href) el.fb.href = href;
+    }
+
+    /* -- thread -- */
+    function buildThread(it) {
+      el.thread.textContent = '';
+      return (it.comments || []).map((cm) => {
+        const li = document.createElement('li');
+        li.className = cm.page ? 'c c--shop' : 'c';
+        li.dataset.s = 'wait';
+        const badge = document.createElement('span');
+        badge.className = 'c-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        if (cm.page) badge.textContent = 'Ž';
+        else {
+          badge.textContent = initials(cm.name);
+          badge.style.setProperty('--b', badgeColor(cm.name));
+        }
+        const bubble = document.createElement('div');
+        bubble.className = 'c-bubble';
+        const name = document.createElement('p');
+        name.className = 'c-name';
+        name.textContent = cm.name || '';
+        const text = document.createElement('p');
+        text.className = 'c-text';
+        text.textContent = cm.text || '';
+        bubble.append(name, text);
+        const likes = Math.max(0, Number(cm.likes) || 0);
+        if (likes > 0) {
+          const row = document.createElement('p');
+          row.className = 'c-likes';
+          const sr = document.createElement('span');
+          sr.className = 'sr-only c-likes-sr';
+          sr.textContent = t('gallery.likes') + ' ';
+          row.append(heart(), sr, document.createTextNode(String(likes)));
+          bubble.appendChild(row);
+        }
+        const typing = document.createElement('span');
+        typing.className = 'c-typing';
+        typing.setAttribute('aria-hidden', 'true');
+        for (let k = 0; k < 3; k++) typing.appendChild(document.createElement('i'));
+        li.append(badge, bubble, typing);
+        el.thread.appendChild(li);
+        return li;
+      });
+    }
+    // Timers that hold their next step until the stage is on screen.
+    function later(fn, ms) {
+      clearTimeout(step.timer);
+      step.fn = fn;
+      step.waiting = false;
+      step.timer = setTimeout(runStep, ms);
+    }
+    function runStep() {
+      step.timer = 0;
+      if (!stageSeen) { step.waiting = true; return; }
+      const fn = step.fn;
+      step.fn = null;
+      if (fn) fn();
+    }
+    function stopThread() {
+      clearTimeout(step.timer);
+      step.timer = 0;
+      step.fn = null;
+      step.waiting = false;
+    }
+    const typingMs = (i) => 520 + ((i * 137 + active * 61) % 181);       // 520-700ms
+    function play(i) {
+      const li = lis[i];
+      if (!li) { finishThread(); return; }
+      li.dataset.s = 'typing';
+      later(() => {
+        li.dataset.s = 'in';
+        const len = String((items[active].comments[i] || {}).text || '').length;
+        const gap = Math.min(1600, 900 + len * 5);                        // reading time for what just landed
+        if (i + 1 < lis.length) later(() => play(i + 1), Math.max(180, gap - typingMs(i + 1)));
+        else later(finishThread, 480);
+      }, typingMs(i));
+    }
+    function startThread() {
+      threadDone = false;
+      if (reduced) {
+        lis.forEach((li) => { li.dataset.s = 'shown'; });
+        threadDone = true;               // no auto-advance with reduced motion
+        return;
+      }
+      later(() => play(0), 320);
+    }
+    function finishThread() {
+      threadDone = true;
+      armCountdown();
+    }
+
+    /* -- auto-advance -- */
+    function held() {
+      return userPaused || reduced || !sectionSeen || document.hidden || hovering || kbFocus
+        || performance.now() - lastInteract < IDLE_MS;
+    }
+    function updateHold() {
+      section.classList.toggle('is-held', held());
+      clearTimeout(idleTimer);
+      const left = IDLE_MS - (performance.now() - lastInteract);
+      if (left > 0) idleTimer = setTimeout(updateHold, left + 30);
+    }
+    function armCountdown() {
+      clearCountdown();
+      if (reduced || !threadDone || active < 0) return;
+      counting = true;
+      const b = thumbs[active];
+      b.style.setProperty('--g-dur', AUTO_MS + 'ms');
+      b.classList.add('is-counting');
+      updateHold();
+    }
+    function clearCountdown() {
+      counting = false;
+      thumbs.forEach((b) => b.classList.remove('is-counting'));
+    }
+    el.rail.addEventListener('animationend', (e) => {
+      if (e.animationName !== 'g-prog' || !counting) return;
+      if (e.target.closest('.g-thumb') !== thumbs[active]) return;
+      go(active + 1, false);
+    });
+
+    /* -- navigation -- */
+    function go(i, byUser) {
+      i = wrap(i);
+      if (byUser) lastInteract = performance.now();
+      if (i === active) { updateHold(); return; }
+      const first = active < 0;
+      active = i;
+      stopThread();
+      clearCountdown();
+      showPhoto(items[i], !first && !reduced);
+      renderInfo();
+      thumbs.forEach((b, k) => {
+        const on = k === i;
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        b.tabIndex = on ? 0 : -1;
+      });
+      scrollRail(i, !first);
+      clearTimeout(leaveTimer);
+      if (first || reduced) {
+        lis = buildThread(items[i]);
+        startThread();
+      } else {
+        threadDone = false;
+        el.thread.classList.add('is-leaving');
+        leaveTimer = setTimeout(() => {
+          lis = buildThread(items[i]);
+          el.thread.classList.remove('is-leaving');
+          startThread();
+        }, 180);
+      }
+      if (byUser) el.live.textContent = fmt('gallery.thumb', { n: i + 1, total: N });
+      preload(i + 1);
+      updateHold();
+    }
+    el.prev.addEventListener('click', () => go(active - 1, true));
+    el.next.addEventListener('click', () => go(active + 1, true));
+
+    function relabelPlay() {
+      el.play.classList.toggle('is-paused', userPaused);
+      el.playLabel.textContent = t(userPaused ? 'gallery.play' : 'gallery.pause');
+    }
+    el.play.hidden = reduced;            // nothing moves on its own with reduced motion
+    el.play.addEventListener('click', () => {
+      userPaused = !userPaused;
+      lastInteract = userPaused ? performance.now() : -Infinity;   // "Play" means go now, no idle wait
+      relabelPlay();
+      updateHold();
+    });
+
+    // Arrow keys whenever focus is inside the section; Home/End on the rail.
+    section.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const onRail = !!(e.target.closest && e.target.closest('.g-rail'));
+      let to = null;
+      if (e.key === 'ArrowRight') to = active + 1;
+      else if (e.key === 'ArrowLeft') to = active - 1;
+      else if (onRail && e.key === 'Home') to = 0;
+      else if (onRail && e.key === 'End') to = N - 1;
+      if (to == null) return;
+      e.preventDefault();
+      go(to, true);
+      if (onRail) thumbs[active].focus({ preventScroll: true });
+    });
+
+    // Swipe on the photo (touch or mouse drag).
+    let swipe = null;
+    el.photo.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      swipe = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!swipe || e.pointerId !== swipe.id) return;
+      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) go(active + (dx < 0 ? 1 : -1), true);
+    });
+    window.addEventListener('pointercancel', () => { swipe = null; });
+
+    // Gentle tilt and a gloss that follows a mouse.
+    el.photo.addEventListener('pointermove', (e) => {
+      if (reduced || !fine.matches || e.pointerType !== 'mouse' || swipe) return;
+      const r = el.tilt.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      el.tilt.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      el.tilt.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+      el.photo.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      el.photo.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      el.photo.style.setProperty('--go', '1');
+    });
+    el.photo.addEventListener('pointerleave', () => {
+      el.tilt.style.setProperty('--rx', '0deg');
+      el.tilt.style.setProperty('--ry', '0deg');
+      el.photo.style.setProperty('--go', '0');
+    });
+
+    // Pause while a mouse rests on the photo, thread or rail (not the empty margins
+    // of the full-width section), or while keyboard focus is inside the section.
+    const hoverZones = [el.stage, el.rail.parentNode];
+    const hoverIn = new Set();
+    hoverZones.forEach((z) => {
+      z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hoverIn.add(z); hovering = true; updateHold(); } });
+      z.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hoverIn.delete(z); hovering = hoverIn.size > 0; updateHold(); } });
+    });
+    section.addEventListener('focusin', (e) => {
+      let kb = false;
+      try { kb = e.target !== section && e.target.matches(':focus-visible'); } catch (err) { kb = e.target !== section; }
+      kbFocus = kb;
+      updateHold();
+    });
+    section.addEventListener('focusout', (e) => {
+      if (!section.contains(e.relatedTarget)) { kbFocus = false; updateHold(); }
+    });
+    document.addEventListener('visibilitychange', updateHold);
+
+    // How much of the section / stage is on screen, relative to what could be.
+    const shown = (e) => {
+      if (!e.isIntersecting) return 0;
+      const view = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+      return e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, view));
+    };
+    if ('IntersectionObserver' in window) {
+      const thresholds = Array.from({ length: 21 }, (_, k) => k / 20);
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.target === section) sectionSeen = shown(e) >= 0.5;
+          else stageSeen = shown(e) >= 0.4;
+        });
+        if (stageSeen && step.waiting) { step.waiting = false; runStep(); }
+        updateHold();
+      }, { threshold: thresholds });
+      io.observe(section);
+      io.observe(el.stage);
+    } else {
+      sectionSeen = stageSeen = true;
+    }
+
+    function relabel() {
+      thumbs.forEach((b, k) => b.setAttribute('aria-label', fmt('gallery.thumb', { n: k + 1, total: N })));
+      el.pic.querySelectorAll('img').forEach((img) => { img.alt = t('gallery.alt'); });
+      el.thread.querySelectorAll('.c-likes-sr').forEach((sr) => { sr.textContent = t('gallery.likes') + ' '; });
+      if (active >= 0) renderInfo();
+      relabelPlay();
+    }
+
+    go(0, false);
+    relabel();
+    updateHold();
+    return { relabel };
+  }
+
   /* ---------- boot ---------- */
   root.dataset.base = base;
+  try { gallery = initGallery(); } catch (err) { console.error('[zele] gallery failed', err); }
   applyLang(lang, true);
   fitSlot();
   (window.__zeleReady || Promise.resolve()).then(startCake);
